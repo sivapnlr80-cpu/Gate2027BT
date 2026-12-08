@@ -1,6 +1,6 @@
 window.PAPER = {
  "day": 1,
- "date": "2026-12-10",
+ "date": "2026-12-09",
  "title": "GATE BT Full Mock 1 – Diagnostic (Day 1)",
  "kind": "mock",
  "durationMin": 180,
