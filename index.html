@@ -75,6 +75,10 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 .focus h4{margin:0 0 6px;color:#0b6e4f}.st{font-size:12px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap}
 .st.weak{background:#fde2e0;color:#b03a2e}.st.improving{background:#fff1d6;color:#a8650b}.st.fixed{background:#dff3e4;color:#23733a}
 .cd{font-size:13px;color:#cfe;margin-left:8px}
+#guard{position:fixed;inset:0;background:rgba(120,0,0,.93);color:#fff;z-index:100;display:none;align-items:center;justify-content:center;text-align:center;padding:30px}
+#guard .gbox{max-width:620px;font-size:18px}#guard h2{color:#fff}#guard button{font-size:17px;padding:10px 20px;background:#fff;color:#900;border:0;font-weight:700}
+#sExam,#calc{user-select:none;-webkit-user-select:none}
+#toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 16px;border-radius:6px;z-index:60;display:none}
 /* virtual scientific calculator (GATE style) */
 #calc{position:fixed;top:70px;right:330px;width:372px;background:#f4f4f4;border:1px solid #888;border-radius:6px;box-shadow:0 4px 18px #0005;z-index:50;display:none;user-select:none}
 #calc .ch{background:#0b6e4f;color:#fff;padding:5px 10px;cursor:move;display:flex;justify-content:space-between;align-items:center;border-radius:6px 6px 0 0}
@@ -90,7 +94,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 </style>
 </head>
 <body>
-<header><b>GATE 2027 BT CBT · Geethu</b><span id="hInfo"></span><span class="sp"></span><span id="cdown" class="cd"></span><span class="muted" style="color:#bfe">v2</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><button id="calcBtn" onclick="calcToggle()">🖩 Calculator</button><span id="timer"></span></header>
+<header><b>GATE 2027 BT CBT · Geethu</b><span id="hInfo"></span><span class="sp"></span><span id="cdown" class="cd"></span><span class="muted" style="color:#bfe">v3</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><button id="calcBtn" onclick="calcToggle()">🖩 Calculator</button><span id="timer"></span></header>
 
 <div class="screen" id="sSetup"><div class="box">
   <h2>మొదటిసారి setup</h2>
@@ -136,6 +140,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     <li><b>Marking:</b> each question is 1 or 2 marks (shown at the top of the question). Wrong <b>MCQ</b>: 1-mark → −1/3, 2-mark → −2/3. <b>MSQ and NAT have NO negative marks.</b> Unanswered: 0.</li>
     <li>Use the <b>🖩 Calculator</b> button (top right) — only the on-screen virtual scientific calculator is allowed in GATE, same as here. Practise with it every day.</li>
     <li>An answer is recorded only with <b>Save &amp; Next</b> or <b>Save &amp; Mark for Review</b>. Answered &amp; Marked for Review <b>will be evaluated</b>.</li>
+    <li><b>🔒 Exam lock:</b> Exam fullscreen లో జరుగుతుంది. వేరే tab / browser / app కి వెళ్తే (Alt+Tab, new tab, minimize) app గుర్తిస్తుంది — ప్రతి switch time తో నాన్న report లోకి వెళ్తుంది. <span id="swRule"></span> Copy / right-click పనిచేయవు.</li>
     <li>మధ్యలో power పోయినా, app close అయినా, అప్పటివరకు ఇచ్చిన answers పోవు. మళ్లీ open చేస్తే అక్కడి నుంచే continue అవుతుంది.</li>
     <li><b>Submit చివరి 15 నిమిషాల్లో మాత్రమే</b> open అవుతుంది. అప్పటివరకు skip చేసిన questions ని మళ్లీ try చేయండి — MSQ/NAT కి negative లేదు, కాబట్టి వాటిని వదలకండి.</li>
     <li>Submit చేయగానే answers నాన్నకి వెళ్తాయి. సాయంత్రం report వస్తుంది.</li>
@@ -196,6 +201,8 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   <button class="blue" onclick="home()">Home</button>
 </div></div>
 
+<div id="guard"><div class="gbox"><h2 id="gTitle"></h2><p id="gMsg"></p><button onclick="guardBack()">Exam కి తిరిగి వెళ్ళు (Fullscreen)</button></div></div>
+<div id="toast"></div>
 <div id="calc">
   <div class="ch" id="calcHead"><span>Scientific Calculator</span><button onclick="calcToggle(false)" title="Close">×</button></div>
   <div class="scr"><div class="ex" id="cEx"></div><div class="rs" id="cRs">0</div></div>
@@ -205,7 +212,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 
 <script>
 // Geethu GATE 2027 BT CBT — mirrors the Teju JEE CBT app (jee-cbt), adapted to the GATE pattern.
-var CFG={owner:'sivapnlr80-cpu',repo:'gate-results',start:'2026-12-09',first:1,openFrom:'2026-12-09',exam:'2027-02-06'};
+var CFG={owner:'sivapnlr80-cpu',repo:'gate-results',start:'2026-12-09',first:1,openFrom:'2026-12-09',exam:'2027-02-06',maxSwitches:0}; // maxSwitches: auto-submit on this many tab/window switches (0 = never, only warn + log)
 var PFX='gate_';
 var LETTERS=['A','B','C','D'];
 var P=null,Q=[],st=[],cur=0,tick=null,submitted=false,result=null,endAt=0,qStart=0;
@@ -303,6 +310,7 @@ function pending(n){
 function openOld(n){if(istDate()<CFG.openFrom)return;loadPaper(n).then(function(p){P=p;openInst()}).catch(function(){alert('Day '+n+' paper దొరకలేదు')})}
 
 function openInst(){if(istDate()<CFG.openFrom){home();return}
+  $('swRule').textContent=CFG.maxSwitches?CFG.maxSwitches+' సార్లు బయటికి వెళ్తే paper దానంతట అదే submit అవుతుంది.':'';
   $('instMeta').innerHTML=esc(P.title)+' · '+nQ(P)+' questions · '+P.durationMin+' నిమిషాలు · '+maxOf(P)+' marks'+(isMock(P)?'<div class="banner">📝 <b>Full Mock = అసలు GATE BT లాగే.</b> GA 10 Q (15 marks) + BT 55 Q (85 marks) · 3 గంటలు. GA ముందు 15–20 నిమిషాల్లో పూర్తి చేయండి.</div>':'');
   var saved=ls('prog_'+pid(P));
   if(saved){$('agree').checked=true;startExam();return}
@@ -318,6 +326,7 @@ function startExam(){if(istDate()<CFG.openFrom){home();return}
   var saved=ls('prog_'+pid(P));
   if(saved&&saved.st.length===Q.length){st=saved.st;cur=saved.cur;endAt=saved.endAt;}
   else{st=Q.map(function(){return{ans:null,marked:false,visited:false,t:0}});cur=0;endAt=Date.now()+P.durationMin*60e3;}
+  PR=(saved&&saved.pr)||{switches:[],fsExits:0,reopens:saved?1:0};if(saved&&saved.pr)PR.reopens=(PR.reopens||0)+1;awayAt=0;goFull();
   ls('start_'+pid(P),ls('start_'+pid(P))||new Date().toISOString());
   $('hInfo').textContent=cfg().name+' · '+P.title;
   tabs();show('sExam');qStart=Date.now();render();
@@ -347,7 +356,7 @@ function lockUI(left){
   if(lk<=0&&!reminded&&left>0){reminded=true;var sk=skippedList(),free=sk.filter(function(i){return Q[i].type!=='mcq'}).length;
     if(sk.length){$('remind').innerHTML='⏰ <b>చివరి 15 నిమిషాలు.</b> ఇంకా <b>'+sk.length+'</b> questions answer చేయలేదు'+(free?' — వాటిలో <b>'+free+' MSQ/NAT (negative లేదు!)</b>, వాటిని తప్పకుండా attempt చేయండి':'')+'. MCQ: 2 options eliminate అయితేనే attempt:'+skipLinks(sk)+'<button onclick="$(\'remind\').style.display=\'none\'">Close</button>';$('remind').style.display='block'}}
 }
-function persist(){if(P&&!submitted)ls('prog_'+pid(P),{st:st,cur:cur,endAt:endAt})}
+function persist(){if(P&&!submitted)ls('prog_'+pid(P),{st:st,cur:cur,endAt:endAt,pr:PR})}
 function account(){var now=Date.now();st[cur].t+=Math.round((now-qStart)/1e3);qStart=now}
 function tabs(){
   $('tabs').innerHTML=P.sections.map(function(s,i){return '<button onclick="goSec('+i+')" id="tab'+i+'">'+esc(s.name)+'</button>'}).join('');
@@ -390,7 +399,7 @@ function act(a){
   var v=readInput();
   if(a==='clear'){st[cur].ans=null;st[cur].marked=false;render();persist();return}
   if(a==='saveNext'||a==='saveMark'){
-    if(v===null){alert('Answer select చేయండి, లేదా Mark for Review & Next వాడండి');return}
+    if(v===null){toast('Answer select చేయండి, లేదా Mark for Review & Next వాడండి');return}
     st[cur].ans=v;st[cur].marked=(a==='saveMark');
   }
   if(a==='markNext'){st[cur].marked=true;if(v!==null)st[cur].ans=v}
@@ -426,16 +435,18 @@ function buildResult(){
   result={day:P.day,id:P.id,kind:P.kind||'daily',date:P.date||dateOf(P.day),paper:P.title,candidate:cfg().name,
     startedAt:start,submittedAt:new Date().toISOString(),
     timeUsedMin:Math.round((P.durationMin*60e3-Math.max(0,endAt-Date.now()))/6e4),durationMin:P.durationMin,
+    proctor:{switches:PR?PR.switches:[],count:PR?PR.switches.length:0,awaySec:PR?PR.switches.reduce(function(a,x){return a+x.sec},0):0,fsExits:PR?PR.fsExits:0,reopens:PR?PR.reopens||0:0,limit:CFG.maxSwitches,autoSubmitted:autoReason||null},
     answers:Q.map(function(q,i){var a=st[i].ans;return{q:i+1,section:q.secName,type:q.type,marks:q.marks,
       answer:a===null?null:(q.type==='mcq'?LETTERS[a]:q.type==='msq'?a.slice().sort().map(function(k){return LETTERS[k]}).join(''):String(a)),marked:st[i].marked,visited:st[i].visited,timeSec:st[i].t}})};
 }
-function submitExam(auto){
+var autoReason=null;
+function submitExam(auto,why){autoReason=why||(auto?'time up':null);
   if(!auto&&lockLeft()>0){showSummary();return}
   if(!auto)account();
-  clearInterval(tick);submitted=true;buildResult();
+  clearInterval(tick);submitted=true;buildResult();$('guard').style.display='none';if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});
   ls('done_'+pid(P),true);ls('prog_'+pid(P),null);ls('last',result);
   var qd=ls('queue')||[];qd.push(result);ls('queue',qd);
-  $('doneMeta').textContent=result.paper+' · Time used: '+result.timeUsedMin+' min · Attempted: '+result.answers.filter(function(a){return a.answer!==null}).length+'/'+result.answers.length;
+  $('doneMeta').textContent=result.paper+' · Time used: '+result.timeUsedMin+' min · Attempted: '+result.answers.filter(function(a){return a.answer!==null}).length+'/'+result.answers.length+(result.proctor.count?' · Tab/window switches: '+result.proctor.count:'')+(why&&why!=='time up'?' · Auto-submitted: '+why:'');
   $('saveMsg').textContent='Upload అవుతోంది...';
   show('sDone');flushQueue();
 }
@@ -553,6 +564,7 @@ function dayDetail(n){
     if(!r){$('dayDet').innerHTML='<p><button class="pri" onclick="showDay('+n+')">📄 Day '+n+' full report చూడండి</button></p>';return}
     var h='<p><button class="pri" onclick="showDay('+n+')">📄 Day '+n+' full report చూడండి</button></p><div class="box" style="margin:12px 0;max-width:none;box-shadow:none;border:1px solid #e3e6ea"><h3 style="margin-top:0">Day '+r.day+' · '+r.date+' · '+r2(r.total)+'/'+r.maxMarks+'</h3>';
     h+='<p>'+r.correct+' correct · '+r.wrong+' wrong · '+r.skipped+' skipped · accuracy '+r.accuracy+'% · negative −'+r2(r.negLost||0)+' · time '+r.timeUsedMin+'/'+r.durationMin+' min</p>';
+    if(r.proctor)h+='<p class="'+(r.proctor.count?'warn':'ok')+'">🔒 Tab/window switches: '+r.proctor.count+(r.proctor.count?' ('+r.proctor.awaySec+' s బయట)':' ✔')+(r.proctor.autoSubmitted&&r.proctor.autoSubmitted!=='time up'?' · auto-submitted: '+esc(r.proctor.autoSubmitted):'')+'</p>';
     if(r.note)h+='<p><b>'+esc(r.note)+'</b></p>';
     if(r.actions&&r.actions.length)h+='<h4>రేపటికి చేయాల్సినవి</h4><ol>'+r.actions.map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ol>';
     if(r.mistakes.length){
@@ -709,6 +721,25 @@ function cKey(k){
   }
   cShow();
 }
+
+/* ---------- Exam lock: fullscreen + tab/window-switch detection (a web page cannot block other apps; it detects and logs) ---------- */
+var PR=null,awayAt=0;
+function examOn(){return P&&!submitted&&$('sExam').classList.contains('on')}
+function goFull(){var d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().catch(function(){})}
+function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(function(){t.style.display='none'},2500)}
+function away(){if(!examOn()||awayAt)return;awayAt=Date.now()}
+function back(){if(!awayAt)return;var sec=Math.max(1,Math.round((Date.now()-awayAt)/1e3));awayAt=0;if(!examOn())return;
+  PR.switches.push({at:new Date().toISOString(),sec:sec,q:cur+1});persist();
+  var n=PR.switches.length,m=CFG.maxSwitches;
+  if(m&&n>=m){account();submitExam(true,n+' tab/window switches');return}
+  guard('⚠️ Exam window వదిలి వెళ్లారు ('+n+(m?' / '+m:'')+')','మీరు '+sec+' seconds exam బయట ఉన్నారు (Q'+(cur+1)+'). ఇది time తో నాన్న report లో record అయింది.'+(m?' <b>ఇంకా '+(m-n)+' సార్లు బయటికి వెళ్తే paper దానంతట అదే submit అవుతుంది.</b>':''))}
+function guard(t,m){$('gTitle').textContent=t;$('gMsg').innerHTML=m;$('guard').style.display='flex'}
+function guardBack(){$('guard').style.display='none';goFull()}
+document.addEventListener('visibilitychange',function(){if(document.hidden)away();else back()});
+window.addEventListener('blur',away);window.addEventListener('focus',back);
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&examOn()){PR.fsExits++;persist();if($('guard').style.display!=='flex')guard('🔒 Fullscreen నుంచి బయటికి వచ్చారు','Exam fullscreen లోనే రాయాలి. క్రింది button నొక్కండి.')}});
+['copy','cut','contextmenu','selectstart'].forEach(function(ev){document.addEventListener(ev,function(e){if(examOn()&&!(e.target&&e.target.id==='numIn'))e.preventDefault()})});
+document.addEventListener('keydown',function(e){if(examOn()&&(e.ctrlKey||e.metaKey)&&/^[cfpsu]$/i.test(e.key))e.preventDefault()});
 
 function netInfo(){$('net').textContent=navigator.onLine?'● online':'○ offline'}
 window.addEventListener('online',function(){netInfo();syncStatus();flushQueue();syncReports();if($('sHome').classList.contains('on'))home()});
