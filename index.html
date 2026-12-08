@@ -90,7 +90,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 </style>
 </head>
 <body>
-<header><b>GATE 2027 BT CBT · Geethu</b><span id="hInfo"></span><span class="sp"></span><span id="cdown" class="cd"></span><span class="muted" style="color:#bfe">v1</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><button id="calcBtn" onclick="calcToggle()">🖩 Calculator</button><span id="timer"></span></header>
+<header><b>GATE 2027 BT CBT · Geethu</b><span id="hInfo"></span><span class="sp"></span><span id="cdown" class="cd"></span><span class="muted" style="color:#bfe">v2</span>&nbsp;<span id="net" class="muted" style="color:#cfe"></span><button id="calcBtn" onclick="calcToggle()">🖩 Calculator</button><span id="timer"></span></header>
 
 <div class="screen" id="sSetup"><div class="box">
   <h2>మొదటిసారి setup</h2>
@@ -230,8 +230,11 @@ function countdown(){var d=Math.ceil((Date.parse(CFG.exam+'T00:00:00+05:30')-Dat
 function saveSetup(){
   var c={name:$('setName').value.trim()||'Geethu',token:$('setTok').value.trim()||cfg().token||''};
   ls('cfg',c);$('setMsg').textContent='Testing...';
-  gh('GET','',null).then(function(r){
-    $('setMsg').innerHTML=r.ok?'<span class="ok">Token పనిచేస్తోంది ✔</span>':'<span class="warn">Token తప్పు (HTTP '+r.status+'). నాన్నని అడగండి.</span>';
+  // check the repo itself (works for an empty repo, and for classic ghp_ or fine-grained github_pat_ tokens)
+  fetch('https://api.github.com/repos/'+CFG.owner+'/'+CFG.repo,{headers:{'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json'}}).then(function(r){
+    if(!r.ok)return r;return r.json().then(function(j){return{ok:!j.permissions||j.permissions.push,status:j.permissions&&!j.permissions.push?'read-only':200}});
+  }).then(function(r){
+    $('setMsg').innerHTML=r.ok?'<span class="ok">Token పనిచేస్తోంది ✔</span>':'<span class="warn">'+(r.status===401?'Token తప్పు/expire అయింది (401).':r.status===404?'ఈ token కి gate-results repo access లేదు (404).':r.status==='read-only'?'Token కి write permission లేదు (Contents: Read and write కావాలి).':'Token check fail (HTTP '+r.status+').')+' నాన్నని అడగండి.</span>';
     if(r.ok)setTimeout(home,800);
   }).catch(function(){$('setMsg').innerHTML='<span class="warn">Internet లేదు. Token save అయింది, తర్వాత test అవుతుంది.</span>';setTimeout(home,1200)});
 }
