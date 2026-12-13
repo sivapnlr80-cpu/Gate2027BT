@@ -339,8 +339,8 @@ function startExam(){if(istDate()<CFG.openFrom){home();return}
   };
   f();tick=setInterval(f,500);
 }
-var LOCK_MS=15*60e3,reminded=false;
-function lockLeft(){return Math.max(0,endAt-Date.now()-Math.min(LOCK_MS,P.durationMin*60e3))}
+var LOCK_MS=15*60e3,reminded=false,OPEN_SUBMIT=[5]; // OPEN_SUBMIT: days where Siva unlocked Submit early (Day 5 mock, 2026-12-13)
+function lockLeft(){if(OPEN_SUBMIT.indexOf(+pid(P))>=0)return 0;return Math.max(0,endAt-Date.now()-Math.min(LOCK_MS,P.durationMin*60e3))}
 function skippedList(){var r=[];Q.forEach(function(q,i){if(st[i].ans===null)r.push(i)});return r}
 function skipLinks(list){
   var h='';P.sections.forEach(function(s,si){
