@@ -91,6 +91,14 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 #calc .kg button{margin:0;padding:6px 0;font-size:13px;background:#fff}
 #calc .kg button.op{background:#e6f0ec}#calc .kg button.eqk{background:#2e8b57;color:#fff;border-color:#2e8b57}
 #calc .kg button.clr{background:#f8d7d3}
+.bk-sec{margin:16px 0 4px;color:#0b6e4f;border-bottom:1px solid #e3e6ea}
+.bk-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #e8ece9;flex-wrap:wrap}
+.bk-row .nm{flex:1;min-width:180px}.bk-row button{margin:0}
+.chip{display:inline-flex;width:34px;height:30px;align-items:center;justify-content:center;border:1px solid #bbb;border-radius:4px;margin:2px;cursor:pointer;font-size:13px;background:#f4f4f4}
+.chip.ok{background:#27ae60;color:#fff;border-color:#27ae60}.chip.bad{background:#e74c3c;color:#fff;border-color:#e74c3c}.chip.sk{background:#f39c12;color:#fff;border-color:#f39c12}.chip.cur{outline:3px solid #f1c40f}
+.fb{border-radius:6px;padding:10px 14px;margin:12px 0;white-space:pre-wrap}.fb.ok{background:#e8f5e9;border:1px solid #2e8b57}.fb.bad{background:#fdecea;border:1px solid #c0392b}.fb.sk{background:#fff7e0;border:1px solid #f1c40f}
+.opt.right{background:#e8f5e9;border-color:#2e8b57}.opt.wrongp{background:#fdecea;border-color:#c0392b}
+#prNum{width:220px;font-size:18px}
 </style>
 </head>
 <body>
@@ -112,6 +120,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   <div id="repBanner"></div>
   <div id="focusBox"></div>
   <div id="pending"></div>
+  <p><button class="pri" onclick="openBank()">📚 Question Bank – topic-wise practice (timer ledu)</button></p>
   <p><button class="blue" onclick="openReports()">📊 Reports &amp; Progress</button></p>
   <p id="queueMsg"></p>
   <details style="margin-top:18px"><summary class="muted">పాత papers / settings</summary>
@@ -130,6 +139,25 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   <div id="dayBody" class="md"></div>
 </div></div>
 
+<div class="screen" id="sBank"><div class="box rbox">
+  <div style="display:flex;align-items:center"><h2 style="margin:0;flex:1">📚 Question Bank</h2><button onclick="home()">Home</button></div>
+  <div id="bankBody"><p>Load అవుతోంది...</p></div>
+</div></div>
+<div class="screen" id="sPr"><div class="box rbox">
+  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b id="prTitle" style="flex:1"></b><button onclick="calcToggle()">🖩 Calculator</button><button onclick="openBank()">Topics</button></div>
+  <div id="prChips" style="margin:8px 0"></div>
+  <div class="qhead"><span id="prNo"></span><small id="prMeta"></small></div>
+  <div class="qtext" id="prText"></div>
+  <div id="prBody"></div>
+  <div id="prFb"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:10px">
+    <button onclick="prGo(BI-1)" id="prBack">&lt;&lt; Back</button>
+    <button class="pri" id="prCheck" onclick="prCheck(false)">Check answer</button>
+    <button id="prShow" onclick="prCheck(true)">Answer chupinchu (skip)</button>
+    <span style="flex:1"></span><span class="muted" id="prTime"></span>
+    <button class="blue" onclick="prGo(BI+1)" id="prNext">Next &gt;&gt;</button>
+  </div>
+</div></div>
 <div class="screen" id="sInst"><div class="box">
   <h2>Instructions</h2>
   <p id="instMeta"></p>
@@ -217,7 +245,7 @@ var PFX='gate_';
 var LETTERS=['A','B','C','D'];
 var P=null,Q=[],st=[],cur=0,tick=null,submitted=false,result=null,endAt=0,qStart=0;
 function $(i){return document.getElementById(i)}
-function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});var ex=id==='sExam';$('timer').style.display=ex?'inline-block':'none';$('calcBtn').style.display=ex?'inline-block':'none';if(!ex)calcToggle(false)}
+function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});var ex=id==='sExam';$('timer').style.display=ex?'inline-block':'none';$('calcBtn').style.display=ex?'inline-block':'none';if(!ex&&id!=='sPr')calcToggle(false)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ls(k,v){k=PFX+k;try{if(v===undefined){var x=localStorage.getItem(k);return x?JSON.parse(x):null}if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 // papers open at 04:30 IST: shift the IST clock back 4.5 h so the "paper day" rolls over at 04:30
@@ -279,6 +307,7 @@ function home(){
     retryT=setTimeout(home,300000);return}
   oldDays(n);pending(n);repBanner();focusCard();syncStatus();syncReports();
   if(ls('done_'+n)){$('homeBody').innerHTML='<p class="ok"><b>ఈరోజు paper submit అయిపోయింది ✔</b></p><p>సాయంత్రం report నాన్నకి వెళ్తుంది. రేపు ఉదయం కొత్త paper వస్తుంది.</p>';return}
+  if(REMOVED.indexOf(n)>=0){$('homeBody').innerHTML='<p><b>ఈరోజు timed paper లేదు.</b></p><p>📚 Question Bank lo topic-wise practice cheyyandi (timer ledu).</p>';return}
   $('homeBody').innerHTML='<p>ఈరోజు paper load అవుతోంది...</p>';
   loadPaper(n).then(function(p){ready(p);prefetchPapers()}).catch(function(){
     $('homeBody').innerHTML='<p class="warn">ఈరోజు paper ఇంకా రాలేదు (ఉదయం 4:30 తర్వాత వస్తుంది) లేదా internet లేదు.</p><p class="muted">ప్రతి 5 నిమిషాలకు దానంతట అదే మళ్లీ check చేస్తుంది.</p><button class="blue" onclick="home()">ఇప్పుడే మళ్లీ check చేయండి</button>';
@@ -296,12 +325,12 @@ function ready(p){
   P=p;
 }
 function oldDays(n){
-  var h='';for(var i=Math.max(1,n-14);i<n;i++){h+='<button onclick="openOld('+i+')"'+(ls('done_'+i)?' disabled title="submitted"':'')+'>Day '+i+'</button>'}
+  var h='';for(var i=Math.max(1,n-14);i<n;i++){if(REMOVED.indexOf(i)>=0)continue;h+='<button onclick="openOld('+i+')"'+(ls('done_'+i)?' disabled title="submitted"':'')+'>Day '+i+'</button>'}
   $('oldDays').innerHTML=h||'<span class="muted">ఇంకా పాత papers లేవు</span>';
 }
 function pending(n){
   $('pending').innerHTML='';
-  var days=[];for(var i=Math.max(1,n-7);i<n;i++)if(!ls('done_'+i))days.push(i);
+  var days=[];for(var i=Math.max(1,n-7);i<n;i++)if(!ls('done_'+i)&&REMOVED.indexOf(i)<0)days.push(i);
   Promise.all(days.map(function(d){if(ls('paper_'+d))return Promise.resolve(d);return fetch('papers/day'+d+'.js',{method:'HEAD',cache:'no-store'}).then(function(r){return r.ok?d:0}).catch(function(){return 0})}))
   .then(function(a){a=a.filter(Boolean);if(!a.length)return;
     $('pending').innerHTML='<h3 class="warn">పూర్తి చేయాల్సిన పాత papers</h3>'+a.map(function(d){return '<button class="org" onclick="openOld('+d+')">Day '+d+(ls('prog_'+d)?' (continue)':'')+'</button>'}).join('');
@@ -339,7 +368,7 @@ function startExam(){if(istDate()<CFG.openFrom){home();return}
   };
   f();tick=setInterval(f,500);
 }
-var LOCK_MS=15*60e3,reminded=false,OPEN_SUBMIT=[5,13]; // OPEN_SUBMIT: days where Submit is open early (Day 5 mock, Siva 2026-12-13; Day 13 topic-wise practice, 2026-12-21)
+var LOCK_MS=15*60e3,reminded=false,OPEN_SUBMIT=[5]; // OPEN_SUBMIT: days where Siva unlocked Submit early (Day 5 mock, 2026-12-13)
 function lockLeft(){if(OPEN_SUBMIT.indexOf(+pid(P))>=0)return 0;return Math.max(0,endAt-Date.now()-Math.min(LOCK_MS,P.durationMin*60e3))}
 function skippedList(){var r=[];Q.forEach(function(q,i){if(st[i].ans===null)r.push(i)});return r}
 function skipLinks(list){
@@ -752,6 +781,94 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(r){r.update();setInterval(function(){r.update()},600000)});
   var reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!reloaded&&!(P&&st.length&&!submitted&&$('sExam').classList.contains('on'))){reloaded=true;location.reload()}});
 }
+// ---------- Question Bank (Siva 2026-12-21: untimed topic-wise practice, answer + steps after each question) ----------
+var REMOVED=[13]; // Day 13 timed paper withdrawn (Siva 2026-12-21: no 3-hour paper; its questions are in the bank)
+REMOVED.forEach(function(d){ls('paper_'+d,null)});
+var BANK=null,BTOP=null,BQ=[],BI=0,BMODE='all',bT0=0,bTick=null,bDirty=ls('bank_dirty')||false,bSyncT=null;
+function blog(){return ls('bank_log')||{}}
+function loadBank(){
+  return new Promise(function(res,rej){
+    window.BANK=null;var s=document.createElement('script');s.src='bank/bank.js?v='+Date.now();
+    s.onload=function(){s.remove();if(window.BANK){BANK=window.BANK;try{ls('bank_cache',BANK)}catch(e){}res(BANK)}else{var c=ls('bank_cache');c?res(BANK=c):rej()}};
+    s.onerror=function(){s.remove();var c=ls('bank_cache');c?res(BANK=c):rej()};
+    document.head.appendChild(s);
+  });
+}
+function bStat(t){var L=blog(),a=0,ok=0,bad=0;t.qs.forEach(function(q){var r=L[q.id];if(r){a++;if(r.ok)ok++;else bad++}});return{a:a,ok:ok,bad:bad,n:t.qs.length}}
+function openBank(){
+  clearInterval(bTick);show('sBank');$('bankBody').innerHTML='<p>Load అవుతోంది...</p>';
+  loadBank().then(function(){
+    var L=blog(),tot=0,att=0,ok=0,h='',sec='';
+    BANK.topics.forEach(function(t){var x=bStat(t);tot+=x.n;att+=x.a;ok+=x.ok});
+    h+='<div class="kpis">'+kpi(tot,'Questions in bank')+kpi(att,'Attempted')+kpi(att?Math.round(100*ok/att)+'%':'–','Correct')+'</div>';
+    h+='<p class="muted">'+esc(BANK.note||'')+'</p><p class="muted">Timer ledu. Prathi question paper meeda step by step solve chesi, answer enter chesi <b>Check answer</b> nokkandi — correct answer, steps, gurthu vastayi. Wrong ayinavi tarvata <b>Wrong ones again</b> lo malli cheyyandi.</p>';
+    BANK.topics.forEach(function(t,i){
+      if(t.section!==sec){sec=t.section;h+='<h3 class="bk-sec">'+esc(sec)+'</h3>'}
+      var x=bStat(t);
+      h+='<div class="bk-row"><span class="nm"><b>'+esc(t.name)+'</b><br><span class="muted">'+x.n+' Q · done '+x.a+' · ✔ '+x.ok+' · ✘ '+x.bad+'</span></span>'+
+        '<button class="pri" onclick="openTopic('+i+',\'all\')">'+(x.a&&x.a<x.n?'Continue':x.a===x.n?'Again':'Start')+'</button>'+
+        (x.bad?'<button class="org" onclick="openTopic('+i+',\'wrong\')">Wrong ones again ('+x.bad+')</button>':'')+'</div>';
+    });
+    $('bankBody').innerHTML=h;bankSync();
+  }).catch(function(){$('bankBody').innerHTML='<p class="warn">Question bank load kaaledu — internet check cheyyandi.</p><button onclick="openBank()">Malli try</button>'});
+}
+function openTopic(i,mode){
+  BTOP=BANK.topics[i];BMODE=mode;var L=blog();
+  BQ=BTOP.qs.filter(function(q){return mode==='all'||(L[q.id]&&!L[q.id].ok)});
+  if(!BQ.length){openBank();return}
+  BI=0;if(mode==='all'){for(var k=0;k<BQ.length;k++)if(!L[BQ[k].id]){BI=k;break}}
+  show('sPr');prRender();
+}
+function prRender(){
+  var q=BQ[BI],r=blog()[q.id],L=blog();
+  $('prTitle').textContent=BTOP.name+(BMODE==='wrong'?' · wrong ones again':'');
+  $('prChips').innerHTML=BQ.map(function(x,k){var y=L[x.id];return '<span class="chip'+(y?(y.ok?' ok':y.g===null?' sk':' bad'):'')+(k===BI?' cur':'')+'" onclick="prGo('+k+')">'+(k+1)+'</span>'}).join('');
+  $('prNo').textContent='Q '+(BI+1)+' / '+BQ.length;
+  $('prMeta').textContent=(q.type==='mcq'?'MCQ · one correct':'NAT · type the number')+' · '+q.marks+' mark'+(q.marks>1?'s':'')+' · '+q.diff+(q.pattern?' · '+q.pattern:'');
+  $('prText').textContent=q.text;
+  var h='',fresh=BMODE==='wrong'||!r;
+  if(q.type==='mcq')q.options.forEach(function(o,k){h+='<label class="opt" id="po'+k+'"><input type="radio" name="po" value="'+k+'"><span><b>('+LETTERS[k]+')</b> '+esc(o)+'</span></label>'});
+  else h='<div><input type="text" id="prNum" inputmode="decimal" autocomplete="off" placeholder="your answer"><p class="muted">Question cheppina decimal places ki round cheyyandi. Negative ayithe − tho.</p></div>';
+  $('prBody').innerHTML=h;$('prFb').innerHTML='';
+  $('prBack').disabled=BI===0;$('prNext').disabled=BI===BQ.length-1;
+  $('prCheck').disabled=false;$('prShow').disabled=false;
+  clearInterval(bTick);bT0=Date.now();bTick=setInterval(function(){var s=Math.round((Date.now()-bT0)/1000);$('prTime').textContent='⏱ '+Math.floor(s/60)+':'+('0'+s%60).slice(-2)},1000);
+  if(!fresh)prShowFb(q,r,true);
+}
+function prGo(k){if(k<0||k>=BQ.length)return;BI=k;prRender();window.scrollTo(0,0)}
+function prCorrect(q,g){if(g===null||g===undefined||g==='')return false;if(q.type==='mcq')return +g===q.answer;var v=parseFloat(g);return !isNaN(v)&&v>=q.range[0]-1e-9&&v<=q.range[1]+1e-9}
+function prCheck(skip){
+  var q=BQ[BI],g=null;
+  if(!skip){if(q.type==='mcq'){var c=document.querySelector('input[name=po]:checked');g=c?+c.value:null}else{g=$('prNum').value.trim().replace('−','-');if(g===''||isNaN(parseFloat(g)))g=null}
+    if(g===null){toast('Mundu answer ivvandi (leda "Answer chupinchu")');return}}
+  var L=blog(),old=L[q.id],sec=Math.round((Date.now()-bT0)/1000);
+  var r={g:g,ok:prCorrect(q,g),t:sec,at:new Date().toISOString(),n:(old?old.n:0)+1,first:old?old.first:prCorrect(q,g)};
+  L[q.id]=r;ls('bank_log',L);clearInterval(bTick);
+  prShowFb(q,r,false);bDirty=true;ls('bank_dirty',true);clearTimeout(bSyncT);bSyncT=setTimeout(bankSync,15000);
+  $('prChips').innerHTML=BQ.map(function(x,k){var y=L[x.id];return '<span class="chip'+(y?(y.ok?' ok':y.g===null?' sk':' bad'):'')+(k===BI?' cur':'')+'" onclick="prGo('+k+')">'+(k+1)+'</span>'}).join('');
+}
+function prShowFb(q,r,old){
+  var ans=q.type==='mcq'?'('+LETTERS[q.answer]+') '+q.options[q.answer]:q.answerText+(q.range[0]!==q.range[1]?'  (accepted '+q.range[0]+' to '+q.range[1]+')':'');
+  var cls=r.g===null?'sk':r.ok?'ok':'bad';
+  var head=r.g===null?'Skip chesaru — answer kindha undi.':r.ok?'✔ Correct!':'✘ Wrong — mee answer: '+(q.type==='mcq'?'('+LETTERS[r.g]+')':r.g);
+  if(q.type==='mcq'){var a=$('po'+q.answer);if(a)a.classList.add('right');if(r.g!==null&&!r.ok&&$('po'+r.g))$('po'+r.g).classList.add('wrongp');
+    document.querySelectorAll('input[name=po]').forEach(function(x){x.disabled=true;if(r.g!==null&&+x.value===r.g)x.checked=true})}
+  else{$('prNum').value=r.g===null?'':r.g;$('prNum').disabled=true}
+  $('prFb').innerHTML='<div class="fb '+cls+'"><b>'+head+'</b>'+(old?' <span class="muted">(mundu chesindi · '+r.t+' s)</span>':' <span class="muted">('+r.t+' s)</span>')+'\n<b>Answer:</b> '+esc(ans)+'\n\n<b>Steps:</b> '+esc(q.sol)+'\n\n👀 <b>Gurthu:</b> '+esc(q.spot)+'</div>'+(old?'<button onclick="prRetry()">Malli try cheyyi</button>':'');
+  $('prCheck').disabled=true;$('prShow').disabled=true;
+}
+function prRetry(){var q=BQ[BI];$('prFb').innerHTML='';$('prCheck').disabled=false;$('prShow').disabled=false;
+  if(q.type==='mcq')document.querySelectorAll('input[name=po]').forEach(function(x){x.disabled=false;x.checked=false;x.parentNode.classList.remove('right','wrongp')});
+  else{$('prNum').disabled=false;$('prNum').value=''}bT0=Date.now();}
+function bankSync(){
+  if(!bDirty||!cfg().token||!navigator.onLine)return;
+  var L=blog(),path='practice/bank-log.json',body={candidate:cfg().name,updated:new Date().toISOString(),log:L};
+  gh('GET',path).then(function(r){return r.ok?r.json():{}}).then(function(j){
+    return gh('PUT',path,{message:'Question bank practice log ('+Object.keys(L).length+' Q)',content:b64(JSON.stringify(body,null,1)),sha:j.sha});
+  }).then(function(r){if(r.ok){bDirty=false;ls('bank_dirty',false)}}).catch(function(){});
+}
+setInterval(bankSync,180000);
+
 $('setName').value=cfg().name||'Geethu';
 calcInit();netInfo();home();
 </script>
