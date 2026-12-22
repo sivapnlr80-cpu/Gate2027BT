@@ -107,6 +107,12 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 .lad{display:flex;gap:4px;align-items:flex-end;margin:12px 0;overflow-x:auto}.lad div{flex:1;min-width:44px;text-align:center;font-size:12px;color:#555}.lad i{display:block;background:#cfe3da;border-radius:4px 4px 0 0;margin-top:2px}.lad .got i{background:#0b6e4f}.lad b{color:#222;font-size:14px}
 .tp{border-bottom:1px solid #e3e6ea;padding:8px 0}.tp .hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tp .hd>b{flex:1;min-width:200px}.tp .hbar{width:110px}.tp button{margin:0}
 .rt .n{font-size:26px;font-weight:700;color:#0b6e4f}
+.yr{display:grid;grid-template-columns:44px 1fr 150px;gap:8px;align-items:center;margin:6px 0;font-size:14px}.yr .t{height:16px;background:#eef3f1;border-radius:4px;position:relative}.yr .t i{position:absolute;top:0;bottom:0;border-radius:4px}
+.map{width:100%;max-width:880px;display:block}.map text{font-size:14px;fill:#222}.map .s{font-size:12px;fill:#555}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.sk>div{border-radius:6px;padding:10px 14px}.sk span{display:block;padding:3px 0}
+.lk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #e3e6ea}.lk a{font-weight:600;color:#0b6e4f}.lk .g{flex:1;min-width:200px}.lk button,.lk select{margin:0;font:inherit}
+#cp_job textarea{font:inherit;font-size:14px;width:100%;padding:8px;border:1px solid #aaa;border-radius:4px}.f3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.kw{display:inline-block;padding:2px 9px;border-radius:10px;margin:2px;font-size:13px}.kw.y{background:#dff3e4;color:#23733a}.kw.n{background:#fde2e0;color:#b03a2e}
 .qa{border:1px solid #e3e6ea;border-radius:6px;padding:10px 14px;margin:10px 0;overflow-wrap:anywhere}
 </style>
 </head>
@@ -155,9 +161,10 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 </div></div>
 <div class="screen" id="sCar"><div class="box rbox">
   <div style="display:flex;align-items:center"><h2 style="margin:0;flex:1">🧭 Career Roadmap</h2><button onclick="home()">Home</button></div>
-  <div class="chips" style="margin:12px 0"><button id="ct_gate" class="cur" onclick="carTab('gate')">🎯 GATE 80+ plan</button><button id="ct_body" onclick="carTab('body')">🧭 Career</button><button id="ct_ask" onclick="carTab('ask')">💬 Doubt adugu</button></div>
+  <div class="chips" style="margin:12px 0"><button id="ct_gate" class="cur" onclick="carTab('gate')">🎯 GATE 80+ plan</button><button id="ct_body" onclick="carTab('body')">🧭 Career map</button><button id="ct_job" onclick="carTab('job')">📄 Resume, messages, jobs</button><button id="ct_ask" onclick="carTab('ask')">💬 Doubt adugu</button></div>
   <div id="cp_gate"><p>Load అవుతోంది...</p></div>
   <div id="cp_body" style="display:none"><div id="carBody"><p>Load అవుతోంది...</p></div></div>
+  <div id="cp_job" style="display:none"><p>Load అవుతోంది...</p></div>
   <div id="cp_ask" style="display:none">
   <p class="muted" id="carNote"></p>
   <div id="carFaq"></div>
@@ -902,10 +909,78 @@ function openCareer(){
     .catch(function(){$('carBody').innerHTML='<p class="warn">Roadmap load kaaledu — internet check cheyyandi.</p><button onclick="openCareer()">Malli try</button>'});
   Promise.all([ghRaw('career/gate_plan.json'),ghRaw('career/gate_perf.json')]).then(function(a){GP=a[0];GF=a[1];gateRender()})
     .catch(function(){$('cp_gate').innerHTML='<p class="warn">GATE plan load kaaledu — internet check cheyyandi.</p><button onclick="openCareer()">Malli try</button>'});
+  ghRaw('career/tools.json').then(function(j){CT=j;toolsRender();if(CAR)carRender()}).catch(function(){$('cp_job').innerHTML='<p class="warn">Load kaaledu — internet check cheyyandi.</p>'});
   carTab(carQs().some(function(x){return x.a&&!x.seen})?'ask':'gate');carSync();
 }
+function extA(u,t){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' ↗</a>'}
+var CT=null;
+function copyTxt(t){var ok=function(){toast('Copy ayyindi')},fb=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Select chesi copy cheyyi')}a.remove()};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+function resText(r){return r.head[0]+'\n'+r.title+'\n'+r.head[1]+'\n'+r.sections.map(function(s){return '\n'+s[0].toUpperCase()+'\n'+s[1].map(function(x){return (x[0]==='b'?'- ':'')+x[1]}).join('\n')}).join('\n')}
+function resPick(i){$('rsTxt').value=ls('res_'+CT.resumes[i].id)||resText(CT.resumes[i]);$('rsTxt').dataset.i=i;document.querySelectorAll('#rsPick button').forEach(function(b,k){b.classList.toggle('cur',k===i)});atsRun()}
+function resSave(){ls('res_'+CT.resumes[+$('rsTxt').dataset.i].id,$('rsTxt').value)}
+function resReset(){ls('res_'+CT.resumes[+$('rsTxt').dataset.i].id,null);resPick(+$('rsTxt').dataset.i)}
+function resFile(){
+  var r=CT.resumes[+$('rsTxt').dataset.i];toast('Download avutondi...');
+  fetch('https://api.github.com/repos/'+CFG.owner+'/'+CFG.repo+'/contents/career/files/'+r.file,{headers:{'Authorization':'Bearer '+cfg().token,'Accept':'application/vnd.github.raw+json'}}).then(function(x){if(!x.ok)throw 0;return x.blob()}).then(function(b){
+    var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=r.file;document.body.appendChild(a);a.click();a.remove()}).catch(function(){toast('Download kaaledu, net check cheyyi')});
+}
+function hasKw(t,k){return new RegExp('(^|[^a-z0-9])'+k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z0-9])').test(t)}
+function atsRun(){
+  var r=$('rsTxt').value,rl=r.toLowerCase(),j=$('jdTxt').value.toLowerCase(),h='';
+  if(j.trim()){
+    // single-letter "R" needs its original case, or every stray "r" would count
+    var want=CT.vocab.filter(function(k){return k==='R'?/(^|[^A-Za-z0-9&])R(?![A-Za-z0-9&])/.test($('jdTxt').value):hasKw(j,k)}),
+        have=want.filter(function(k){return k==='R'?/(^|[^A-Za-z0-9&])R(?![A-Za-z0-9&])/.test(r):hasKw(rl,k)}),miss=want.filter(function(k){return have.indexOf(k)<0});
+    h+=want.length?'<h4>Job keywords: '+have.length+' / '+want.length+' unnayi</h4><p>'+have.map(function(k){return '<span class="kw y">✓ '+esc(k)+'</span>'}).join('')+miss.map(function(k){return '<span class="kw n">✗ '+esc(k)+'</span>'}).join('')+'</p>'+(miss.length?'<p>Red vaatilo nuvvu nijamga chesinavi/vachinavi matrame resume lo add chey. Raanivi pettaku; interview lo adugutaru.</p>':''):'<p class="muted">Ee text lo telisina skill keywords dorakaledu. Full job description paste chey.</p>';
+  }
+  var w=r.split(/\s+/).filter(Boolean).length,C=[
+    [!/\[[^\]]+\]/.test(r),'Brackets [ ] anni fill ayyayi','Inka fill cheyyalsinavi: '+(r.match(/\[[^\]]+\]/g)||[]).join(' ')],
+    [/[\w.]+@[\w.]+\.\w+/.test(r),'Email undi','Email ledu'],
+    [/(\+91|\b[6-9]\d{4})[\s-]?\d{5}/.test(r),'Phone number undi','Phone number ledu'],
+    [/linkedin\.com/i.test(r),'LinkedIn link undi','LinkedIn link ledu'],
+    [['summary','skills','experience','projects','education'].every(function(k){return rl.indexOf(k)>=0}),'Standard headings anni unnayi','Summary, Skills, Experience, Projects, Education headings undali'],
+    [w<=550,'Length okay ('+w+' words, 1 page)','Ekkuva undi ('+w+' words). 550 lopu tagginchu'],
+    [(r.match(/^- .*\d/gm)||[]).length>=2,'Bullets lo numbers unnayi','Bullets lo nijamaina numbers takkuva (enni datasets, records, metrics?)']];
+  h+='<h4>Resume checks</h4>'+C.map(function(c){return '<div class="'+(c[0]?'ok':'warn')+'">'+(c[0]?'✔ ':'✘ ')+esc(c[0]?c[1]:c[2])+'</div>'}).join('')+'<p class="muted">Idi app lo simple check. Company ATS lopala score enta istundo evariki teliyadu.</p>';
+  $('atsOut').innerHTML=h;
+}
+function msgRun(){var v=function(i,d){return $(i).value.trim()||d},m=CT.messages[+$('mgT').value];
+  $('mgHint').textContent=m[1].replace('{role}',v('mgR','{role}'));$('mgOut').value=m[2].split('{name}').join(v('mgN','{name}')).split('{company}').join(v('mgC','{company}')).split('{role}').join(v('mgR','{role}')).split('{link}').join(v('mgL','{link}'))}
+function msgCopy(){var t=$('mgOut').value;if(/\{(name|company|role|link)\}/.test(t)){toast('Mundu name, company, role fill chey');return}copyTxt(t)}
+var JS=['To apply','Applied','Test/Interview','Offer','Rejected'];
+function jobs(){return ls('jobs')||[]}
+function jobSave(J){ls('jobs',J);ls('jobs_dirty',true);jobList();jobSync()}
+function jobAdd(c,r,u){if(!c){c=$('jbC').value.trim();r=$('jbR').value.trim();u=$('jbU').value.trim();if(!c){toast('Company peru rayi');return}$('jbC').value=$('jbR').value=$('jbU').value=''}
+  var J=jobs();J.unshift({id:Date.now(),c:c,r:r||'',u:/^https?:\/\//.test(u||'')?u:'',s:'To apply',at:istDate(),ap:null});jobSave(J);toast('Tracker lo add ayyindi')}
+function jobSet(id,s){var J=jobs();J.forEach(function(x){if(x.id===id){x.s=s;if(s==='Applied'&&!x.ap)x.ap=istDate()}});jobSave(J)}
+function jobDel(id){jobSave(jobs().filter(function(x){return x.id!==id}))}
+function jobList(){if(!$('jbList'))return;var J=jobs(),t=Date.parse(istDate());
+  $('jbList').innerHTML='<p class="muted">'+JS.map(function(s){return s+': '+J.filter(function(x){return x.s===s}).length}).join(' · ')+'</p>'+J.map(function(x){var due=x.s==='Applied'&&x.ap&&(t-Date.parse(x.ap))/864e5>=7;
+    return '<div class="lk"><span class="g"><b>'+esc(x.c)+'</b> '+esc(x.r)+' '+(x.u?extA(x.u,'link'):'')+(due?'<br><span class="warn">7 rojulu ayyayi, follow-up message pampu</span>':'')+'</span><select aria-label="Status" onchange="jobSet('+x.id+',this.value)">'+JS.map(function(s){return '<option'+(s===x.s?' selected':'')+'>'+s+'</option>'}).join('')+'</select><button onclick="jobDel('+x.id+')">Remove</button></div>'}).join('')}
+function jobSync(){if(!ls('jobs_dirty')||!cfg().token||!navigator.onLine)return;var p='career/job-log.json';
+  gh('GET',p).then(function(r){return r.ok?r.json():{}}).then(function(j){return gh('PUT',p,{message:'Job tracker',content:b64(JSON.stringify({updated:new Date().toISOString(),jobs:jobs()},null,1)),sha:j.sha})}).then(function(r){if(r.ok)ls('jobs_dirty',null)}).catch(function(){})}
+function toolsRender(){
+  $('cp_job').innerHTML='<h3>1. ATS resume</h3><div id="rsPick" class="chips">'+CT.resumes.map(function(r,i){return '<button onclick="resPick('+i+')">'+esc(r.name)+'</button>'}).join('')+'</div>'+
+    '<p class="muted">Job type batti resume select chey. Ikkada edit chesthe ee device lo save avutundi. Word file lo brackets [ ] fill chesi pampu.</p><textarea id="rsTxt" rows="14" aria-label="Resume text" oninput="resSave();atsRun()"></textarea>'+
+    '<button class="pri" onclick="resFile()">Word file download</button><button onclick="copyTxt($(\'rsTxt\').value)">Copy text</button><button onclick="resReset()">Original ki marchu</button>'+
+    '<label class="f" for="jdTxt">Job description paste chey (keywords match chustundi)</label><textarea id="jdTxt" rows="5" oninput="atsRun()"></textarea><div id="atsOut"></div>'+
+    '<h3>2. Alumni, referral, recruiter messages</h3><div class="f3"><div><label class="f" for="mgT">Message type</label><select id="mgT" style="font:inherit;padding:7px;width:100%" onchange="msgRun()">'+CT.messages.map(function(m,i){return '<option value="'+i+'">'+esc(m[0])+'</option>'}).join('')+'</select></div>'+
+    [['mgN','Vaari peru','Priya'],['mgC','Company','IQVIA'],['mgR','Role','Data Analyst'],['mgL','Job link','https://...']].map(function(f){return '<div><label class="f" for="'+f[0]+'">'+f[1]+'</label><input type="text" id="'+f[0]+'" placeholder="'+f[2]+'" oninput="msgRun()"></div>'}).join('')+'</div>'+
+    '<p id="mgHint" class="muted"></p><textarea id="mgOut" rows="12" aria-label="Message"></textarea><button class="pri" onclick="msgCopy()">Copy</button><p class="muted">Vaaraniki 5 mandiki, vaari profile chusi okka line maarchi pampu. Andariki ade message pampaku.</p>'+
+    '<h3>3. Jobs, internships ki apply</h3><ol>'+CT.steps.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+CT.companies.map(function(c,i){return '<div class="lk"><span class="g">'+extA(c[2],c[0])+'<br><span class="muted">'+esc(c[1])+' · '+(c[3]==='da'?'Data Analyst':'Clinical Data')+' resume</span></span><button onclick="jobAdd(CT.companies['+i+'][0],\'\',CT.companies['+i+'][2])">+ Tracker</button></div>'}).join('')+
+    '<p class="banner">'+esc(CT.skipNote)+'</p><h4>Naa applications</h4><div class="f3"><input type="text" id="jbC" aria-label="Company" placeholder="Company"><input type="text" id="jbR" aria-label="Role" placeholder="Role"><input type="text" id="jbU" aria-label="Link" placeholder="https:// link"></div><button class="pri" onclick="jobAdd()">+ Add</button><div id="jbList"></div>';
+  resPick(0);msgRun();jobList();jobSync();
+}
+function mapSvg(){
+  var B=function(x,y,w,t,u,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="56" rx="8" fill="'+c+'" stroke="#0b6e4f"/><text x="'+(x+w/2)+'" y="'+(y+24)+'" text-anchor="middle" font-weight="700">'+t+'</text><text class="s" x="'+(x+w/2)+'" y="'+(y+43)+'" text-anchor="middle">'+u+'</text>'},
+      A=function(d){return '<path d="'+d+'" fill="none" stroke="#0b6e4f" stroke-width="2" marker-end="url(#ah)"/>'};
+  return '<div style="overflow-x:auto"><svg class="map" style="min-width:640px" viewBox="0 0 880 250" role="img" aria-label="Career map: GATE, then result, then three routes"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#0b6e4f"/></marker></defs>'+
+    B(5,97,150,'GATE first','Ippudu – 21 Feb','#cfe3da')+B(200,97,160,'SQL, Power BI','22 Feb – 31 Mar','#f4faf7')+B(405,97,150,'GATE result','19 Mar','#fff7e0')+
+    B(640,10,235,'M.Tech','Score baaga vasthe','#f4faf7')+B(640,97,235,'Healthcare Data Analyst','MAIN route','#cfe3da')+B(640,184,235,'Clinical Data Management','Jun 30 varaku offer lekapothe','#f4faf7')+
+    A('M155 125H196')+A('M360 125H401')+A('M555 125C600 125 595 38 636 38')+A('M555 125H636')+A('M555 125C600 125 595 212 636 212')+'</svg></div>';
+}
 var GP=null,GF=null,CTAB='gate';
-function carTab(t){CTAB=t;['gate','body','ask'].forEach(function(k){$('cp_'+k).style.display=k===t?'block':'none';$('ct_'+k).classList.toggle('cur',k===t)});carList()}
+function carTab(t){CTAB=t;['gate','body','job','ask'].forEach(function(k){$('cp_'+k).style.display=k===t?'block':'none';$('ct_'+k).classList.toggle('cur',k===t)});carList()}
 function carPractice(id){loadBank().then(function(){for(var i=0;i<BANK.topics.length;i++)if(BANK.topics[i].id===id){openTopic(i,'all');window.scrollTo(0,0);return}toast('Ee topic bank lo ledu')}).catch(function(){toast('Question bank load kaaledu')})}
 function tname(t){return t.name.split(' – ')[0].split(' (')[0]}
 function topicRow(t,extra){
@@ -918,6 +993,9 @@ function gateRender(){
   var full=GF.papers.filter(function(p){return p.max===100}),t=istDate(),H=function(v){return Math.round(v*1.1)};
   var h='<h3>Ippudu '+r2(GF.mock)+' → target '+GP.target+'+</h3><div class="lad">'+full.map(function(p){return '<div class="got"><b>'+Math.round(p.got)+'</b><i style="height:'+H(p.got)+'px"></i>Day '+p.day+'</div>'}).join('')+
     GP.weeks.map(function(w){return '<div><b>'+w[3]+'</b><i style="height:'+H(w[3])+'px"></i>'+dm(w[2])+'</div>'}).join('')+'</div><p class="muted">Dark = nee mock marks, light = prathi vaaram target.</p><p class="banner">'+esc(GP.reality)+'</p>';
+  h+='<h3>Previous years GATE BT marks</h3>'+GP.years.map(function(y){return '<div class="yr"><b>'+y[0]+'</b><div class="t">'+(y[2]?'<i style="left:0;width:'+y[2]+'%;background:#cfe3da"></i>':'')+'<i style="left:0;width:'+y[1]+'%;background:#e67e22"></i><i style="left:'+GF.mock+'%;width:3px;background:#0b6e4f;border-radius:0"></i></div><span>Qualify '+y[1]+(y[2]?' · AIR 1 '+y[2]:'')+'</span></div>'}).join('')+
+    '<p class="muted">Orange = General qualifying marks, light = AIR 1 marks, dark line = nee '+r2(GF.mock)+'.</p><p>'+esc(GP.yearNote)+'</p><p>'+extA(GP.paperLink,'Previous papers + answer keys (official)')+'</p>';
+  h+='<h3>80+ ki 5 rules</h3><ol>'+GP.rules80.map(function(x){return '<li>'+mdi(x)+'</li>'}).join('')+'</ol>';
   var L=GF.lost;
   h+='<h3>Marks ekkada poyayi (Day '+GF.mockDay+' mock)</h3><div class="rt"><div><div class="n">'+r2(L.blank)+'</div><b>Blank vadilesinavi</b><p>Ippativaraku '+GF.nat.n+' NATs lo '+GF.nat.blank+' blank, '+GF.nat.blankFast+' ni 15 seconds kooda choodaledu. Kaani try chesina '+GF.nat.tried+' lo '+GF.nat.correct+' correct! Try chesthe vastayi, negative ledu.</p></div>'+
     '<div><div class="n">'+r2(L.msqWrong)+'</div><b>Wrong MSQs</b><p>Anni papers lo '+GF.msq.wrong+' wrong MSQs; vaatilo '+GF.msq.offByOne+' okka option tho poyayi. Prathi option ki vidiga ✓/✗ pettu.</p></div>'+
@@ -950,13 +1028,16 @@ function tdAns(a){var d=GP.drill[TD.length],ok=a===d[1];$('tdA').innerHTML='<div
 function dm(d){return d.slice(8)+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+d.slice(5,7)-1]}
 function carRender(){
   var R=CAR,D=ls('car_done')||{},t=istDate();
-  var h='<p><b>'+esc(R.summary)+'</b></p><p class="muted">'+esc(R.why)+'</p><div class="rt">'+R.routes.map(function(r){return '<div><div class="tg">'+esc(r.tag)+'</div><b>'+esc(r.name)+'</b><p>'+esc(r.text)+'</p><div class="muted">'+esc(r.who)+'</div></div>'}).join('')+'</div><h3>Step by step</h3>';
+  var h='<p><b>'+esc(R.summary)+'</b></p><p class="muted">'+esc(R.why)+'</p>'+mapSvg()+'<div class="rt">'+R.routes.map(function(r){return '<div><div class="tg">'+esc(r.tag)+'</div><b>'+esc(r.name)+'</b><p>'+esc(r.text)+'</p><div class="muted">'+esc(r.who)+'</div></div>'}).join('')+'</div>';
+  if(CT)h+='<h3>Skill map</h3><div class="sk">'+CT.skills.map(function(k,i){return '<div style="background:'+['#dff3e4','#fff1d6','#fde2e0'][i]+'"><b>'+esc(k[0])+'</b>'+k[1].map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'}).join('')+'</div>';
+  h+='<h3>Step by step</h3>';
   R.phases.forEach(function(p){
     var now=t>=p.from&&t<=p.to,dn=p.tasks.filter(function(x){return D[x[0]]}).length;
     h+='<details class="ph'+(now?' now':'')+'"'+(now?' open':'')+'><summary><b>'+esc(p.name)+'</b> · '+dm(p.from)+' – '+dm(p.to)+(now?' · <span class="ok"><b>ippudu</b></span>':'')+' <span class="muted" id="n_'+p.id+'">'+dn+'/'+p.tasks.length+' done</span></summary><p>🎯 '+esc(p.goal)+'</p>'+
       p.tasks.map(function(x){return '<label'+(D[x[0]]?' class="dn1"':'')+'><input type="checkbox"'+(D[x[0]]?' checked':'')+' onchange="carTick(this,\''+p.id+'\',\''+x[0]+'\')"><span>'+esc(x[1])+'</span></label>'}).join('')+'</details>';
   });
   h+='<h3>Eppudu decide cheyyali</h3><table class="t">'+R.checks.map(function(c){return '<tr><td style="white-space:nowrap"><b>'+esc(c[0])+'</b></td><td>'+esc(c[1])+'</td></tr>'}).join('')+'</table><p class="banner">📅 '+esc(R.note)+'</p>';
+  if(CT)h+='<h3>Links</h3>'+CT.links.map(function(g){return '<h4>'+esc(g[0])+'</h4>'+g[1].map(function(l){return '<div class="lk"><span class="g">'+extA(l[2],l[0])+'<br><span class="muted">'+esc(l[1])+'</span></span></div>'}).join('')}).join('');
   $('carBody').innerHTML=h;$('carNote').textContent=R.replyNote;
   $('carFaq').innerHTML=CFAQ.map(function(f,i){return '<button onclick="carReady('+i+')">'+esc(f.q)+'</button>'}).join('');
 }
