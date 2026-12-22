@@ -99,6 +99,15 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 .fb{border-radius:6px;padding:10px 14px;margin:12px 0;white-space:pre-wrap}.fb.ok{background:#e8f5e9;border:1px solid #2e8b57}.fb.bad{background:#fdecea;border:1px solid #c0392b}.fb.sk{background:#fff7e0;border:1px solid #f1c40f}
 .opt.right{background:#e8f5e9;border-color:#2e8b57}.opt.wrongp{background:#fdecea;border-color:#c0392b}
 #prNum{width:220px;font-size:18px}
+.rt{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0}
+.rt>div{border:1px solid #c4ddd2;border-radius:6px;padding:12px 14px}.rt .tg{font-size:12px;font-weight:700;color:#0b6e4f}
+.ph{border:1px solid #e3e6ea;border-radius:6px;padding:10px 14px;margin:10px 0}.ph.now{border:2px solid #0b6e4f;background:#f4faf7}
+.ph summary{cursor:pointer}.ph label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;cursor:pointer}.ph label.dn1 span{color:#666;text-decoration:line-through}
+#carQ{font:inherit;width:100%;min-height:76px;padding:8px;border:1px solid #aaa;border-radius:4px}
+.lad{display:flex;gap:4px;align-items:flex-end;margin:12px 0;overflow-x:auto}.lad div{flex:1;min-width:44px;text-align:center;font-size:12px;color:#555}.lad i{display:block;background:#cfe3da;border-radius:4px 4px 0 0;margin-top:2px}.lad .got i{background:#0b6e4f}.lad b{color:#222;font-size:14px}
+.tp{border-bottom:1px solid #e3e6ea;padding:8px 0}.tp .hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tp .hd>b{flex:1;min-width:200px}.tp .hbar{width:110px}.tp button{margin:0}
+.rt .n{font-size:26px;font-weight:700;color:#0b6e4f}
+.qa{border:1px solid #e3e6ea;border-radius:6px;padding:10px 14px;margin:10px 0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -122,6 +131,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   <div id="pending"></div>
   <p><button class="pri" onclick="openBank()">📚 Question Bank – topic-wise practice (timer ledu)</button></p>
   <p><button class="blue" onclick="openReports()">📊 Reports &amp; Progress</button></p>
+  <p><button class="pur" onclick="openCareer()">🧭 Career Roadmap &amp; GATE 80+ plan <span id="carBadge"></span></button></p>
   <p id="queueMsg"></p>
   <details style="margin-top:18px"><summary class="muted">పాత papers / settings</summary>
     <div class="days" id="oldDays"></div>
@@ -142,6 +152,20 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 <div class="screen" id="sBank"><div class="box rbox">
   <div style="display:flex;align-items:center"><h2 style="margin:0;flex:1">📚 Question Bank</h2><button onclick="home()">Home</button></div>
   <div id="bankBody"><p>Load అవుతోంది...</p></div>
+</div></div>
+<div class="screen" id="sCar"><div class="box rbox">
+  <div style="display:flex;align-items:center"><h2 style="margin:0;flex:1">🧭 Career Roadmap</h2><button onclick="home()">Home</button></div>
+  <div class="chips" style="margin:12px 0"><button id="ct_gate" class="cur" onclick="carTab('gate')">🎯 GATE 80+ plan</button><button id="ct_body" onclick="carTab('body')">🧭 Career</button><button id="ct_ask" onclick="carTab('ask')">💬 Doubt adugu</button></div>
+  <div id="cp_gate"><p>Load అవుతోంది...</p></div>
+  <div id="cp_body" style="display:none"><div id="carBody"><p>Load అవుతోంది...</p></div></div>
+  <div id="cp_ask" style="display:none">
+  <p class="muted" id="carNote"></p>
+  <div id="carFaq"></div>
+  <label class="f" for="carQ">Nee question</label>
+  <textarea id="carQ" maxlength="1000" placeholder="Career, resume, interview, GATE... edaina"></textarea>
+  <button class="pri" onclick="carAsk()">Adugu</button>
+  <div id="carList"></div>
+  </div>
 </div></div>
 <div class="screen" id="sPr"><div class="box rbox">
   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b id="prTitle" style="flex:1"></b><button onclick="calcToggle()">🖩 Calculator</button><button onclick="openBank()">Topics</button></div>
@@ -240,7 +264,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 
 <script>
 // Geethu GATE 2027 BT CBT — mirrors the Teju JEE CBT app (jee-cbt), adapted to the GATE pattern.
-var CFG={owner:'sivapnlr80-cpu',repo:'gate-results',start:'2026-12-09',first:1,openFrom:'2026-12-09',exam:'2027-02-06',maxSwitches:0}; // maxSwitches: auto-submit on this many tab/window switches (0 = never, only warn + log)
+var CFG={owner:'sivapnlr80-cpu',repo:'gate-results',start:'2026-12-09',first:1,openFrom:'2026-12-09',exam:'2027-02-21',maxSwitches:0}; // maxSwitches: auto-submit on this many tab/window switches (0 = never, only warn + log)
 var PFX='gate_';
 var LETTERS=['A','B','C','D'];
 var P=null,Q=[],st=[],cur=0,tick=null,submitted=false,result=null,endAt=0,qStart=0;
@@ -869,7 +893,114 @@ function bankSync(){
 }
 setInterval(bankSync,180000);
 
+// ---------- Career Roadmap (Siva 2026-12-22): plan and answers live in the private gate-results/career; ready answers show at once, other questions wait for the scheduled Claude job (ops/career.md) ----------
+var CAR=null,CFAQ=[],carBusy=false;
+function carQs(){return ls('car_q')||[]}
+function openCareer(){
+  show('sCar');window.scrollTo(0,0);
+  Promise.all([ghRaw('career/roadmap.json'),ghRaw('career/faq.json').catch(function(){return{items:[]}})]).then(function(a){CAR=a[0];CFAQ=a[1].items;carRender()})
+    .catch(function(){$('carBody').innerHTML='<p class="warn">Roadmap load kaaledu — internet check cheyyandi.</p><button onclick="openCareer()">Malli try</button>'});
+  Promise.all([ghRaw('career/gate_plan.json'),ghRaw('career/gate_perf.json')]).then(function(a){GP=a[0];GF=a[1];gateRender()})
+    .catch(function(){$('cp_gate').innerHTML='<p class="warn">GATE plan load kaaledu — internet check cheyyandi.</p><button onclick="openCareer()">Malli try</button>'});
+  carTab(carQs().some(function(x){return x.a&&!x.seen})?'ask':'gate');carSync();
+}
+var GP=null,GF=null,CTAB='gate';
+function carTab(t){CTAB=t;['gate','body','ask'].forEach(function(k){$('cp_'+k).style.display=k===t?'block':'none';$('ct_'+k).classList.toggle('cur',k===t)});carList()}
+function carPractice(id){loadBank().then(function(){for(var i=0;i<BANK.topics.length;i++)if(BANK.topics[i].id===id){openTopic(i,'all');window.scrollTo(0,0);return}toast('Ee topic bank lo ledu')}).catch(function(){toast('Question bank load kaaledu')})}
+function tname(t){return t.name.split(' – ')[0].split(' (')[0]}
+function topicRow(t,extra){
+  return '<div class="tp"><div class="hd"><b>'+esc(tname(t))+'</b><div class="hbar"><i style="width:'+t.pct+'%;background:'+(t.pct<30?'#c0392b':t.pct<60?'#e67e22':'#2e8b57')+'"></i></div><span style="width:120px">'+t.pct+'% <span class="muted">('+r2(t.got)+'/'+t.max+')</span></span><button onclick="carPractice(\''+t.id+'\')">Practice</button></div>'+
+    '<div class="muted">✔ '+t.correct+' · ✘ '+t.wrong+' · blank '+t.skipped+(t.lastMax?' · last mock '+r2(t.lastGot)+'/'+t.lastMax:'')+'</div>'+(extra?'<div>'+esc(extra)+'</div>':'')+
+    '<details><summary class="ok">Ela improve cheyyali + gurthu</summary><ul>'+t.tips.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+t.tricks.map(function(x){return '<li>🧠 '+esc(x)+'</li>'}).join('')+'</ul></details></div>';
+}
+function gateRender(){
+  var T=GF.topics,by={};T.forEach(function(t){by[t.id]=t});
+  var full=GF.papers.filter(function(p){return p.max===100}),t=istDate(),H=function(v){return Math.round(v*1.1)};
+  var h='<h3>Ippudu '+r2(GF.mock)+' → target '+GP.target+'+</h3><div class="lad">'+full.map(function(p){return '<div class="got"><b>'+Math.round(p.got)+'</b><i style="height:'+H(p.got)+'px"></i>Day '+p.day+'</div>'}).join('')+
+    GP.weeks.map(function(w){return '<div><b>'+w[3]+'</b><i style="height:'+H(w[3])+'px"></i>'+dm(w[2])+'</div>'}).join('')+'</div><p class="muted">Dark = nee mock marks, light = prathi vaaram target.</p><p class="banner">'+esc(GP.reality)+'</p>';
+  var L=GF.lost;
+  h+='<h3>Marks ekkada poyayi (Day '+GF.mockDay+' mock)</h3><div class="rt"><div><div class="n">'+r2(L.blank)+'</div><b>Blank vadilesinavi</b><p>Ippativaraku '+GF.nat.n+' NATs lo '+GF.nat.blank+' blank, '+GF.nat.blankFast+' ni 15 seconds kooda choodaledu. Kaani try chesina '+GF.nat.tried+' lo '+GF.nat.correct+' correct! Try chesthe vastayi, negative ledu.</p></div>'+
+    '<div><div class="n">'+r2(L.msqWrong)+'</div><b>Wrong MSQs</b><p>Anni papers lo '+GF.msq.wrong+' wrong MSQs; vaatilo '+GF.msq.offByOne+' okka option tho poyayi. Prathi option ki vidiga ✓/✗ pettu.</p></div>'+
+    '<div><div class="n">'+r2(L.mcqWrong)+'</div><b>Wrong MCQs (negative tho)</b><p>2 options eliminate kaakapothe tick cheyyaku.</p></div></div>';
+  var strong=T.filter(function(x){return x.pct>=55&&x.max>=6}).sort(function(a,b){return b.pct-a.pct}),
+      weak=T.filter(function(x){return x.pct<55}).sort(function(a,b){return b.atStake-a.atStake});
+  h+='<h3>💪 Baaga chestunnavi, inka ela penchali</h3>'+strong.map(function(x){return topicRow(x,GP.strong[x.id])}).join('');
+  h+='<h3>⚠️ Takkuva unnavi, ela improve cheyyali</h3><p class="muted">Order: GATE lo ekkuva marks unna, nuvvu ekkuva pogottukunna topic mundu.</p>'+weak.slice(0,8).map(function(x){return topicRow(x)}).join('')+
+    '<details><summary><b>Migilina topics ('+Math.max(0,weak.length-8)+')</b></summary>'+weak.slice(8).map(function(x){return topicRow(x)}).join('')+'</details>';
+  h+='<h3>80 marks ekkada nunchi vastayi</h3><table class="t"><tr><th>Section</th><th>Ippudu</th><th>Target</th><th>Ela</th></tr>'+GP.budget.map(function(b){var s=GF.sections[b[0]]||[0,0];return '<tr><td><b>'+esc(b[0])+'</b></td><td>'+r2(s[0])+'/'+s[1]+'</td><td class="ok"><b>'+b[1]+'</b></td><td>'+esc(b[2])+'</td></tr>'}).join('')+'<tr><td><b>Total</b></td><td><b>'+r2(GF.mock)+'</b></td><td class="ok"><b>'+GP.budget.reduce(function(a,b){return a+b[1]},0)+'</b></td><td></td></tr></table>';
+  var D=ls('car_done')||{};
+  h+='<h3>Vaaram vaaram plan</h3>'+GP.weeks.map(function(w){var now=t>=w[1]&&t<=w[2];
+    return '<details class="ph'+(now?' now':'')+'"'+(now?' open':'')+'><summary><b>'+esc(w[4])+'</b> · '+dm(w[1])+' – '+dm(w[2])+' · target '+w[3]+(now?' · <span class="ok"><b>ippudu</b></span>':'')+'</summary>'+
+      (w[5].length?'<p>'+w[5].map(function(i){return '<button onclick="carPractice(\''+i+'\')">'+esc(tname(by[i]))+' ('+by[i].pct+'%)</button>'}).join('')+'</p>':'')+
+      w[6].map(function(x,k){var id=w[0]+k;return '<label'+(D[id]?' class="dn1"':'')+'><input type="checkbox"'+(D[id]?' checked':'')+' onchange="gateTick(this,\''+id+'\')"><span>'+esc(x)+'</span></label>'}).join('')+'</details>'}).join('');
+  var tb=function(r){return '<table class="t">'+r.map(function(x){return '<tr><td style="white-space:nowrap"><b>'+esc(x[0])+'</b></td><td>'+esc(x[1])+'</td></tr>'}).join('')+'</table>'};
+  h+='<h3>Rojuvari routine</h3>'+tb(GP.daily)+'<h3>Exam lo 3 gantalu ela vaadali</h3>'+tb(GP.exam3h);
+  h+='<h3>🪤 Trap ni ela gurtinchali</h3><p>Prathi option/question ki ee 5 checks:</p><ol>'+GP.scan.map(function(x){return '<li>'+mdi(x)+'</li>'}).join('')+'</ol><table class="t"><tr><th>Trap</th><th>Nuvvu padinadi</th><th>Tappinchukune daari</th></tr>'+GP.traps.map(function(x){return '<tr><td><b>'+esc(x[0])+'</b></td><td>'+esc(x[1])+'</td><td>'+esc(x[2])+'</td></tr>'}).join('')+'</table>';
+  h+='<h3>Trap drill</h3><p class="muted">Statement correct aa, trap aa? Mundu direction word, absolute word, pair chudu.</p><div id="tdBox"></div>';
+  $('cp_gate').innerHTML=h;TD=[];tdRender();
+}
+function gateTick(el,k){var D=ls('car_done')||{};if(el.checked)D[k]=1;else delete D[k];ls('car_done',D);el.parentNode.classList.toggle('dn1',el.checked)}
+var TD=[];
+function tdRender(){
+  var i=TD.length,n=GP.drill.length,ok=TD.filter(function(x){return x}).length;
+  if(i>=n){$('tdBox').innerHTML='<div class="qa"><b>'+ok+' / '+n+' correct</b><p>'+(ok===n?'Anni traps pattukunnav! 🎉':'Tappayinavi card lo raasi repu malli cheyyi.')+'</p><button class="pri" onclick="TD=[];tdRender()">Malli cheyyi</button></div>';return}
+  $('tdBox').innerHTML='<div class="qa"><span class="muted">'+(i+1)+' / '+n+'</span><p><b>'+esc(GP.drill[i][0])+'</b></p><div id="tdA"><button onclick="tdAns(1)">✓ Correct statement</button><button onclick="tdAns(0)">🪤 Trap</button></div></div>';
+}
+function tdAns(a){var d=GP.drill[TD.length],ok=a===d[1];$('tdA').innerHTML='<div class="fb '+(ok?'ok':'bad')+'"><b>'+(ok?'✔ Baaga gurtinchav':'✘ Padipoyav')+'</b>\n'+esc(d[2])+'</div><button class="blue" onclick="TD.push('+ok+');tdRender()">Next</button>'}
+function dm(d){return d.slice(8)+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+d.slice(5,7)-1]}
+function carRender(){
+  var R=CAR,D=ls('car_done')||{},t=istDate();
+  var h='<p><b>'+esc(R.summary)+'</b></p><p class="muted">'+esc(R.why)+'</p><div class="rt">'+R.routes.map(function(r){return '<div><div class="tg">'+esc(r.tag)+'</div><b>'+esc(r.name)+'</b><p>'+esc(r.text)+'</p><div class="muted">'+esc(r.who)+'</div></div>'}).join('')+'</div><h3>Step by step</h3>';
+  R.phases.forEach(function(p){
+    var now=t>=p.from&&t<=p.to,dn=p.tasks.filter(function(x){return D[x[0]]}).length;
+    h+='<details class="ph'+(now?' now':'')+'"'+(now?' open':'')+'><summary><b>'+esc(p.name)+'</b> · '+dm(p.from)+' – '+dm(p.to)+(now?' · <span class="ok"><b>ippudu</b></span>':'')+' <span class="muted" id="n_'+p.id+'">'+dn+'/'+p.tasks.length+' done</span></summary><p>🎯 '+esc(p.goal)+'</p>'+
+      p.tasks.map(function(x){return '<label'+(D[x[0]]?' class="dn1"':'')+'><input type="checkbox"'+(D[x[0]]?' checked':'')+' onchange="carTick(this,\''+p.id+'\',\''+x[0]+'\')"><span>'+esc(x[1])+'</span></label>'}).join('')+'</details>';
+  });
+  h+='<h3>Eppudu decide cheyyali</h3><table class="t">'+R.checks.map(function(c){return '<tr><td style="white-space:nowrap"><b>'+esc(c[0])+'</b></td><td>'+esc(c[1])+'</td></tr>'}).join('')+'</table><p class="banner">📅 '+esc(R.note)+'</p>';
+  $('carBody').innerHTML=h;$('carNote').textContent=R.replyNote;
+  $('carFaq').innerHTML=CFAQ.map(function(f,i){return '<button onclick="carReady('+i+')">'+esc(f.q)+'</button>'}).join('');
+}
+function carTick(el,p,k){var D=ls('car_done')||{};if(el.checked)D[k]=1;else delete D[k];ls('car_done',D);el.parentNode.classList.toggle('dn1',el.checked);
+  var T=CAR.phases.filter(function(x){return x.id===p})[0].tasks;$('n_'+p).textContent=T.filter(function(x){return D[x[0]]}).length+'/'+T.length+' done'}
+// a ready answer is used only for a short question where every keyword group of exactly one best entry matches
+function carMatch(q){
+  var w=q.toLowerCase().split(/[^a-z0-9\u0c00-\u0c7f]+/).filter(Boolean),s=' '+w.join(' ')+' ';if(w.length>10)return -1;
+  var best=-1,n=0,tie=false;
+  CFAQ.forEach(function(f,i){if(!f.must.every(function(g){return g.some(function(k){return s.indexOf(' '+k+' ')>=0})}))return;
+    if(f.must.length>n){best=i;n=f.must.length;tie=false}else if(f.must.length===n)tie=true});
+  return tie?-1:best;
+}
+function carNew(q,ans){var L=carQs(),at=new Date().toISOString();L.push({id:at.replace(/[:.]/g,'-')+'-'+Math.random().toString(36).slice(2,6),q:q,at:at,a:ans||null,ready:!!ans,up:!!ans,seen:!!ans});ls('car_q',L.slice(-100));carList()}
+function carReady(i){carNew(CFAQ[i].q,CFAQ[i].a);$('carList').scrollIntoView()}
+function carAsk(){
+  var q=$('carQ').value.trim();if(!q){toast('Mundu question rayandi');return}
+  var i=carMatch(q);carNew(q,i>=0?CFAQ[i].a:null);$('carQ').value='';carSync();
+}
+function carSend(id){var L=carQs();L.forEach(function(x){if(x.id===id){x.a=null;x.ready=false;x.up=false;x.seen=false}});ls('car_q',L);carList();carSync()}
+function carList(){
+  var L=carQs().slice().reverse(),on=$('sCar').classList.contains('on')&&CTAB==='ask';
+  $('carList').innerHTML=L.map(function(x){
+    return '<div class="qa"><b>❓ '+esc(x.q)+'</b>'+(x.a?'<div class="md">'+md(x.a)+'</div><span class="muted">'+(x.ready?'⚡ Ready answer':'🤖 Claude answer')+'</span>'+(x.ready?' <button onclick="carSend(\''+x.id+'\')">Inka details kavali – Claude ni adugu</button>':''):
+      '<p class="muted">'+(x.up?'⏳ Claude ki cherindi, reply ikkade vastundi.':'📴 Inka pampaledu — net unnappudu danantata ade velthundi.')+'</p>')+'</div>'}).join('');
+  if(on){var A=carQs(),c=false;A.forEach(function(x){if(x.a&&!x.seen){x.seen=true;c=true}});if(c)ls('car_q',A)}
+  var n=carQs().filter(function(x){return x.a&&!x.seen}).length;$('carBadge').textContent=n?'· '+n+' kotha reply':'';
+}
+function carSync(){
+  if(carBusy||!cfg().token||!navigator.onLine)return;carBusy=true;
+  var todo=carQs().filter(function(x){return !x.up}),chain=Promise.resolve();
+  todo.forEach(function(x){chain=chain.then(function(){
+    return gh('PUT','career/questions/'+x.id+'.json',{message:'Career question',content:b64(JSON.stringify({id:x.id,q:x.q,at:x.at,done:Object.keys(ls('car_done')||{})},null,1))})
+      .then(function(r){if(r.ok||r.status===422){var L=carQs();L.forEach(function(y){if(y.id===x.id)y.up=true});ls('car_q',L)}})})});
+  chain.then(function(){return carQs().some(function(x){return x.up&&!x.a})||!ls('car_q')?ghRaw('career/answers.json'):null}).then(function(j){
+    if(!j)return;var L=carQs(),by={};L.forEach(function(x){by[x.id]=x});
+    j.answers.forEach(function(a){var x=by[a.id];if(!x)L.push({id:a.id,q:a.q,at:a.askedAt,a:a.a,up:true,seen:false});else if(!x.a){x.a=a.a;x.seen=false}});
+    L.sort(function(a,b){return a.at<b.at?-1:1});ls('car_q',L);
+  }).catch(function(){}).then(function(){carBusy=false;carList();if(carQs().some(function(x){return !x.up&&todo.every(function(t){return t.id!==x.id})}))carSync()});
+}
+setInterval(carSync,300000);window.addEventListener('online',carSync);
+
 $('setName').value=cfg().name||'Geethu';
+carList();carSync();
 calcInit();netInfo();home();
 </script>
 </body>
