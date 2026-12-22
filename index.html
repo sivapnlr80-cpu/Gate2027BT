@@ -138,6 +138,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
   <p><button class="pri" onclick="openBank()">📚 Question Bank – topic-wise practice (timer ledu)</button></p>
   <p><button class="blue" onclick="openReports()">📊 Reports &amp; Progress</button></p>
   <p><button class="pur" onclick="openCareer()">🧭 Career Roadmap &amp; GATE 80+ plan <span id="carBadge"></span></button></p>
+  <div id="updHome"></div>
   <p id="queueMsg"></p>
   <details style="margin-top:18px"><summary class="muted">పాత papers / settings</summary>
     <div class="days" id="oldDays"></div>
@@ -161,8 +162,10 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 </div></div>
 <div class="screen" id="sCar"><div class="box rbox">
   <div style="display:flex;align-items:center"><h2 style="margin:0;flex:1">🧭 Career Roadmap</h2><button onclick="home()">Home</button></div>
-  <div class="chips" style="margin:12px 0"><button id="ct_gate" class="cur" onclick="carTab('gate')">🎯 GATE 80+ plan</button><button id="ct_body" onclick="carTab('body')">🧭 Career map</button><button id="ct_job" onclick="carTab('job')">📄 Resume, messages, jobs</button><button id="ct_ask" onclick="carTab('ask')">💬 Doubt adugu</button></div>
+  <div class="chips" style="margin:12px 0"><button id="ct_gate" class="cur" onclick="carTab('gate')">🎯 GATE 80+ plan</button><button id="ct_upd" onclick="carTab('upd')">📰 Roju updates <span id="updBadge"></span></button><button id="ct_tgt" onclick="carTab('tgt')">🏢 Targets + interview</button><button id="ct_body" onclick="carTab('body')">🧭 Career map</button><button id="ct_job" onclick="carTab('job')">📄 Resume, messages, jobs</button><button id="ct_ask" onclick="carTab('ask')">💬 Doubt adugu</button></div>
   <div id="cp_gate"><p>Load అవుతోంది...</p></div>
+  <div id="cp_upd" style="display:none"><p>Load అవుతోంది...</p></div>
+  <div id="cp_tgt" style="display:none"><p>Load అవుతోంది...</p></div>
   <div id="cp_body" style="display:none"><div id="carBody"><p>Load అవుతోంది...</p></div></div>
   <div id="cp_job" style="display:none"><p>Load అవుతోంది...</p></div>
   <div id="cp_ask" style="display:none">
@@ -910,6 +913,7 @@ function openCareer(){
   Promise.all([ghRaw('career/gate_plan.json'),ghRaw('career/gate_perf.json')]).then(function(a){GP=a[0];GF=a[1];gateRender()})
     .catch(function(){$('cp_gate').innerHTML='<p class="warn">GATE plan load kaaledu — internet check cheyyandi.</p><button onclick="openCareer()">Malli try</button>'});
   ghRaw('career/tools.json').then(function(j){CT=j;toolsRender();if(CAR)carRender()}).catch(function(){$('cp_job').innerHTML='<p class="warn">Load kaaledu — internet check cheyyandi.</p>'});
+  updLoad();tgtLoad();
   carTab(carQs().some(function(x){return x.a&&!x.seen})?'ask':'gate');carSync();
 }
 function extA(u,t){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' ↗</a>'}
@@ -980,7 +984,42 @@ function mapSvg(){
     A('M155 125H196')+A('M360 125H401')+A('M555 125C600 125 595 38 636 38')+A('M555 125H636')+A('M555 125C600 125 595 212 636 212')+'</svg></div>';
 }
 var GP=null,GF=null,CTAB='gate';
-function carTab(t){CTAB=t;['gate','body','job','ask'].forEach(function(k){$('cp_'+k).style.display=k===t?'block':'none';$('ct_'+k).classList.toggle('cur',k===t)});carList()}
+function carTab(t){CTAB=t;['gate','upd','tgt','body','job','ask'].forEach(function(k){$('cp_'+k).style.display=k===t?'block':'none';$('ct_'+k).classList.toggle('cur',k===t)});carList();if(t==='upd')updSeen()}
+// ---------- Daily updates and target tracks: career/updates.json is refreshed every morning by the scheduled job (ops/updates.md) ----------
+var UP=null,TG=null,UF='all',TI=0,KN={job:'💼 Job',intern:'🎓 Internship',exam:'📝 Exam',news:'📰 News'},TN={rnd:'🧪 Pharma R&D',govt:'🏛️ Government',mnc:'🌍 MNC'};
+function updLoad(){return ghRaw('career/updates.json').then(function(j){UP=j;updRender();if(CTAB==='upd'&&$('sCar').classList.contains('on'))updSeen();else updCount()}).catch(function(){if(!UP)$('cp_upd').innerHTML='<p class="warn">Updates load kaaledu — internet check cheyyandi.</p><button onclick="updLoad()">Malli try</button>'})}
+function updLive(){var t=istDate();return UP.items.filter(function(x){return !x.last||x.last>=t})}
+function updCount(){if(!UP)return;var S=ls('upd_seen')||{},n=updLive().filter(function(x){return !S[x.id]}).length;$('updBadge').textContent=n?'('+n+')':'';
+  $('updHome').innerHTML=UP.updated===istDate()||n?'<p class="banner">📰 <b>'+esc(UP.headline)+'</b> <button onclick="openCareer();carTab(\'upd\')">'+(n?n+' kotha – chudu':'Chudu')+'</button></p>':''}
+function updSeen(){if(!UP)return;var S={};UP.items.forEach(function(x){S[x.id]=1});ls('upd_seen',S);updCount()}
+function daysTo(d){return Math.round((Date.parse(d)-Date.parse(istDate()))/864e5)}
+function updFilter(f){UF=f;updRender()}
+function updRender(){
+  var t=istDate(),S=ls('upd_seen')||{},L=updLive().filter(function(x){return UF==='all'||x.track===UF||x.kind===UF}),J=jobs();
+  L.sort(function(a,b){return (a.last||'9')<(b.last||'9')?-1:(a.last||'9')>(b.last||'9')?1:a.added>b.added?-1:a.added<b.added?1:0});
+  var h='<h3>'+esc(UP.headline)+'</h3><p class="muted">Update: '+dm(UP.updated)+(UP.updated<t?' · ee roju di inka raaledu':'')+'. Prathi roju udayam kothavi vastayi.</p><p class="banner">✅ Ee roju pani: '+esc(UP.todo)+'</p><div class="chips">'+
+    [['all','Anni'],['rnd',TN.rnd],['govt',TN.govt],['mnc',TN.mnc],['intern','🎓 Internships'],['job','💼 Jobs'],['exam','📝 Exams'],['news','📰 News']].map(function(f){return '<button class="'+(UF===f[0]?'cur':'')+'" onclick="updFilter(\''+f[0]+'\')">'+esc(f[1])+'</button>'}).join('')+'</div>';
+  h+=L.length?L.map(function(x){var n=x.last?daysTo(x.last):null,op=x.kind==='job'||x.kind==='intern',i=UP.items.indexOf(x),in1=J.some(function(k){return k.u===x.link});
+    return '<div class="qa"><div class="muted">'+KN[x.kind]+' · '+esc(TN[x.track])+(S[x.id]?'':' · <b class="ok">KOTHA</b>')+'</div><b>'+esc(x.title)+'</b><br>'+esc(x.org)+'<p>'+esc(x.what)+'</p>'+
+      (x.elig?'<div class="'+(x.elig==='yes'?'ok':'')+'">'+(x.elig==='yes'?'✔ Nuvvu eligible: ':'❓ Confirm chey: ')+esc(x.eligNote)+'</div>':'')+(x.gate?'<div>🎯 GATE: '+esc(x.gate)+'</div>':'')+
+      (op||x.last?'<div class="'+(n!==null&&n<=3?'warn':'muted')+'">⏰ '+(x.last?'Last date '+dm(x.last)+(n===0?' (ee roje!)':n===1?' (repe!)':' ('+n+' rojulu)'):'Last date cheppaledu')+'</div>':'')+
+      '<p>'+extA(x.link,op?'Apply / details':'Chaduvu')+(x.src!==x.link?' · '+extA(x.src,'Source'):'')+(op?in1?' <span class="ok">✔ Tracker lo undi</span>':' <button onclick="updTrack('+i+')">+ Tracker</button>':'')+'</p></div>'}).join(''):'<p>Ee filter lo ippudu emi levu.</p>';
+  if(UP.skip&&UP.skip.length)h+='<h3>Ivi neeku saripovu (time waste cheyyaku)</h3><table class="t">'+UP.skip.map(function(k){return '<tr><td><b>'+esc(k[0])+'</b></td><td>'+esc(k[1])+'</td></tr>'}).join('')+'</table>';
+  h+='<p class="muted">Apply chese mundu company/official page lo date, eligibility okasari chudu. Job kosam evaraina dabbu adigithe adi fraud – ivvaku, nanna ki cheppu.</p>';
+  $('cp_upd').innerHTML=h;
+}
+function updTrack(i){var x=UP.items[i];jobAdd(x.org,x.title,x.link);updRender()}
+function tgtLoad(){return ghRaw('career/targets.json').then(function(j){TG=j;TI=Math.floor(Date.parse(istDate())/864e5)%j.iq.length;tgtRender()}).catch(function(){if(!TG)$('cp_tgt').innerHTML='<p class="warn">Load kaaledu — internet check cheyyandi.</p><button onclick="tgtLoad()">Malli try</button>'})}
+function tgtRender(){
+  var u=function(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'},D=ls('car_done')||{};
+  $('cp_tgt').innerHTML='<h3>💬 Ee roju interview question</h3><div class="qa" id="iqBox"></div><p class="banner">'+esc(TG.truth)+'</p><h3>Order</h3><ol>'+TG.order.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+
+    TG.tracks.map(function(k){return '<details class="ph"><summary><b>'+k.icon+' '+esc(k.name)+'</b> · '+esc(k.goal)+'</summary><h4>B.Tech tho ippudu</h4>'+u(k.now)+'<p><b>Tarvata:</b> '+esc(k.later)+'</p><h4>Kavalsina skills</h4>'+u(k.skills)+'<h4>Ela prepare avvali</h4>'+
+      k.prep.map(function(x,i){var id='t_'+k.id+i;return '<label'+(D[id]?' class="dn1"':'')+'><input type="checkbox"'+(D[id]?' checked':'')+' onchange="gateTick(this,\''+id+'\')"><span>'+esc(x)+'</span></label>'}).join('')+
+      '<h4>Official sites</h4><p>'+k.orgs.map(function(o){return extA(o[1],o[0])}).join(' · ')+'</p><button onclick="UF=\''+k.id+'\';if(UP)updRender();carTab(\'upd\');window.scrollTo(0,0)">Ee target openings chudu</button></details>'}).join('');
+  iqShow(TI);
+}
+function iqShow(i){TI=(i+TG.iq.length)%TG.iq.length;var q=TG.iq[TI];$('iqBox').innerHTML='<span class="muted">'+esc(TN[q[0]])+' · '+(TI+1)+' / '+TG.iq.length+'</span><p><b>'+esc(q[1])+'</b></p><p class="muted">Mundu gattiga 1 nimisham cheppu, tarvata answer chudu.</p><div id="iqA"><button class="pri" onclick="iqAns()">Answer chudu</button></div><button onclick="iqShow(TI-1)">&lt; Mundudi</button><button onclick="iqShow(TI+1)">Inkokati &gt;</button>'}
+function iqAns(){$('iqA').innerHTML='<div class="fb ok">'+esc(TG.iq[TI][2])+'</div>'}
 function carPractice(id){loadBank().then(function(){for(var i=0;i<BANK.topics.length;i++)if(BANK.topics[i].id===id){openTopic(i,'all');window.scrollTo(0,0);return}toast('Ee topic bank lo ledu')}).catch(function(){toast('Question bank load kaaledu')})}
 function tname(t){return t.name.split(' – ')[0].split(' (')[0]}
 function topicRow(t,extra){
@@ -1081,7 +1120,7 @@ function carSync(){
 setInterval(carSync,300000);window.addEventListener('online',carSync);
 
 $('setName').value=cfg().name||'Geethu';
-carList();carSync();
+carList();carSync();if(cfg().token)updLoad();
 calcInit();netInfo();home();
 </script>
 </body>
