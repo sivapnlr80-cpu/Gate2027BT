@@ -116,6 +116,7 @@ details>summary{cursor:pointer}
 #carQ{min-height:100px}
 .kw{display:inline-block;padding:3px 11px;border-radius:12px;margin:3px 3px 3px 0;font-size:14px}.kw.y{background:#e0f2e7;color:#17603c}.kw.n{background:#fbe5e3;color:#8f1d17}
 .qa{border-bottom:1px solid var(--line);padding:18px 0;overflow-wrap:anywhere}
+.fb.sk{display:block}.chip.sk{display:inline-flex}
 .fb{border-left:4px solid;padding:12px 18px;margin:16px 0;white-space:pre-wrap;max-width:80ch;color:var(--ink)}.fb.ok{background:#eaf6ef;border-color:var(--good)}.fb.bad{background:#fdeeec;border-color:var(--bad)}.fb.sk{background:var(--warnbg);border-color:var(--band)}
 .bk-sec{border-bottom:1px solid var(--line);padding-bottom:8px;margin:36px 0 0}
 .bk-row{display:flex;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -195,7 +196,7 @@ ol.how{padding:0;list-style:none;counter-reset:h}ol.how li{counter-increment:h;p
 
 <div class="screen" id="sSetup"><div class="box">
   <h1>Settings</h1>
-  <p class="sub">Nanna ichina token ikkada paste cheyyi. Ee device lo okkasari chesthe chalu.</p>
+  <p class="sub">Paste the token your father gave you. You need to do this only once on each device.</p>
   <label class="f">Student name</label><input type="text" id="setName" value="Geethu">
   <label class="f">Results token (github_pat_...)</label><input type="password" id="setTok" autocomplete="off">
   <p id="setMsg"></p>
@@ -214,15 +215,15 @@ ol.how{padding:0;list-style:none;counter-reset:h}ol.how li{counter-increment:h;p
 </div></div>
 
 <div class="screen" id="sPapers"><div class="box">
-  <h1>Papers</h1><p class="sub">Timed papers ikkada untayi. Miss ayinavi mundu poorthi cheyyi.</p>
+  <h1>Papers</h1><p class="sub">Your timed papers are here. Finish the ones you missed first.</p>
   <div id="pending"></div>
   <h3>Older papers</h3>
-  <p class="muted">Submit chesina paper nokkithe daani report, answers kanipistayi.</p>
+  <p class="muted">Open a submitted paper to see its report and answers.</p>
   <div class="days" id="oldDays"></div>
 </div></div>
 
 <div class="screen" id="sRep"><div class="box">
-  <h1>Reports</h1><p class="sub">Nee marks ela maarutunnayi, ekkada marks potunnayi.</p>
+  <h1>Reports</h1><p class="sub">How your marks are changing and where you lose them.</p>
   <div id="repBody"><p>Loading...</p></div>
 </div></div>
 
@@ -232,7 +233,7 @@ ol.how{padding:0;list-style:none;counter-reset:h}ol.how li{counter-increment:h;p
 </div></div>
 
 <div class="screen" id="sBank"><div class="box">
-  <h1>Practice</h1><p class="sub">Topic select chesi okko question cheyyi. Timer ledu; answer, steps ventane vastayi.</p>
+  <h1>Practice</h1><p class="sub">Pick a topic and do one question at a time. No timer; you see the answer and steps at once.</p>
   <div id="bankBody"><p>Loading...</p></div>
 </div></div>
 <div class="screen" id="sCar"><div class="box">
@@ -247,7 +248,7 @@ ol.how{padding:0;list-style:none;counter-reset:h}ol.how li{counter-increment:h;p
   <p class="muted" id="carNote"></p>
   <div id="carFaq"></div>
   <label class="f" for="carQ">Your question</label>
-  <textarea id="carQ" maxlength="1000" placeholder="Career, resume, interview, GATE... edaina"></textarea>
+  <textarea id="carQ" maxlength="1000" placeholder="Career, resume, interview, GATE: anything"></textarea>
   <button class="pri" onclick="carAsk()">Send question</button>
   <div id="carList"></div>
   </div>
@@ -277,10 +278,10 @@ ol.how{padding:0;list-style:none;counter-reset:h}ol.how li{counter-increment:h;p
     <li><b>Marking:</b> each question is 1 or 2 marks (shown at the top of the question). Wrong <b>MCQ</b>: 1-mark → −1/3, 2-mark → −2/3. <b>MSQ and NAT have NO negative marks.</b> Unanswered: 0.</li>
     <li>Use the <b>Calculator</b> button (top right) — only the on-screen virtual scientific calculator is allowed in GATE, same as here. Practise with it every day.</li>
     <li>An answer is recorded only with <b>Save &amp; Next</b> or <b>Save &amp; Mark for Review</b>. Answered &amp; Marked for Review <b>will be evaluated</b>.</li>
-    <li><b>Exam lock:</b> Exam fullscreen lo jarugutundi. Vere tab, browser, app ki velthe app gurtistundi; prathi switch time tho nanna report lo vastundi. <span id="swRule"></span> Copy, right-click panicheyyavu.</li>
-    <li>Madhyalo power poyina, app close ayina answers povu. Malli open chesthe akkadi nunche continue avutundi.</li>
-    <li><b>Submit chivari 15 nimishallo matrame</b> open avutundi. Appati varaku skip chesinavi malli try cheyyi. MSQ, NAT ki negative ledu, vaatini vadalaku.</li>
-    <li>Submit cheyyagane answers nanna ki velthayi. Sayantram report vastundi.</li>
+    <li><b>Exam lock:</b> The exam runs in fullscreen. If you go to another tab, browser or app, it is noticed, and each switch is shown with its time in your father's report. <span id="swRule"></span> Copy and right-click do not work.</li>
+    <li>If the power goes or the app closes, your answers are safe. Open the app again and you continue from there.</li>
+    <li><b>Submit opens only in the last 15 minutes.</b> Until then, retry the questions you skipped. MSQ and NAT have no negative marks, so do not leave them blank.</li>
+    <li>When you submit, your answers go to your father. The report comes in the evening.</li>
   </ol>
   <div class="legend">
     <span><span class="p">1</span>Not Visited</span>
@@ -325,7 +326,7 @@ ol.how{padding:0;list-style:none;counter-reset:h}ol.how li{counter-increment:h;p
   <h2>Exam Summary</h2>
   <table class="sum" id="sumTbl"></table>
   <div id="skipBox"></div>
-  <p id="sumAsk">Submit chesaka answers marchalevu. Submit cheyyala?</p>
+  <p id="sumAsk">You cannot change answers after you submit. Submit now?</p>
   <button class="blue" id="bYes" onclick="submitExam(false)">Yes, Submit</button>
   <button onclick="backToExam()">No, go back</button>
 </div></div>
@@ -392,9 +393,9 @@ function saveSetup(){
   fetch('https://api.github.com/repos/'+CFG.owner+'/'+CFG.repo,{headers:{'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json'}}).then(function(r){
     if(!r.ok)return r;return r.json().then(function(j){return{ok:!j.permissions||j.permissions.push,status:j.permissions&&!j.permissions.push?'read-only':200}});
   }).then(function(r){
-    $('setMsg').innerHTML=r.ok?'<span class="ok">Token works.</span>':'<span class="warn">'+(r.status===401?'Token tappu leda expire ayyindi (401).':r.status===404?'Ee token ki gate-results access ledu (404).':r.status==='read-only'?'Token ki write permission ledu (Contents: Read and write kavali).':'Token check fail (HTTP '+r.status+').')+' Nanna ni adugu.</span>';
+    $('setMsg').innerHTML=r.ok?'<span class="ok">Token works.</span>':'<span class="warn">'+(r.status===401?'The token is wrong or has expired (401).':r.status===404?'This token has no access to gate-results (404).':r.status==='read-only'?'The token has no write permission (it needs Contents: Read and write).':'Token check fail (HTTP '+r.status+').')+' Ask your father.</span>';
     if(r.ok)setTimeout(home,800);
-  }).catch(function(){$('setMsg').innerHTML='<span class="warn">Internet ledu. Token save ayyindi, tarvata test avutundi.</span>';setTimeout(home,1200)});
+  }).catch(function(){$('setMsg').innerHTML='<span class="warn">No internet. The token is saved and will be tested later.</span>';setTimeout(home,1200)});
 }
 function gh(method,path,body){
   return fetch('https://api.github.com/repos/'+CFG.owner+'/'+CFG.repo+'/contents'+(path?'/'+path:''),{
@@ -428,14 +429,14 @@ function home(){
   $('hInfo').textContent=cfg().name;
   show('sHome');gelCard();
   if(istDate()<CFG.openFrom){$('oldDays').innerHTML='';$('pending').innerHTML='';repBanner();syncStatus();syncReports();
-    $('homeBody').innerHTML='<h2>First paper is not open yet</h2><p>Aa roju udayam 4:30 ki ikkade open avutundi.</p>';
+    $('homeBody').innerHTML='<h2>First paper is not open yet</h2><p>It opens here at 4:30 AM that day.</p>';
     retryT=setTimeout(homeTick,300000);return}
   oldDays(n);pending(n);repBanner();focusCard();syncStatus();syncReports();
-  if(ls('done_'+n)){$('homeBody').innerHTML='<h2>Today’s paper is submitted</h2><p>Report sayantram vastundi. Appati varaku weak topic practice cheyyi.</p><div id="homeNext"></div>';return}
-  if(REMOVED.indexOf(n)>=0){$('homeBody').innerHTML='<h2>No timed paper today</h2><p>Ee roju weak topic practice cheyyi.</p><div id="homeNext"></div>';return}
+  if(ls('done_'+n)){$('homeBody').innerHTML='<h2>Today’s paper is submitted</h2><p>The report comes in the evening. Until then, practise a weak topic.</p><div id="homeNext"></div>';return}
+  if(REMOVED.indexOf(n)>=0){$('homeBody').innerHTML='<h2>No timed paper today</h2><p>Practise a weak topic today.</p><div id="homeNext"></div>';return}
   $('homeBody').innerHTML='<p class="muted">Loading today’s paper...</p>';
   loadPaper(n).then(function(p){ready(p);prefetchPapers()}).catch(function(){
-    $('homeBody').innerHTML=navigator.onLine?'<h2>No timed paper right now</h2><p>Kotha paper vasthe ikkade kanipistundi. Ippudu weak topic practice cheyyi.</p><div id="homeNext"></div>':'<h2>You are offline</h2><p>Internet vachaka ee roju paper kanipistundi. Practice cheyyachu.</p><div id="homeNext"></div>';nextBtn();
+    $('homeBody').innerHTML=navigator.onLine?'<h2>No timed paper right now</h2><p>A new paper will show here. For now, practise a weak topic.</p><div id="homeNext"></div>':'<h2>You are offline</h2><p>Today’s paper will show when you are back online. You can still practise.</p><div id="homeNext"></div>';nextBtn();
     retryT=setTimeout(homeTick,300000);
   });
 }
@@ -461,7 +462,7 @@ function nextBtn(){if($('homeNext')&&NEXT)$('homeNext').innerHTML='<button class
 function typeCounts(p){var c={mcq:0,msq:0,nat:0};p.sections.forEach(function(s){s.questions.forEach(function(q){c[q.type]=(c[q.type]||0)+1})});return c}
 function ready(p){
   var saved=ls('prog_'+pid(p)),tc=typeCounts(p);
-  $('homeBody').innerHTML='<h2>'+esc(p.title)+'</h2><p>'+nQ(p)+' questions, '+p.durationMin+' minutes, '+maxOf(p)+' marks. '+(isMock(p)?'Full mock: 9:30 ki start chesi okate sitting lo poorthi cheyyi.':'')+'</p>'+
+  $('homeBody').innerHTML='<h2>'+esc(p.title)+'</h2><p>'+nQ(p)+' questions, '+p.durationMin+' minutes, '+maxOf(p)+' marks. '+(isMock(p)?'Full mock: start at 9:30 and finish in one sitting.':'')+'</p>'+
     '<button class="pri" onclick="openInst()">'+(saved?'Continue exam':'Start exam')+'</button>';
   P=p;
 }
@@ -482,11 +483,11 @@ function pending(n){
     $('pending').innerHTML='<h3>To finish</h3>'+a.map(function(d){return '<button class="pri" onclick="openOld('+d+')">Day '+d+(ls('prog_'+d)?' (continue)':'')+'</button>'}).join('');
   });
 }
-function openOld(n){if(istDate()<CFG.openFrom)return;loadPaper(n).then(function(p){P=p;openInst()}).catch(function(){alert('Day '+n+' paper dorakaledu')})}
+function openOld(n){if(istDate()<CFG.openFrom)return;loadPaper(n).then(function(p){P=p;openInst()}).catch(function(){alert('Day '+n+' paper was not found')})}
 
 function openInst(){if(istDate()<CFG.openFrom){home();return}
-  $('swRule').textContent=CFG.maxSwitches?CFG.maxSwitches+' sarlu bayataki velthe paper danantata ade submit avutundi.':'';
-  $('instMeta').innerHTML=esc(P.title)+' · '+nQ(P)+' questions · '+P.durationMin+' minutes · '+maxOf(P)+' marks'+(isMock(P)?'<div class="banner"><b>Full mock: asalu GATE laage.</b> GA 10 questions (15 marks), BT 55 questions (85 marks), 3 gantalu. GA ni mundu 15–20 nimishallo poorthi cheyyi.</div>':'');
+  $('swRule').textContent=CFG.maxSwitches?CFG.maxSwitches+' times out of the exam submits the paper automatically.':'';
+  $('instMeta').innerHTML=esc(P.title)+' · '+nQ(P)+' questions · '+P.durationMin+' minutes · '+maxOf(P)+' marks'+(isMock(P)?'<div class="banner"><b>Full mock: just like the real GATE.</b> GA 10 questions (15 marks), BT 55 questions (85 marks), 3 hours. Finish GA first, in 15–20 minutes.</div>':'');
   var saved=ls('prog_'+pid(P));
   if(saved){$('agree').checked=true;startExam();return}
   show('sInst');
@@ -496,7 +497,7 @@ function build(){
   Q=[];P.sections.forEach(function(s,si){s.questions.forEach(function(q){Q.push({sec:si,secName:s.name,type:q.type,marks:q.marks||1,text:q.text,options:q.options||[]})})});
 }
 function startExam(){if(istDate()<CFG.openFrom){home();return}
-  if(!$('agree').checked){alert('Instructions chadivi tick cheyyi');return}
+  if(!$('agree').checked){alert('Read the instructions and tick the box');return}
   build();submitted=false;reminded=false;
   var saved=ls('prog_'+pid(P));
   if(saved&&saved.st.length===Q.length){st=saved.st;cur=saved.cur;endAt=saved.endAt;}
@@ -529,7 +530,7 @@ function lockUI(left){
   if(lk>0){b.textContent='Submit ('+Math.ceil(lk/60e3)+' min)';b.title='Submit opens in the last 15 minutes'}
   else{b.textContent='Submit';b.title=''}
   if(lk<=0&&!reminded&&left>0){reminded=true;var sk=skippedList(),free=sk.filter(function(i){return Q[i].type!=='mcq'}).length;
-    if(sk.length){$('remind').innerHTML='<b>Last 15 minutes.</b> <b>'+sk.length+'</b> questions inka blank'+(free?'. Vaatilo <b>'+free+' MSQ/NAT</b> ki negative ledu, tappakunda try cheyyi':'')+'. MCQ: 2 options eliminate ayithe ne tick cheyyi:'+skipLinks(sk)+'<button onclick="$(\'remind\').style.display=\'none\'">Close</button>';$('remind').style.display='block'}}
+    if(sk.length){$('remind').innerHTML='<b>Last 15 minutes.</b> <b>'+sk.length+'</b> questions are still blank'+(free?'. <b>'+free+' of them are MSQ/NAT</b> with no negative marks, so try them all':'')+'. MCQ: tick only if you can eliminate 2 options:'+skipLinks(sk)+'<button onclick="$(\'remind\').style.display=\'none\'">Close</button>';$('remind').style.display='block'}}
 }
 function persist(){if(P&&!submitted)ls('prog_'+pid(P),{st:st,cur:cur,endAt:endAt,pr:PR})}
 function account(){var now=Date.now();st[cur].t+=Math.round((now-qStart)/1e3);qStart=now}
@@ -552,12 +553,12 @@ function render(){
     q.options.forEach(function(o,k){h+='<label class="opt"><input type="radio" name="o" value="'+k+'"'+(a===k?' checked':'')+'><span><b>('+LETTERS[k]+')</b> '+esc(o)+'</span></label>'});
   }else if(q.type==='msq'){
     q.options.forEach(function(o,k){h+='<label class="opt"><input type="checkbox" name="o" value="'+k+'"'+(a&&a.indexOf(k)>=0?' checked':'')+'><span><b>('+LETTERS[k]+')</b> '+esc(o)+'</span></label>'});
-    h+='<p class="muted">Okati leda ekkuva correct. Anni correct options tick chesthe ne marks. Negative ledu.</p>';
+    h+='<p class="muted">One or more are correct. You get marks only if you tick all the correct options. No negative marks.</p>';
   }else{
     h='<div class="num"><input type="text" id="numIn" readonly inputmode="none" autocomplete="off" value="'+(a===null?'':esc(a))+'"><div class="keypad">';
     ['7','8','9','4','5','6','1','2','3','0','.','-'].forEach(function(k){h+='<button type="button" onclick="kp(\''+k+'\')">'+k+'</button>'});
     h+='<button type="button" onclick="kp(\'bs\')" style="grid-column:span 2">Backspace</button><button type="button" onclick="kp(\'clr\')">Clear</button></div>'+
-      '<p class="muted">Answer ni keypad tho type cheyyi. Question cheppina decimal places ki round cheyyi.</p></div>';
+      '<p class="muted">Type the answer with the keypad. Round it to the decimal places the question asks for.</p></div>';
   }
   $('qBody').innerHTML=h;
   $('bBack').disabled=cur===0;$('bNext').disabled=cur===Q.length-1;
@@ -574,7 +575,7 @@ function act(a){
   var v=readInput();
   if(a==='clear'){st[cur].ans=null;st[cur].marked=false;render();persist();return}
   if(a==='saveNext'||a==='saveMark'){
-    if(v===null){toast('Answer select cheyyi, leda Mark for Review & Next vaadu');return}
+    if(v===null){toast('Select an answer, or use Mark for Review & Next');return}
     st[cur].ans=v;st[cur].marked=(a==='saveMark');
   }
   if(a==='markNext'){st[cur].marked=true;if(v!==null)st[cur].ans=v}
@@ -597,8 +598,8 @@ function showSummary(){
   });
   $('sumTbl').innerHTML=h;
   var sk=skippedList(),lk=lockLeft(),free=sk.filter(function(i){return Q[i].type!=='mcq'}).length;
-  var sh=sk.length?'<div class="banner"><b>'+sk.length+' questions blank</b>'+(free?' ('+free+' MSQ/NAT ki negative ledu, try cheyyi)':'')+'. Number nokkithe aa question ki velthav:'+skipLinks(sk)+'</div>':'<p class="ok">Anni questions answer chesav.</p>';
-  if(lk>0){sh='<div class="banner warn"><b>Submit inka open kaaledu.</b> Inka '+Math.ceil(lk/60e3)+' nimishalu undi. Vadilesina questions malli chudu.</div>'+sh}
+  var sh=sk.length?'<div class="banner"><b>'+sk.length+' questions blank</b>'+(free?' ('+free+' MSQ/NAT have no negative marks, try them)':'')+'. Press a number to go to that question:'+skipLinks(sk)+'</div>':'<p class="ok">You have answered every question.</p>';
+  if(lk>0){sh='<div class="banner warn"><b>Submit is not open yet.</b> '+Math.ceil(lk/60e3)+' minutes to go. Look again at the questions you left.</div>'+sh}
   $('skipBox').innerHTML=sh;
   $('bYes').style.display=lk>0?'none':'';
   $('sumAsk').style.display=lk>0?'none':'';
@@ -628,18 +629,18 @@ function submitExam(auto,why){autoReason=why||(auto?'time up':null);
 var flushing=false;
 function flushQueue(){
   var qd=ls('queue')||[];
-  if(qd.length&&!navigator.onLine)$('saveMsg').innerHTML='<span class="warn">Internet ledu. Answers ee device lo safe ga unnayi, net ragane upload avutayi.</span>';
+  if(qd.length&&!navigator.onLine)$('saveMsg').innerHTML='<span class="warn">No internet. Your answers are safe on this device and will upload when you are online.</span>';
   if(!qd.length||flushing||!cfg().token||!navigator.onLine){syncStatus();return}
   flushing=true;
   var r=qd[0],path='results/'+(r.id||'day'+r.day)+'/'+r.submittedAt.replace(/[:.]/g,'-')+'.json';
   gh('PUT',path,{message:rlabel(r)+' result',content:b64(JSON.stringify(r,null,2))}).then(function(x){
     flushing=false;
     if(x.ok||x.status===422){qd.shift();ls('queue',qd);
-      $('saveMsg').innerHTML='<span class="ok">Answers upload ayyayi. Sayantram report vastundi.</span>';
+      $('saveMsg').innerHTML='<span class="ok">Your answers are uploaded. The report comes in the evening.</span>';
       syncStatus();flushQueue();}
     else fail('HTTP '+x.status);
-  }).catch(function(){flushing=false;fail('internet ledu')});
-  function fail(why){var m='<span class="warn">Answers ee device lo safe ga unnayi. Upload kaaledu ('+why+'), net ragane upload avutundi.</span>';$('saveMsg').innerHTML=m;syncStatus()}
+  }).catch(function(){flushing=false;fail('no internet')});
+  function fail(why){var m='<span class="warn">Your answers are safe on this device. Upload failed ('+why+'); it will retry when you are online.</span>';$('saveMsg').innerHTML=m;syncStatus()}
 }
 function downloadResult(){
   var r=result||ls('last');if(!r)return;
@@ -674,7 +675,7 @@ function repBanner(){
 function openReports(day){
   show('sRep');$('repBody').innerHTML='<p>Loading...</p>';
   loadSummary().then(function(S){if(!S.days.length)throw 0;renderReports(S,day)}).catch(function(e){
-    $('repBody').innerHTML='<p class="warn">Reports inka levu, leda internet ledu. Paper submit chesina roju sayantram report vastundi.</p>';
+    $('repBody').innerHTML='<p class="warn">No reports yet, or no internet. A report comes in the evening of the day you submit a paper.</p>';
   });
 }
 function renderReports(S,day){
@@ -737,7 +738,7 @@ function dayDetail(n){
     if(!r){$('dayDet').innerHTML='<p><button class="pri" onclick="showDay('+n+')">Read full Day '+n+' report</button></p>';return}
     var h='<p><button class="pri" onclick="showDay('+n+')">Read full Day '+n+' report</button></p><div><h3 style="margin-top:0">Day '+r.day+' · '+r.date+' · '+r2(r.total)+'/'+r.maxMarks+'</h3>';
     h+='<p>'+r.correct+' correct · '+r.wrong+' wrong · '+r.skipped+' skipped · accuracy '+r.accuracy+'% · negative −'+r2(r.negLost||0)+' · time '+r.timeUsedMin+'/'+r.durationMin+' min</p>';
-    if(r.proctor)h+='<p class="'+(r.proctor.count?'warn':'ok')+'">Tab/window switches: '+r.proctor.count+(r.proctor.count?' ('+r.proctor.awaySec+' s bayata)':' ✔')+(r.proctor.autoSubmitted&&r.proctor.autoSubmitted!=='time up'?' · auto-submitted: '+esc(r.proctor.autoSubmitted):'')+'</p>';
+    if(r.proctor)h+='<p class="'+(r.proctor.count?'warn':'ok')+'">Tab/window switches: '+r.proctor.count+(r.proctor.count?' ('+r.proctor.awaySec+' s outside)':' ✔')+(r.proctor.autoSubmitted&&r.proctor.autoSubmitted!=='time up'?' · auto-submitted: '+esc(r.proctor.autoSubmitted):'')+'</p>';
     if(r.note)h+='<p><b>'+esc(r.note)+'</b></p>';
     if(r.actions&&r.actions.length)h+='<h4>Do next</h4><ol>'+r.actions.map(function(a){return '<li>'+esc(a)+'</li>'}).join('')+'</ol>';
     if(r.mistakes.length){
@@ -747,14 +748,14 @@ function dayDetail(n){
     }else h+='<p class="ok"><b>All correct.</b></p>';
     if(r.slow&&r.slow.length)h+='<h4>Took too long (over twice the '+r.avgSec+' s average)</h4><p>'+r.slow.map(function(x){return 'Q'+x.q+' ('+Math.round(x.sec/6)/10+' min, '+esc(x.chapter)+')'}).join(' · ')+'</p>';
     $('dayDet').innerHTML=h+'</div>';
-  }).catch(function(){$('dayDet').innerHTML='<p class="warn">Ee report load kaaledu.</p>'});
+  }).catch(function(){$('dayDet').innerHTML='<p class="warn">This report did not load.</p>'});
 }
 
 var curDay=null;
 function showDay(n){
   curDay=n;show('sDay');$('dayBody').innerHTML='<p>Loading...</p>';
   ghText('reports/day'+n+'.md').then(function(t){$('dayBody').innerHTML=md(t);window.scrollTo(0,0)})
-    .catch(function(){$('dayBody').innerHTML='<p class="warn">Day '+n+' report inka raaledu, leda internet ledu.</p>'});
+    .catch(function(){$('dayBody').innerHTML='<p class="warn">Day '+n+' report is not ready yet, or there is no internet.</p>'});
 }
 function ghText(path){
   return fetch('https://api.github.com/repos/'+CFG.owner+'/'+CFG.repo+'/contents/'+path+'?t='+Date.now(),{headers:{'Authorization':'Bearer '+cfg().token,'Accept':'application/vnd.github.raw+json'}})
@@ -794,7 +795,7 @@ function md(src){
 
 function syncStatus(){
   var q=ls('queue')||[],h='';
-  if(!navigator.onLine)h+='<div class="banner"><b>Offline.</b> Paper load ayi unte exam rayachu. Answers ee device lo save avutayi, internet ragane upload avutayi.</div>';
+  if(!navigator.onLine)h+='<div class="banner"><b>Offline.</b> If the paper has loaded, you can write the exam. Answers are saved on this device and upload when you are online.</div>';
   if(q.length)h+='<div class="banner"><b>Waiting to upload:</b> '+q.map(rlabel).join(', ')+(navigator.onLine?', uploading now':', waiting for internet')+'</div>';
   if($('syncBox'))$('syncBox').innerHTML=h;
 }
@@ -830,7 +831,7 @@ function focusCard(){
     var nm=function(f){return tname({name:f.name||f.topic})},rk={weak:0,improving:1,fixed:2};
     it=it.slice().sort(function(a,b){return rk[a.status]-rk[b.status]});
     var nx=it.filter(function(f){return f.status!=='fixed'})[0];if(nx){NEXT=[nx.topic,nm(nx).toLowerCase()];nextBtn()}
-    $('focusBox').innerHTML='<h3>This week’s topics <span class="muted">'+done+' of '+it.length+' fixed</span></h3>'+it.map(function(f){return '<div class="row"><span class="g"><b>'+esc(nm(f))+'</b><span class="muted">'+esc(f.section)+'</span></span><span class="st '+f.status+'">'+(ST[f.status]||f.status)+'</span><button onclick="carPractice(\''+esc(f.topic)+'\')">Practise</button></div>'}).join('')+'<p class="muted">Oka topic fix avvalante varusaga 3 correct cheyyali, andulo okati hard.</p>';
+    $('focusBox').innerHTML='<h3>This week’s topics <span class="muted">'+done+' of '+it.length+' fixed</span></h3>'+it.map(function(f){return '<div class="row"><span class="g"><b>'+esc(nm(f))+'</b><span class="muted">'+esc(f.section)+'</span></span><span class="st '+f.status+'">'+(ST[f.status]||f.status)+'</span><button onclick="carPractice(\''+esc(f.topic)+'\')">Practise</button></div>'}).join('')+'<p class="muted">A topic counts as fixed after 3 correct answers in a row, one of them hard.</p>';
   }).catch(function(){});
 }
 function trackerHtml(pl){
@@ -905,12 +906,12 @@ function back(){if(!awayAt)return;var sec=Math.max(1,Math.round((Date.now()-away
   PR.switches.push({at:new Date().toISOString(),sec:sec,q:cur+1});persist();
   var n=PR.switches.length,m=CFG.maxSwitches;
   if(m&&n>=m){account();submitExam(true,n+' tab/window switches');return}
-  guard('You left the exam ('+n+(m?' / '+m:'')+')',sec+' seconds exam bayata unnav (Q'+(cur+1)+'). Idi nanna report lo record ayyindi.'+(m?' <b>Inka '+(m-n)+' sarlu bayataki velthe paper danantata ade submit avutundi.</b>':''))}
+  guard('You left the exam ('+n+(m?' / '+m:'')+')',sec+' seconds outside the exam (Q'+(cur+1)+'). This is recorded in your father’s report.'+(m?' <b>The paper submits itself if you leave '+(m-n)+' more times.</b>':''))}
 function guard(t,m){$('gTitle').textContent=t;$('gMsg').innerHTML=m;$('guard').style.display='flex'}
 function guardBack(){$('guard').style.display='none';goFull()}
 document.addEventListener('visibilitychange',function(){if(document.hidden)away();else back()});
 window.addEventListener('blur',away);window.addEventListener('focus',back);
-document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&examOn()){PR.fsExits++;persist();if($('guard').style.display!=='flex')guard('You left fullscreen','Exam fullscreen lo ne rayali. Kinda button nokku.')}});
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&examOn()){PR.fsExits++;persist();if($('guard').style.display!=='flex')guard('You left fullscreen','The exam must be written in fullscreen. Press the button below.')}});
 ['copy','cut','contextmenu','selectstart'].forEach(function(ev){document.addEventListener(ev,function(e){if(examOn()&&!(e.target&&e.target.id==='numIn'))e.preventDefault()})});
 document.addEventListener('keydown',function(e){if(examOn()&&(e.ctrlKey||e.metaKey)&&/^[cfpsu]$/i.test(e.key))e.preventDefault()});
 
@@ -945,7 +946,7 @@ function openBank(){
     var L=blog(),tot=0,att=0,ok=0,h='',sec='';
     BANK.topics.forEach(function(t){var x=bStat(t);tot+=x.n;att+=x.a;ok+=x.ok});
     h+='<div class="kpis">'+kpi(tot,'Questions in bank')+kpi(att,'Attempted')+kpi(att?Math.round(100*ok/att)+'%':'–','Correct')+'</div>';
-    h+='<p>Paper meeda solve chesi, answer ichi <b>Check answer</b> nokku. Wrong ayinavi tarvata <b>Redo wrong</b> lo malli cheyyi.</p>';
+    h+='<p>Solve on paper, enter your answer and press <b>Check answer</b>. Later, do the wrong ones again with <b>Redo wrong</b>.</p>';
     BANK.topics.forEach(function(t,i){
       if(t.section!==sec){sec=t.section;h+='<h3 class="bk-sec">'+esc(sec)+'</h3>'}
       var x=bStat(t);
@@ -954,7 +955,7 @@ function openBank(){
         (x.bad?'<button class="org" onclick="openTopic('+i+',\'wrong\')">Redo wrong ('+x.bad+')</button>':'')+'</div>';
     });
     $('bankBody').innerHTML=h;bankSync();
-  }).catch(function(){$('bankBody').innerHTML='<p class="warn">Question bank load kaaledu — internet check cheyyandi.</p><button onclick="openBank()">Malli try</button>'});
+  }).catch(function(){$('bankBody').innerHTML='<p class="warn">The questions did not load. Check your internet and try again.</p><button onclick="openBank()">Try again</button>'});
 }
 function openTopic(i,mode){
   BTOP=BANK.topics[i];BMODE=mode;var L=blog();
@@ -972,7 +973,7 @@ function prRender(){
   $('prText').textContent=q.text;
   var h='',fresh=BMODE==='wrong'||!r;
   if(q.type==='mcq')q.options.forEach(function(o,k){h+='<label class="opt" id="po'+k+'"><input type="radio" name="po" value="'+k+'"><span><b>('+LETTERS[k]+')</b> '+esc(o)+'</span></label>'});
-  else h='<div><input type="text" id="prNum" inputmode="decimal" autocomplete="off" placeholder="your answer"><p class="muted">Question cheppina decimal places ki round cheyyandi. Negative ayithe − tho.</p></div>';
+  else h='<div><input type="text" id="prNum" inputmode="decimal" autocomplete="off" placeholder="your answer"><p class="muted">Round to the decimal places the question asks for. Use − if it is negative.</p></div>';
   $('prBody').innerHTML=h;$('prFb').innerHTML='';
   $('prBack').disabled=BI===0;$('prNext').disabled=BI===BQ.length-1;
   $('prCheck').disabled=false;$('prShow').disabled=false;
@@ -984,7 +985,7 @@ function prCorrect(q,g){if(g===null||g===undefined||g==='')return false;if(q.typ
 function prCheck(skip){
   var q=BQ[BI],g=null;
   if(!skip){if(q.type==='mcq'){var c=document.querySelector('input[name=po]:checked');g=c?+c.value:null}else{g=$('prNum').value.trim().replace('−','-');if(g===''||isNaN(parseFloat(g)))g=null}
-    if(g===null){toast('Mundu answer ivvandi (leda "Show answer")');return}}
+    if(g===null){toast('Enter an answer first (or press "Show answer")');return}}
   var L=blog(),old=L[q.id],sec=Math.round((Date.now()-bT0)/1000);
   var r={g:g,ok:prCorrect(q,g),t:sec,at:new Date().toISOString(),n:(old?old.n:0)+1,first:old?old.first:prCorrect(q,g)};
   L[q.id]=r;ls('bank_log',L);clearInterval(bTick);
@@ -994,11 +995,11 @@ function prCheck(skip){
 function prShowFb(q,r,old){
   var ans=q.type==='mcq'?'('+LETTERS[q.answer]+') '+q.options[q.answer]:q.answerText+(q.range[0]!==q.range[1]?'  (accepted '+q.range[0]+' to '+q.range[1]+')':'');
   var cls=r.g===null?'sk':r.ok?'ok':'bad';
-  var head=r.g===null?'Skip chesaru — answer kindha undi.':r.ok?'✔ Correct!':'✘ Wrong — mee answer: '+(q.type==='mcq'?'('+LETTERS[r.g]+')':r.g);
+  var head=r.g===null?'Skipped. The answer is below.':r.ok?'✔ Correct!':'✘ Wrong — your answer: '+(q.type==='mcq'?'('+LETTERS[r.g]+')':r.g);
   if(q.type==='mcq'){var a=$('po'+q.answer);if(a)a.classList.add('right');if(r.g!==null&&!r.ok&&$('po'+r.g))$('po'+r.g).classList.add('wrongp');
     document.querySelectorAll('input[name=po]').forEach(function(x){x.disabled=true;if(r.g!==null&&+x.value===r.g)x.checked=true})}
   else{$('prNum').value=r.g===null?'':r.g;$('prNum').disabled=true}
-  $('prFb').innerHTML='<div class="fb '+cls+'"><b>'+head+'</b>'+(old?' <span class="muted">(mundu chesindi · '+r.t+' s)</span>':' <span class="muted">('+r.t+' s)</span>')+'\n<b>Answer:</b> '+esc(ans)+'\n\n<b>Steps:</b> '+esc(q.sol)+'\n\n<b>Gurthu:</b> '+esc(q.spot)+'</div>'+(old?'<button onclick="prRetry()">Malli try cheyyi</button>':'');
+  $('prFb').innerHTML='<div class="fb '+cls+'"><b>'+head+'</b>'+(old?' <span class="muted">(done earlier, '+r.t+' s)</span>':' <span class="muted">('+r.t+' s)</span>')+'\n<b>Answer:</b> '+esc(ans)+'\n\n<b>Steps:</b> '+esc(q.sol)+'\n\n<b>Remember:</b> '+esc(q.spot)+'</div>'+(old?'<button onclick="prRetry()">Try this again</button>':'');
   $('prCheck').disabled=true;$('prShow').disabled=true;
 }
 function prRetry(){var q=BQ[BI];$('prFb').innerHTML='';$('prCheck').disabled=false;$('prShow').disabled=false;
@@ -1016,10 +1017,10 @@ setInterval(bankSync,180000);
 // ---------- Career Roadmap (Siva 2026-12-22): plan and answers live in the private gate-results/career; ready answers show at once, other questions wait for the scheduled Claude job (ops/career.md) ----------
 var CAR=null,CFAQ=[],carBusy=false;
 function carQs(){return ls('car_q')||[]}
-var CPAGE={gate:['GATE plan','80 marks ki ela cheralo: ekkada unnav, ee vaaram emi cheyyali, traps ela tappinchukovali.'],upd:['Job updates','Prathi roju udayam kotha internships, jobs, exam notices.'],tgt:['Targets and interview','Pharma R&D, government, MNC, AI: evariki emi kavali, ela prepare avvali.'],abroad:['Study abroad','Right course ela enchukovali, scholarship ela pondali, eppudu apply cheyyali.'],body:['Career map','GATE tarvata evari daari ela untundo, emi eppudu cheyyalo.'],job:['Resume and jobs','Resume, messages, applications anni okate chota.'],ask:['Ask a doubt','GATE, career, resume: edaina adugu.']};
+var CPAGE={gate:['GATE plan','How to reach 80 marks: where you are, what to do this week and how to avoid traps.'],upd:['Job updates','New internships, jobs, courses and exam notices every morning.'],tgt:['Targets and interview','Pharma R&D, government, multinationals and AI: what each one needs and how to prepare.'],abroad:['Study abroad','How to choose the right course, win a scholarship and apply on time.'],body:['Career map','Your routes after GATE, and what to do when.'],job:['Resume and jobs','Your resume, messages and applications in one place.'],ask:['Ask a doubt','Ask anything about GATE, your career or your resume.']};
 function openCareer(tab){
   show('sCar');window.scrollTo(0,0);
-  var bad=function(id){return function(){$(id).innerHTML='<p class="warn">Load kaaledu. Internet check chesi malli try cheyyi.</p><button onclick="openCareer()">Try again</button>'}};
+  var bad=function(id){return function(){$(id).innerHTML='<p class="warn">This did not load. Check your internet and try again.</p><button onclick="openCareer()">Try again</button>'}};
   Promise.all([ghRaw('career/roadmap.json'),ghRaw('career/faq.json').catch(function(){return{items:[]}})]).then(function(a){CAR=a[0];CFAQ=a[1].items;carRender()}).catch(bad('carBody'));
   Promise.all([ghRaw('career/gate_plan.json'),ghRaw('career/gate_perf.json')]).then(function(a){GP=a[0];GF=a[1];gateRender()}).catch(bad('cp_gate'));
   ghRaw('career/tools.json').then(function(j){CT=j;toolsRender();if(CAR)carRender()}).catch(bad('cp_job'));
@@ -1028,7 +1029,7 @@ function openCareer(tab){
 }
 function extA(u,t){return '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' ↗</a>'}
 var CT=null;
-function copyTxt(t){var ok=function(){toast('Copy ayyindi')},fb=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Select chesi copy cheyyi')}a.remove()};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+function copyTxt(t){var ok=function(){toast('Copied')},fb=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Select the text and copy it')}a.remove()};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
 function resText(r){return r.head[0]+'\n'+r.title+'\n'+r.head[1]+'\n'+r.sections.map(function(s){return '\n'+s[0].toUpperCase()+'\n'+s[1].map(function(x){return (x[0]==='b'?'- ':'')+x[1]}).join('\n')}).join('\n')}
 function resPick(i){$('rsTxt').value=ls('res_'+CT.resumes[i].id)||resText(CT.resumes[i]);$('rsTxt').dataset.i=i;document.querySelectorAll('#rsPick button').forEach(function(b,k){b.classList.toggle('cur',k===i)});atsRun()}
 function resSave(){ls('res_'+CT.resumes[+$('rsTxt').dataset.i].id,$('rsTxt').value)}
@@ -1036,7 +1037,7 @@ function resReset(){ls('res_'+CT.resumes[+$('rsTxt').dataset.i].id,null);resPick
 function resFile(){
   var r=CT.resumes[+$('rsTxt').dataset.i];toast('Download avutondi...');
   fetch('https://api.github.com/repos/'+CFG.owner+'/'+CFG.repo+'/contents/career/files/'+r.file,{headers:{'Authorization':'Bearer '+cfg().token,'Accept':'application/vnd.github.raw+json'}}).then(function(x){if(!x.ok)throw 0;return x.blob()}).then(function(b){
-    var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=r.file;document.body.appendChild(a);a.click();a.remove()}).catch(function(){toast('Download kaaledu, net check cheyyi')});
+    var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=r.file;document.body.appendChild(a);a.click();a.remove()}).catch(function(){toast('Download failed. Check your internet')});
 }
 function hasKw(t,k){return new RegExp('(^|[^a-z0-9])'+k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z0-9])').test(t)}
 function atsRun(){
@@ -1045,42 +1046,42 @@ function atsRun(){
     // single-letter "R" needs its original case, or every stray "r" would count
     var want=CT.vocab.filter(function(k){return k==='R'?/(^|[^A-Za-z0-9&])R(?![A-Za-z0-9&])/.test($('jdTxt').value):hasKw(j,k)}),
         have=want.filter(function(k){return k==='R'?/(^|[^A-Za-z0-9&])R(?![A-Za-z0-9&])/.test(r):hasKw(rl,k)}),miss=want.filter(function(k){return have.indexOf(k)<0});
-    h+=want.length?'<h4>Job keywords: '+have.length+' / '+want.length+' unnayi</h4><p>'+have.map(function(k){return '<span class="kw y">✓ '+esc(k)+'</span>'}).join('')+miss.map(function(k){return '<span class="kw n">✗ '+esc(k)+'</span>'}).join('')+'</p>'+(miss.length?'<p>Red vaatilo nuvvu nijamga chesinavi/vachinavi matrame resume lo add chey. Raanivi pettaku; interview lo adugutaru.</p>':''):'<p class="muted">Ee text lo telisina skill keywords dorakaledu. Full job description paste chey.</p>';
+    h+=want.length?'<h4>Job keywords: '+have.length+' / '+want.length+' found</h4><p>'+have.map(function(k){return '<span class="kw y">✓ '+esc(k)+'</span>'}).join('')+miss.map(function(k){return '<span class="kw n">✗ '+esc(k)+'</span>'}).join('')+'</p>'+(miss.length?'<p>From the red ones, add only what you have really done or know. Leave out the rest; they will ask about it in the interview.</p>':''):'<p class="muted">No known skill keywords in this text. Paste the full job description.</p>';
   }
   var w=r.split(/\s+/).filter(Boolean).length,C=[
-    [!/\[[^\]]+\]/.test(r),'Brackets [ ] anni fill ayyayi','Inka fill cheyyalsinavi: '+(r.match(/\[[^\]]+\]/g)||[]).join(' ')],
-    [/[\w.]+@[\w.]+\.\w+/.test(r),'Email undi','Email ledu'],
-    [/(\+91|\b[6-9]\d{4})[\s-]?\d{5}/.test(r),'Phone number undi','Phone number ledu'],
-    [/linkedin\.com/i.test(r),'LinkedIn link undi','LinkedIn link ledu'],
-    [['summary','skills','experience','projects','education'].every(function(k){return rl.indexOf(k)>=0}),'Standard headings anni unnayi','Summary, Skills, Experience, Projects, Education headings undali'],
-    [w<=550,'Length okay ('+w+' words, 1 page)','Ekkuva undi ('+w+' words). 550 lopu tagginchu'],
-    [(r.match(/^- .*\d/gm)||[]).length>=2,'Bullets lo numbers unnayi','Bullets lo nijamaina numbers takkuva (enni datasets, records, metrics?)']];
-  h+='<h4>Resume checks</h4>'+C.map(function(c){return '<div class="'+(c[0]?'ok':'warn')+'">'+(c[0]?'✔ ':'✘ ')+esc(c[0]?c[1]:c[2])+'</div>'}).join('')+'<p class="muted">Idi app lo simple check. Company ATS lopala score enta istundo evariki teliyadu.</p>';
+    [!/\[[^\]]+\]/.test(r),'All [ ] brackets are filled','Still to fill: '+(r.match(/\[[^\]]+\]/g)||[]).join(' ')],
+    [/[\w.]+@[\w.]+\.\w+/.test(r),'Email is there','Email is missing'],
+    [/(\+91|\b[6-9]\d{4})[\s-]?\d{5}/.test(r),'Phone number is there','Phone number is missing'],
+    [/linkedin\.com/i.test(r),'LinkedIn link is there','LinkedIn link is missing'],
+    [['summary','skills','experience','projects','education'].every(function(k){return rl.indexOf(k)>=0}),'All standard headings are there','It needs the headings Summary, Skills, Experience, Projects, Education'],
+    [w<=550,'Length is fine ('+w+' words, 1 page)','Too long ('+w+' words). Cut it to under 550'],
+    [(r.match(/^- .*\d/gm)||[]).length>=2,'Bullets have numbers','Bullets need more real numbers (how many datasets, records, metrics?)']];
+  h+='<h4>Resume checks</h4>'+C.map(function(c){return '<div class="'+(c[0]?'ok':'warn')+'">'+(c[0]?'✔ ':'✘ ')+esc(c[0]?c[1]:c[2])+'</div>'}).join('')+'<p class="muted">This is a simple check inside the app. Nobody outside knows how a company’s ATS scores a resume.</p>';
   $('atsOut').innerHTML=h;
 }
 function msgRun(){var v=function(i,d){return $(i).value.trim()||d},m=CT.messages[+$('mgT').value];
   $('mgHint').textContent=m[1].replace('{role}',v('mgR','{role}'));$('mgOut').value=m[2].split('{name}').join(v('mgN','{name}')).split('{company}').join(v('mgC','{company}')).split('{role}').join(v('mgR','{role}')).split('{link}').join(v('mgL','{link}'))}
-function msgCopy(){var t=$('mgOut').value;if(/\{(name|company|role|link)\}/.test(t)){toast('Mundu name, company, role fill chey');return}copyTxt(t)}
+function msgCopy(){var t=$('mgOut').value;if(/\{(name|company|role|link)\}/.test(t)){toast('Fill in the name, company and role first');return}copyTxt(t)}
 var JS=['To apply','Applied','Test/Interview','Offer','Rejected'];
 function jobs(){return ls('jobs')||[]}
 function jobSave(J){ls('jobs',J);ls('jobs_dirty',true);jobList();jobSync()}
-function jobAdd(c,r,u){if(!c){c=$('jbC').value.trim();r=$('jbR').value.trim();u=$('jbU').value.trim();if(!c){toast('Company peru rayi');return}$('jbC').value=$('jbR').value=$('jbU').value=''}
-  var J=jobs();J.unshift({id:Date.now(),c:c,r:r||'',u:/^https?:\/\//.test(u||'')?u:'',s:'To apply',at:istDate(),ap:null});jobSave(J);toast('Tracker lo add ayyindi')}
+function jobAdd(c,r,u){if(!c){c=$('jbC').value.trim();r=$('jbR').value.trim();u=$('jbU').value.trim();if(!c){toast('Enter the company name');return}$('jbC').value=$('jbR').value=$('jbU').value=''}
+  var J=jobs();J.unshift({id:Date.now(),c:c,r:r||'',u:/^https?:\/\//.test(u||'')?u:'',s:'To apply',at:istDate(),ap:null});jobSave(J);toast('Added to your tracker')}
 function jobSet(id,s){var J=jobs();J.forEach(function(x){if(x.id===id){x.s=s;if(s==='Applied'&&!x.ap)x.ap=istDate()}});jobSave(J)}
 function jobDel(id){jobSave(jobs().filter(function(x){return x.id!==id}))}
 function jobList(){if(!$('jbList'))return;var J=jobs(),t=Date.parse(istDate());
   $('jbList').innerHTML='<p class="muted">'+JS.map(function(s){return s+': '+J.filter(function(x){return x.s===s}).length}).join(' · ')+'</p>'+J.map(function(x){var due=x.s==='Applied'&&x.ap&&(t-Date.parse(x.ap))/864e5>=7;
-    return '<div class="lk"><span class="g"><b>'+esc(x.c)+'</b> '+esc(x.r)+' '+(x.u?extA(x.u,'link'):'')+(due?'<br><span class="warn">7 rojulu ayyayi, follow-up message pampu</span>':'')+'</span><select aria-label="Status" onchange="jobSet('+x.id+',this.value)">'+JS.map(function(s){return '<option'+(s===x.s?' selected':'')+'>'+s+'</option>'}).join('')+'</select><button onclick="jobDel('+x.id+')">Remove</button></div>'}).join('')}
+    return '<div class="lk"><span class="g"><b>'+esc(x.c)+'</b> '+esc(x.r)+' '+(x.u?extA(x.u,'link'):'')+(due?'<br><span class="warn">7 days have passed. Send a follow-up message</span>':'')+'</span><select aria-label="Status" onchange="jobSet('+x.id+',this.value)">'+JS.map(function(s){return '<option'+(s===x.s?' selected':'')+'>'+s+'</option>'}).join('')+'</select><button onclick="jobDel('+x.id+')">Remove</button></div>'}).join('')}
 function jobSync(){if(!ls('jobs_dirty')||!cfg().token||!navigator.onLine)return;var p='career/job-log.json';
   gh('GET',p).then(function(r){return r.ok?r.json():{}}).then(function(j){return gh('PUT',p,{message:'Job tracker',content:b64(JSON.stringify({updated:new Date().toISOString(),jobs:jobs()},null,1)),sha:j.sha})}).then(function(r){if(r.ok)ls('jobs_dirty',null)}).catch(function(){})}
 function toolsRender(){
   $('cp_job').innerHTML=segs('job',[['Resume','<div id="rsPick" class="chips">'+CT.resumes.map(function(r,i){return '<button onclick="resPick('+i+')">'+esc(r.name)+'</button>'}).join('')+'</div>'+
-    '<p class="muted">Job type batti resume select chey. Ikkada edit chesthe ee device lo save avutundi. Word file lo brackets [ ] fill chesi pampu.</p><textarea id="rsTxt" rows="14" aria-label="Resume text" oninput="resSave();atsRun()"></textarea>'+
+    '<p class="muted">Pick the resume that fits the job. Edits here are saved on this device. Fill the [ ] brackets in the Word file before you send it.</p><textarea id="rsTxt" rows="14" aria-label="Resume text" oninput="resSave();atsRun()"></textarea>'+
     '<button class="pri" onclick="resFile()">Download Word file</button><button onclick="copyTxt($(\'rsTxt\').value)">Copy text</button><button onclick="resReset()">Reset to original</button>'+
     '<label class="f" for="jdTxt">Paste the job description to match keywords</label><textarea id="jdTxt" rows="5" oninput="atsRun()"></textarea><div id="atsOut"></div>'+
     ''],['Messages','<div class="f3"><div><label class="f" for="mgT">Message type</label><select id="mgT" style="font:inherit;padding:7px;width:100%" onchange="msgRun()">'+CT.messages.map(function(m,i){return '<option value="'+i+'">'+esc(m[0])+'</option>'}).join('')+'</select></div>'+
     [['mgN','Their name','Priya'],['mgC','Company','IQVIA'],['mgR','Role','Data Analyst'],['mgL','Job link','https://...']].map(function(f){return '<div><label class="f" for="'+f[0]+'">'+f[1]+'</label><input type="text" id="'+f[0]+'" placeholder="'+f[2]+'" oninput="msgRun()"></div>'}).join('')+'</div>'+
-    '<p id="mgHint" class="muted"></p><textarea id="mgOut" rows="12" aria-label="Message"></textarea><button class="pri" onclick="msgCopy()">Copy</button><p class="muted">Vaaraniki 5 mandiki, vaari profile chusi okka line maarchi pampu. Andariki ade message pampaku.</p>'+
+    '<p id="mgHint" class="muted"></p><textarea id="mgOut" rows="12" aria-label="Message"></textarea><button class="pri" onclick="msgCopy()">Copy</button><p class="muted">Write to 5 people a week. Read each profile and change one line to fit; do not send everyone the same message.</p>'+
     ''],['Apply and track','<ol>'+CT.steps.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+CT.companies.map(function(c,i){return '<div class="lk"><span class="g">'+extA(c[2],c[0])+'<br><span class="muted">'+esc(c[1])+' · '+(c[3]==='da'?'Data Analyst':'Clinical Data')+' resume</span></span><button onclick="jobAdd(CT.companies['+i+'][0],\'\',CT.companies['+i+'][2])">Add to tracker</button></div>'}).join('')+
     '<p class="banner">'+esc(CT.skipNote)+'</p><h4>Your applications</h4><div class="f3"><input type="text" id="jbC" aria-label="Company" placeholder="Company"><input type="text" id="jbR" aria-label="Role" placeholder="Role"><input type="text" id="jbU" aria-label="Link" placeholder="https:// link"></div><button class="pri" onclick="jobAdd()">+ Add</button><div id="jbList"></div>']]);
   resPick(0);msgRun();jobList();jobSync();
@@ -1090,9 +1091,9 @@ function abrRender(A){
   var D=ls('car_done')||{},li=function(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'},tb=function(a){return '<table class="t">'+a.map(function(x){return '<tr><td><b>'+esc(x[0])+'</b></td><td>'+esc(x[1])+'</td></tr>'}).join('')+'</table>'},t=istDate();
   var ul=function(v,U){return '<p class="banner"><b>'+esc(v)+'</b></p>'+U.map(function(u,i){var n=u.last?daysTo(u.last):null,cl=n!==null&&n<0;
     return '<div class="uni"><div><span class="fit'+(i?'':' top')+'">'+esc(u.fit)+'</span><h3>'+esc(u.p)+'</h3><div class="muted">'+esc(u.n)+', '+esc(u.c)+'</div><p>'+esc(u.why)+'</p><p>'+extA(u.off,'University site')+' &nbsp; '+extA(u.link,'Course details')+'</p></div><dl><dt>Apply</dt><dd class="'+(cl?'warn':'')+'">'+esc(u.dl)+(cl?' (closed)':n!==null?', '+n+' days left':'')+'</dd><dt>Cost</dt><dd>'+esc(u.fee)+'</dd><dt>English</dt><dd>'+esc(u.eng)+'</dd></dl></div>'}).join('')};
-  var a=ul(A.verdict,A.unis)+'<h3>Not this year</h3>'+tb(A.notnow),nt='<p class="muted">Dates '+dm(A.updated)+' na chusinavi. Apply chese mundu university official page lo confirm chey.</p>';a+=nt;
-  var ai=ul(A.verdictAi,A.unisAi)+'<h3>Pure AI degree enduku kashtam?</h3><p>'+esc(A.aiNote)+'</p><h3>Getting ready from biotech</h3>'+li(A.aiPrep)+nt;
-  var b='<h3>Six steps to the right university</h3><ol class="how">'+A.steps.map(function(x){return '<li><b>'+esc(x[0])+'</b>'+esc(x[1])+'</li>'}).join('')+'</ol><h3>IELTS kavala?</h3><p>'+esc(A.english)+'</p><h3>Be careful</h3>'+li(A.redflags);
+  var a=ul(A.verdict,A.unis)+'<h3>Not this year</h3>'+tb(A.notnow),nt='<p class="muted">Dates were checked on '+dm(A.updated)+'. Confirm them on the university’s official page before you apply.</p>';a+=nt;
+  var ai=ul(A.verdictAi,A.unisAi)+'<h3>Why is a pure AI degree difficult?</h3><p>'+esc(A.aiNote)+'</p><h3>Getting ready from biotech</h3>'+li(A.aiPrep)+nt;
+  var b='<h3>Six steps to the right university</h3><ol class="how">'+A.steps.map(function(x){return '<li><b>'+esc(x[0])+'</b>'+esc(x[1])+'</li>'}).join('')+'</ol><h3>Do you need IELTS?</h3><p>'+esc(A.english)+'</p><h3>Be careful</h3>'+li(A.redflags);
   var S={now:['Apply this year','improving'],watch:['Date not out','improving'],next:['For 2028 intake','muted'],no:['Not yet','weak']};
   var c='<div class="tw"><table class="t"><tr><th>Scholarship</th><th>What you get</th><th>How it is given</th><th>When</th></tr>'+A.sch.map(function(x){return '<tr><td><b>'+esc(x.n)+'</b><br><span class="muted">'+esc(x.w)+'</span></td><td>'+esc(x.amt)+'</td><td>'+esc(x.how)+'</td><td><span class="'+(x.st==='now'?'ok':'')+'"><b>'+S[x.st][0]+'</b></span><br>'+esc(x.when)+'</td></tr>'}).join('')+'</table></div><h3>What wins a scholarship</h3>'+li(A.win)+'<h3>Money you must plan</h3>'+tb(A.money);
   var d='<p class="banner">'+esc(A.gate)+'</p>'+A.plan.map(function(p,i){return '<div class="ph"><b>'+esc(p[0])+'</b> <span class="muted">'+esc(p[1])+'</span>'+p[2].map(function(x,k){var id='ab'+i+k;return '<label'+(D[id]?' class="dn1"':'')+'><input type="checkbox"'+(D[id]?' checked':'')+' onchange="gateTick(this,\''+id+'\')"><span>'+esc(x)+'</span></label>'}).join('')+'</div>'}).join('')+'<h3>Official links</h3>'+A.links.map(function(x){return '<div class="lk"><span class="g">'+extA(x[1],x[0])+'</span></div>'}).join('');
@@ -1102,15 +1103,15 @@ function mapSvg(){
   var B=function(x,y,w,t,u,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="56" rx="8" fill="'+c+'" stroke="#3d2c8d"/><text x="'+(x+w/2)+'" y="'+(y+24)+'" text-anchor="middle" font-weight="700">'+t+'</text><text class="s" x="'+(x+w/2)+'" y="'+(y+43)+'" text-anchor="middle">'+u+'</text>'},
       A=function(d){return '<path d="'+d+'" fill="none" stroke="#3d2c8d" stroke-width="2" marker-end="url(#ah)"/>'};
   return '<div style="overflow-x:auto"><svg class="map" style="min-width:640px" viewBox="0 0 880 250" role="img" aria-label="Career map: GATE, then result, then three routes"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#3d2c8d"/></marker></defs>'+
-    B(5,97,150,'GATE first','Ippudu – 21 Feb','#d8d2ee')+B(200,97,160,'SQL, Power BI','22 Feb – 31 Mar','#f4f2fb')+B(405,97,150,'GATE result','19 Mar','#fff4e3')+
-    B(640,10,235,'M.Tech','Score baaga vasthe','#f4f2fb')+B(640,97,235,'Healthcare Data Analyst','MAIN route','#d8d2ee')+B(640,184,235,'Clinical Data Management','Jun 30 varaku offer lekapothe','#f4f2fb')+
+    B(5,97,150,'GATE first','Now – 21 Feb','#d8d2ee')+B(200,97,160,'SQL, Power BI','22 Feb – 31 Mar','#f4f2fb')+B(405,97,150,'GATE result','19 Mar','#fff4e3')+
+    B(640,10,235,'M.Tech','If the score is good','#f4f2fb')+B(640,97,235,'Healthcare Data Analyst','MAIN route','#d8d2ee')+B(640,184,235,'Clinical Data Management','If no offer by 30 Jun','#f4f2fb')+
     A('M155 125H196')+A('M360 125H401')+A('M555 125C600 125 595 38 636 38')+A('M555 125H636')+A('M555 125C600 125 595 212 636 212')+'</svg></div>';
 }
 var GP=null,GF=null,CTAB='gate';
 function carTab(t){CTAB=t;['gate','upd','tgt','abroad','body','job','ask'].forEach(function(k){$('cp_'+k).style.display=k===t?'block':'none'});$('carTitle').textContent=CPAGE[t][0];$('carSub').textContent=CPAGE[t][1];setNav(t);carList();if(t==='upd')updSeen()}
 // ---------- Daily updates and target tracks: career/updates.json is refreshed every morning by the scheduled job (ops/updates.md) ----------
 var UP=null,TG=null,UF='all',TI=0,KN={job:'Job',intern:'Internship',exam:'Exam',news:'News',study:'Course or scholarship'},TN={rnd:'Pharma R&D',govt:'Government',mnc:'MNC',abroad:'Study abroad',ai:'AI and data'};
-function updLoad(){return ghRaw('career/updates.json').then(function(j){UP=j;updRender();if(CTAB==='upd'&&$('sCar').classList.contains('on'))updSeen();else updCount()}).catch(function(){if(!UP)$('cp_upd').innerHTML='<p class="warn">Updates load kaaledu — internet check cheyyandi.</p><button onclick="updLoad()">Malli try</button>'})}
+function updLoad(){return ghRaw('career/updates.json').then(function(j){UP=j;updRender();if(CTAB==='upd'&&$('sCar').classList.contains('on'))updSeen();else updCount()}).catch(function(){if(!UP)$('cp_upd').innerHTML='<p class="warn">Updates did not load. Check your internet and try again.</p><button onclick="updLoad()">Try again</button>'})}
 function updLive(){var t=istDate();return UP.items.filter(function(x){return !x.last||x.last>=t})}
 function updCount(){if(!UP)return;var S=ls('upd_seen')||{},n=updLive().filter(function(x){return !S[x.id]}).length;$('updBadge').textContent=n||'';
   $('updHome').innerHTML='<h3>Job updates</h3><p>'+esc(UP.headline)+'</p><button onclick="nav(\'upd\')">'+(n?'See '+n+' new':'See updates')+'</button>'}
@@ -1120,19 +1121,19 @@ function updFilter(f){UF=f;updRender()}
 function updRender(){
   var t=istDate(),S=ls('upd_seen')||{},L=updLive().filter(function(x){return UF==='all'||x.track===UF||x.kind===UF}),J=jobs();
   L.sort(function(a,b){return (a.last||'9')<(b.last||'9')?-1:(a.last||'9')>(b.last||'9')?1:a.added>b.added?-1:a.added<b.added?1:0});
-  var h='<h3>'+esc(UP.headline)+'</h3><p class="muted">Update: '+dm(UP.updated)+(UP.updated<t?' · ee roju di inka raaledu':'')+'. Prathi roju udayam kothavi vastayi.</p><p class="banner"><b>Do today:</b> '+esc(UP.todo)+'</p><div class="chips">'+
+  var h='<h3>'+esc(UP.headline)+'</h3><p class="muted">Update: '+dm(UP.updated)+(UP.updated<t?' (today’s update is not in yet)':'')+'. New ones come every morning.</p><p class="banner"><b>Do today:</b> '+esc(UP.todo)+'</p><div class="chips">'+
     [['all','All'],['rnd',TN.rnd],['govt',TN.govt],['mnc',TN.mnc],['ai',TN.ai],['abroad',TN.abroad],['intern','Internships'],['job','Jobs'],['exam','Exams'],['news','News']].map(function(f){return '<button class="'+(UF===f[0]?'cur':'')+'" onclick="updFilter(\''+f[0]+'\')">'+esc(f[1])+'</button>'}).join('')+'</div>';
   h+=L.length?L.map(function(x){var n=x.last?daysTo(x.last):null,op=x.kind==='job'||x.kind==='intern',i=UP.items.indexOf(x),in1=J.some(function(k){return k.u===x.link});
     return '<div class="qa"><div class="muted">'+KN[x.kind]+' · '+esc(TN[x.track])+(S[x.id]?'':' · <b class="ok">New</b>')+'</div><b>'+esc(x.title)+'</b><br>'+esc(x.org)+'<p>'+esc(x.what)+'</p>'+
       (x.elig?'<div class="'+(x.elig==='yes'?'ok':'')+'">'+(x.elig==='yes'?'You can apply: ':'Check first: ')+esc(x.eligNote)+'</div>':'')+(x.gate?'<div>GATE: '+esc(x.gate)+'</div>':'')+
       (op||x.last?'<div class="'+(n!==null&&n<=3?'warn':'muted')+'">'+(x.last?'Last date '+dm(x.last)+(n===0?' (today)':n===1?' (tomorrow)':' ('+n+' days left)'):'Last date not given')+'</div>':'')+
-      '<p>'+extA(x.link,op?'Apply / details':'Read')+(x.src!==x.link?' · '+extA(x.src,'Source'):'')+(op?in1?' <span class="ok">✔ In your tracker</span>':' <button onclick="updTrack('+i+')">Add to tracker</button>':'')+'</p></div>'}).join(''):'<p>Ee filter lo ippudu emi levu.</p>';
+      '<p>'+extA(x.link,op?'Apply / details':'Read')+(x.src!==x.link?' · '+extA(x.src,'Source'):'')+(op?in1?' <span class="ok">✔ In your tracker</span>':' <button onclick="updTrack('+i+')">Add to tracker</button>':'')+'</p></div>'}).join(''):'<p>Nothing here right now.</p>';
   if(UP.skip&&UP.skip.length)h+='<h3>Not for you</h3><table class="t">'+UP.skip.map(function(k){return '<tr><td><b>'+esc(k[0])+'</b></td><td>'+esc(k[1])+'</td></tr>'}).join('')+'</table>';
-  h+='<p class="muted">Apply chese mundu company/official page lo date, eligibility okasari chudu. Job kosam evaraina dabbu adigithe adi fraud – ivvaku, nanna ki cheppu.</p>';
+  h+='<p class="muted">Check the date and eligibility on the official page before you apply. Anyone who asks for money for a job is a fraud: do not pay, and tell your father.</p>';
   $('cp_upd').innerHTML=h;
 }
 function updTrack(i){var x=UP.items[i];jobAdd(x.org,x.title,x.link);updRender()}
-function tgtLoad(){return ghRaw('career/targets.json').then(function(j){TG=j;TI=Math.floor(Date.parse(istDate())/864e5)%j.iq.length;tgtRender()}).catch(function(){if(!TG)$('cp_tgt').innerHTML='<p class="warn">Load kaaledu — internet check cheyyandi.</p><button onclick="tgtLoad()">Malli try</button>'})}
+function tgtLoad(){return ghRaw('career/targets.json').then(function(j){TG=j;TI=Math.floor(Date.parse(istDate())/864e5)%j.iq.length;tgtRender()}).catch(function(){if(!TG)$('cp_tgt').innerHTML='<p class="warn">This did not load. Check your internet and try again.</p><button onclick="tgtLoad()">Try again</button>'})}
 function tgtRender(){
   var u=function(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'},D=ls('car_done')||{};
   $('cp_tgt').innerHTML='<h3>Today’s interview question</h3><div class="qa" id="iqBox"></div><p class="banner">'+esc(TG.truth)+'</p><h3>What to do, in order</h3><ol>'+TG.order.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+
@@ -1141,9 +1142,9 @@ function tgtRender(){
       '<h4>Official sites</h4><p>'+k.orgs.map(function(o){return extA(o[1],o[0])}).join(' · ')+'</p><button onclick="UF=\''+k.id+'\';if(UP)updRender();carTab(\'upd\');window.scrollTo(0,0)">See openings for this target</button></details>'}).join('');
   iqShow(TI);
 }
-function iqShow(i){TI=(i+TG.iq.length)%TG.iq.length;var q=TG.iq[TI];$('iqBox').innerHTML='<span class="muted">'+esc(TN[q[0]])+' · '+(TI+1)+' / '+TG.iq.length+'</span><p><b>'+esc(q[1])+'</b></p><p class="muted">Mundu gattiga 1 nimisham cheppu, tarvata answer chudu.</p><div id="iqA"><button class="pri" onclick="iqAns()">Show answer</button></div><button onclick="iqShow(TI-1)">Previous</button><button onclick="iqShow(TI+1)">Next</button>'}
+function iqShow(i){TI=(i+TG.iq.length)%TG.iq.length;var q=TG.iq[TI];$('iqBox').innerHTML='<span class="muted">'+esc(TN[q[0]])+' · '+(TI+1)+' / '+TG.iq.length+'</span><p><b>'+esc(q[1])+'</b></p><p class="muted">Say your answer aloud for 1 minute, then check it.</p><div id="iqA"><button class="pri" onclick="iqAns()">Show answer</button></div><button onclick="iqShow(TI-1)">Previous</button><button onclick="iqShow(TI+1)">Next</button>'}
 function iqAns(){$('iqA').innerHTML='<div class="fb ok">'+esc(TG.iq[TI][2])+'</div>'}
-function carPractice(id){loadBank().then(function(){for(var i=0;i<BANK.topics.length;i++)if(BANK.topics[i].id===id){openTopic(i,'all');window.scrollTo(0,0);return}toast('Ee topic bank lo ledu')}).catch(function(){toast('Question bank load kaaledu')})}
+function carPractice(id){loadBank().then(function(){for(var i=0;i<BANK.topics.length;i++)if(BANK.topics[i].id===id){openTopic(i,'all');window.scrollTo(0,0);return}toast('This topic is not in Practice')}).catch(function(){toast('The questions did not load')})}
 function tname(t){return t.name.replace(/^rDNA – restriction enzymes\/mapping.*/,'Restriction mapping and cloning').split(' – ')[0].split(' (')[0]}
 function topicRow(t,extra){
   return '<div class="tp"><div class="hd"><b>'+esc(tname(t))+'</b><div class="hbar"><i style="width:'+t.pct+'%;background:'+(t.pct<30?'#b3261e':t.pct<60?'#e08a2e':'#1f7a4d')+'"></i></div><span style="width:120px">'+t.pct+'% <span class="muted">('+r2(t.got)+'/'+t.max+')</span></span><button onclick="carPractice(\''+t.id+'\')">Practise</button></div>'+
@@ -1154,19 +1155,19 @@ function gateRender(){
   var T=GF.topics,by={};T.forEach(function(t){by[t.id]=t});
   var full=GF.papers.filter(function(p){return p.max===100}),t=istDate(),H=function(v){return Math.round(v*1.1)};
   var h='<h3>From '+r2(GF.mock)+' to '+GP.target+'</h3><div class="lad">'+full.map(function(p){return '<div class="got"><b>'+Math.round(p.got)+'</b><i style="height:'+H(p.got)+'px"></i>Day '+p.day+'</div>'}).join('')+
-    GP.weeks.map(function(w){return '<div><b>'+w[3]+'</b><i style="height:'+H(w[3])+'px"></i>'+dm(w[2])+'</div>'}).join('')+'</div><p class="muted">Dark = nee mock marks, light = prathi vaaram target.</p><p class="banner">'+esc(GP.reality)+'</p>';
+    GP.weeks.map(function(w){return '<div><b>'+w[3]+'</b><i style="height:'+H(w[3])+'px"></i>'+dm(w[2])+'</div>'}).join('')+'</div><p class="muted">Dark bars are your mock marks, light bars are the weekly targets.</p><p class="banner">'+esc(GP.reality)+'</p>';
   h+='<h3>GATE BT marks in past years</h3>'+GP.years.map(function(y){return '<div class="yr"><b>'+y[0]+'</b><div class="t">'+(y[2]?'<i style="left:0;width:'+y[2]+'%;background:#d8d2ee"></i>':'')+'<i style="left:0;width:'+y[1]+'%;background:#e08a2e"></i><i style="left:'+GF.mock+'%;width:3px;background:#3d2c8d;border-radius:0"></i></div><span>Qualify '+y[1]+(y[2]?' · AIR 1 '+y[2]:'')+'</span></div>'}).join('')+
-    '<p class="muted">Orange = General qualifying marks, light = AIR 1 marks, dark line = nee '+r2(GF.mock)+'.</p><p>'+esc(GP.yearNote)+'</p><p>'+extA(GP.paperLink,'Previous papers + answer keys (official)')+'</p>';
+    '<p class="muted">Orange is the General qualifying mark, light is AIR 1, and the dark line is your '+r2(GF.mock)+'.</p><p>'+esc(GP.yearNote)+'</p><p>'+extA(GP.paperLink,'Previous papers + answer keys (official)')+'</p>';
   h+='<h3>Five rules for 80</h3><ol>'+GP.rules80.map(function(x){return '<li>'+mdi(x)+'</li>'}).join('')+'</ol>';
   var L=GF.lost;
-  h+='<h3>Where marks were lost, Day '+GF.mockDay+' mock</h3><div class="rt"><div><div class="n">'+r2(L.blank)+'</div><b>Left blank</b><p>Ippativaraku '+GF.nat.n+' NATs lo '+GF.nat.blank+' blank, '+GF.nat.blankFast+' ni 15 seconds kooda choodaledu. Kaani try chesina '+GF.nat.tried+' lo '+GF.nat.correct+' correct! Try chesthe vastayi, negative ledu.</p></div>'+
-    '<div><div class="n">'+r2(L.msqWrong)+'</div><b>Wrong MSQs</b><p>Anni papers lo '+GF.msq.wrong+' wrong MSQs; vaatilo '+GF.msq.offByOne+' okka option tho poyayi. Prathi option ki vidiga ✓/✗ pettu.</p></div>'+
-    '<div><div class="n">'+r2(L.mcqWrong)+'</div><b>Wrong MCQs, with negative</b><p>2 options eliminate kaakapothe tick cheyyaku.</p></div></div>';
+  h+='<h3>Where marks were lost, Day '+GF.mockDay+' mock</h3><div class="rt"><div><div class="n">'+r2(L.blank)+'</div><b>Left blank</b><p>So far '+GF.nat.blank+' of '+GF.nat.n+' NATs were left blank, '+GF.nat.blankFast+' of them in under 15 seconds. But '+GF.nat.correct+' of the '+GF.nat.tried+' you tried were correct! Try them all; there are no negative marks.</p></div>'+
+    '<div><div class="n">'+r2(L.msqWrong)+'</div><b>Wrong MSQs</b><p>'+GF.msq.offByOne+' of your '+GF.msq.wrong+' wrong MSQs were lost by just one option. Write ✓ or ✗ for each option.</p></div>'+
+    '<div><div class="n">'+r2(L.mcqWrong)+'</div><b>Wrong MCQs, with negative</b><p>Do not tick unless you can eliminate 2 options.</p></div></div>';
   var o1=h;h='';
   var strong=T.filter(function(x){return x.pct>=55&&x.max>=6}).sort(function(a,b){return b.pct-a.pct}),
       weak=T.filter(function(x){return x.pct<55}).sort(function(a,b){return b.atStake-a.atStake});
   h+='<h3>Strong topics</h3>'+strong.map(function(x){return topicRow(x,GP.strong[x.id])}).join('');
-  h+='<h3>Topics to improve</h3><p class="muted">Order: GATE lo ekkuva marks unna, nuvvu ekkuva pogottukunna topic mundu.</p>'+weak.slice(0,8).map(function(x){return topicRow(x)}).join('')+
+  h+='<h3>Topics to improve</h3><p class="muted">The topics where you can gain the most GATE marks come first.</p>'+weak.slice(0,8).map(function(x){return topicRow(x)}).join('')+
     '<details><summary><b>Show '+Math.max(0,weak.length-8)+' more topics</b></summary>'+weak.slice(8).map(function(x){return topicRow(x)}).join('')+'</details>';
   h+='<h3>Where 80 marks come from</h3><table class="t"><tr><th>Section</th><th>Now</th><th>Target</th><th>How</th></tr>'+GP.budget.map(function(b){var s=GF.sections[b[0]]||[0,0];return '<tr><td><b>'+esc(b[0])+'</b></td><td>'+r2(s[0])+'/'+s[1]+'</td><td class="ok"><b>'+b[1]+'</b></td><td>'+esc(b[2])+'</td></tr>'}).join('')+'<tr><td><b>Total</b></td><td><b>'+r2(GF.mock)+'</b></td><td class="ok"><b>'+GP.budget.reduce(function(a,b){return a+b[1]},0)+'</b></td><td></td></tr></table>';
   var D=ls('car_done')||{},o2=h;
@@ -1176,18 +1177,18 @@ function gateRender(){
       w[6].map(function(x,k){var id=w[0]+k;return '<label'+(D[id]?' class="dn1"':'')+'><input type="checkbox"'+(D[id]?' checked':'')+' onchange="gateTick(this,\''+id+'\')"><span>'+esc(x)+'</span></label>'}).join('')+'</details>'}).join('');
   var tb=function(r){return '<table class="t">'+r.map(function(x){return '<tr><td style="white-space:nowrap"><b>'+esc(x[0])+'</b></td><td>'+esc(x[1])+'</td></tr>'}).join('')+'</table>'};
   h+='<h3>Every day</h3>'+tb(GP.daily);var o3=h;h='<h3>Using the 3 hours</h3>'+tb(GP.exam3h);
-  h+='<h3>Spotting traps</h3><p>Prathi option/question ki ee 5 checks:</p><ol>'+GP.scan.map(function(x){return '<li>'+mdi(x)+'</li>'}).join('')+'</ol><table class="t"><tr><th>Trap</th><th>Where you fell</th><th>How to avoid it</th></tr>'+GP.traps.map(function(x){return '<tr><td><b>'+esc(x[0])+'</b></td><td>'+esc(x[1])+'</td><td>'+esc(x[2])+'</td></tr>'}).join('')+'</table>';
-  h+='<h3>Trap drill</h3><p class="muted">Statement correct aa, trap aa? Mundu direction word, absolute word, pair chudu.</p><div id="tdBox"></div>';
+  h+='<h3>Spotting traps</h3><p>Five checks for every question and option:</p><ol>'+GP.scan.map(function(x){return '<li>'+mdi(x)+'</li>'}).join('')+'</ol><table class="t"><tr><th>Trap</th><th>Where you fell</th><th>How to avoid it</th></tr>'+GP.traps.map(function(x){return '<tr><td><b>'+esc(x[0])+'</b></td><td>'+esc(x[1])+'</td><td>'+esc(x[2])+'</td></tr>'}).join('')+'</table>';
+  h+='<h3>Trap drill</h3><p class="muted">Is the statement correct or a trap? Look at the direction word, the absolute word and the pair first.</p><div id="tdBox"></div>';
   $('cp_gate').innerHTML=segs('gate',[['Where you stand',o1],['Topics',o2],['Weekly plan',o3],['Exam skills and traps',h]]);TD=[];tdRender();
 }
 function gateTick(el,k){var D=ls('car_done')||{};if(el.checked)D[k]=1;else delete D[k];ls('car_done',D);el.parentNode.classList.toggle('dn1',el.checked)}
 var TD=[];
 function tdRender(){
   var i=TD.length,n=GP.drill.length,ok=TD.filter(function(x){return x}).length;
-  if(i>=n){$('tdBox').innerHTML='<div class="qa"><b>'+ok+' / '+n+' correct</b><p>'+(ok===n?'Anni traps pattukunnav! ':'Tappayinavi card lo raasi repu malli cheyyi.')+'</p><button class="pri" onclick="TD=[];tdRender()">Do it again</button></div>';return}
+  if(i>=n){$('tdBox').innerHTML='<div class="qa"><b>'+ok+' / '+n+' correct</b><p>'+(ok===n?'You caught every trap!':'Write the missed ones on a card and try again tomorrow.')+'</p><button class="pri" onclick="TD=[];tdRender()">Do it again</button></div>';return}
   $('tdBox').innerHTML='<div class="qa"><span class="muted">'+(i+1)+' / '+n+'</span><p><b>'+esc(GP.drill[i][0])+'</b></p><div id="tdA"><button onclick="tdAns(1)">✓ Correct statement</button><button onclick="tdAns(0)">Trap</button></div></div>';
 }
-function tdAns(a){var d=GP.drill[TD.length],ok=a===d[1];$('tdA').innerHTML='<div class="fb '+(ok?'ok':'bad')+'"><b>'+(ok?'✔ Baaga gurtinchav':'✘ Padipoyav')+'</b>\n'+esc(d[2])+'</div><button class="blue" onclick="TD.push('+ok+');tdRender()">Next</button>'}
+function tdAns(a){var d=GP.drill[TD.length],ok=a===d[1];$('tdA').innerHTML='<div class="fb '+(ok?'ok':'bad')+'"><b>'+(ok?'✔ Well spotted':'✘ You fell for it')+'</b>\n'+esc(d[2])+'</div><button class="blue" onclick="TD.push('+ok+');tdRender()">Next</button>'}
 function dm(d){return d.slice(8)+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+d.slice(5,7)-1]}
 function carRender(){
   var R=CAR,D=ls('car_done')||{},t=istDate();
@@ -1217,7 +1218,7 @@ function carMatch(q){
 function carNew(q,ans){var L=carQs(),at=new Date().toISOString();L.push({id:at.replace(/[:.]/g,'-')+'-'+Math.random().toString(36).slice(2,6),q:q,at:at,a:ans||null,ready:!!ans,up:!!ans,seen:!!ans});ls('car_q',L.slice(-100));carList()}
 function carReady(i){carNew(CFAQ[i].q,CFAQ[i].a);$('carList').scrollIntoView()}
 function carAsk(){
-  var q=$('carQ').value.trim();if(!q){toast('Mundu question rayandi');return}
+  var q=$('carQ').value.trim();if(!q){toast('Write your question first');return}
   var i=carMatch(q);carNew(q,i>=0?CFAQ[i].a:null);$('carQ').value='';carSync();
 }
 function carSend(id){var L=carQs();L.forEach(function(x){if(x.id===id){x.a=null;x.ready=false;x.up=false;x.seen=false}});ls('car_q',L);carList();carSync()}
@@ -1225,7 +1226,7 @@ function carList(){
   var L=carQs().slice().reverse(),on=$('sCar').classList.contains('on')&&CTAB==='ask';
   $('carList').innerHTML=L.map(function(x){
     return '<div class="qa"><b>'+esc(x.q)+'</b>'+(x.a?'<div class="md">'+md(x.a)+'</div><span class="muted">'+(x.ready?'Quick answer':'Claude answer')+'</span>'+(x.ready?' <button onclick="carSend(\''+x.id+'\')">Ask Claude for more</button>':''):
-      '<p class="muted">'+(x.up?'Claude ki cherindi, reply ikkade vastundi.':'Inka pampaledu — net unnappudu danantata ade velthundi.')+'</p>')+'</div>'}).join('');
+      '<p class="muted">'+(x.up?'Sent to Claude. The reply will appear here.':'Not sent yet. It goes by itself when you are online.')+'</p>')+'</div>'}).join('');
   if(on){var A=carQs(),c=false;A.forEach(function(x){if(x.a&&!x.seen){x.seen=true;c=true}});if(c)ls('car_q',A)}
   var n=carQs().filter(function(x){return x.a&&!x.seen}).length;$('carBadge').textContent=n||'';
 }
