@@ -225,6 +225,7 @@ ol.how{padding:0;list-style:none;counter-reset:h}ol.how li{counter-increment:h;p
 
 <div class="screen" id="sRep"><div class="box">
   <h1>Reports</h1><p class="sub">How your marks are changing and where you lose them.</p>
+  <p><button onclick="showPatterns()">How GATE questions are built</button></p>
   <div id="repBody"><p>Loading...</p></div>
 </div></div>
 
@@ -762,6 +763,11 @@ function showDay(n){
   curDay=n;show('sDay');$('dayBody').innerHTML='<p>Loading...</p>';
   ghText('reports/day'+n+'.md').then(function(t){$('dayBody').innerHTML=md(t);window.scrollTo(0,0)})
     .catch(function(){$('dayBody').innerHTML='<p class="warn">Day '+n+' report is not ready yet, or there is no internet.</p>'});
+}
+function showPatterns(){
+  show('sDay');$('dayBody').innerHTML='<p>Loading...</p>';
+  ghText('reports/question-patterns.md').then(function(t){$('dayBody').innerHTML=md(t);window.scrollTo(0,0)})
+    .catch(function(){$('dayBody').innerHTML='<p class="warn">This did not load. Check the internet and try again.</p>'});
 }
 function ghText(path){
   return fetch('https://api.github.com/repos/'+CFG.owner+'/'+CFG.repo+'/contents/'+path+'?t='+Date.now(),{headers:{'Authorization':'Bearer '+cfg().token,'Accept':'application/vnd.github.raw+json'}})
