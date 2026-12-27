@@ -191,7 +191,7 @@ ol.how{padding:0;list-style:none;counter-reset:h}ol.how li{counter-increment:h;p
 </head>
 <body>
 <header><b>GATE BT 2027</b><span id="hInfo"></span><span class="sp"></span><button id="calcBtn" onclick="calcToggle()">Calculator</button><span id="timer"></span></header>
-<nav id="side" aria-label="Pages"><div class="brand">GATE BT 2027<small>Geethu</small></div><div class="grp">GATE</div><button class="nv" data-p="home" onclick="nav('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>Home</button><button class="nv" data-p="papers" onclick="nav('papers')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg>Papers<b id="papBadge"></b></button><button class="nv" data-p="bank" onclick="nav('bank')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7zM7 9h1M16 9h1"/></svg>Practice</button><button class="nv" data-p="rep" onclick="nav('rep')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg>Reports</button><button class="nv" data-p="gate" onclick="nav('gate')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8zM12 12h.01"/></svg>GATE plan</button><div class="grp">Career</div><button class="nv" data-p="upd" onclick="nav('upd')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M7 9h7M7 13h7"/></svg>Job updates<b id="updBadge"></b></button><button class="nv" data-p="tgt" onclick="nav('tgt')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V6l8-3v18M12 9l8 3v9M2 21h20M8 9v.01M8 13v.01M16 15v.01"/></svg>Targets, interview</button><button class="nv" data-p="abroad" onclick="nav('abroad')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Study abroad</button><button class="nv" data-p="body" onclick="nav('body')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20a2 2 0 100-4 2 2 0 000 4zM18 8a2 2 0 100-4 2 2 0 000 4zM8 18h6a4 4 0 000-8h-4a4 4 0 010-4h6"/></svg>Career map</button><button class="nv" data-p="job" onclick="nav('job')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16"/></svg>Resume and jobs</button><div class="grp">Help</div><button class="nv" data-p="ask" onclick="nav('ask')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg>Ask a doubt<b id="carBadge"></b></button><button class="nv" data-p="set" onclick="nav('set')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 100-4 2 2 0 000 4zM8 19a2 2 0 100-4 2 2 0 000 4z"/></svg>Settings</button><div class="foot muted"><span id="cdown"></span><br><span id="net"></span></div></nav>
+<nav id="side" aria-label="Pages"><div class="brand">GATE BT 2027<small>Geethu</small></div><div class="grp">GATE</div><button class="nv" data-p="home" onclick="nav('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>Home</button><button class="nv" data-p="papers" onclick="nav('papers')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg>Papers<b id="papBadge"></b></button><button class="nv" data-p="bank" onclick="nav('bank')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7zM7 9h1M16 9h1"/></svg>Practice</button><button class="nv" data-p="rep" onclick="nav('rep')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg>Reports</button><button class="nv" data-p="gate" onclick="nav('gate')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8zM12 12h.01"/></svg>GATE plan</button><div class="grp">Career</div><button class="nv" data-p="upd" onclick="nav('upd')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M7 9h7M7 13h7"/></svg>Job updates<b id="updBadge"></b></button><button class="nv" data-p="tgt" onclick="nav('tgt')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V6l8-3v18M12 9l8 3v9M2 21h20M8 9v.01M8 13v.01M16 15v.01"/></svg>Targets, interview</button><button class="nv" data-p="abroad" onclick="nav('abroad')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Study abroad</button><button class="nv" data-p="body" onclick="nav('body')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20a2 2 0 100-4 2 2 0 000 4zM18 8a2 2 0 100-4 2 2 0 000 4zM8 18h6a4 4 0 000-8h-4a4 4 0 010-4h6"/></svg>Career map</button><button class="nv" data-p="job" onclick="nav('job')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16"/></svg>Resume and jobs</button><div class="grp">Research</div><button class="nv" data-p="res" onclick="nav('res')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M8 14h8"/></svg>Research paper<b id="resBadge"></b></button><div class="grp">Help</div><button class="nv" data-p="ask" onclick="nav('ask')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg>Ask a doubt<b id="carBadge"></b></button><button class="nv" data-p="set" onclick="nav('set')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 100-4 2 2 0 000 4zM8 19a2 2 0 100-4 2 2 0 000 4z"/></svg>Settings</button><div class="foot muted"><span id="cdown"></span><br><span id="net"></span></div></nav>
 <nav id="dock" aria-label="Main pages"><button data-p="home" onclick="nav('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>Home</button><button data-p="bank" onclick="nav('bank')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7zM7 9h1M16 9h1"/></svg>Practice</button><button data-p="rep" onclick="nav('rep')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg>Reports</button><button data-p="gate" onclick="nav('gate')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8zM12 12h.01"/></svg>Plan</button><button id="dockMore" onclick="$('side').classList.toggle('open')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button></nav>
 
 <div class="screen" id="sSetup"><div class="box">
@@ -252,6 +252,11 @@ ol.how{padding:0;list-style:none;counter-reset:h}ol.how li{counter-increment:h;p
   <button class="pri" onclick="carAsk()">Send question</button>
   <div id="carList"></div>
   </div>
+</div></div>
+<div class="screen" id="sRes"><div class="box">
+  <h1>Research paper</h1><p class="sub">From your lab idea to an international journal, one step at a time.</p>
+  <p><button onclick="if(RG)segGo('res',8)">Ask Claude</button><button onclick="if(RG)segGo('res',5)">Paper critic</button></p>
+  <div id="resBody"><p>Loading...</p></div>
 </div></div>
 <div class="screen" id="sPr"><div class="box">
   <p><button onclick="openBank()">All topics</button><button onclick="calcToggle()">Calculator</button></p><h2 id="prTitle"></h2>
@@ -361,14 +366,14 @@ function show(id){document.querySelectorAll('.screen').forEach(function(s){s.cla
 function setNav(p){document.querySelectorAll('[data-p]').forEach(function(b){var c=b.dataset.p===p;b.classList.toggle('cur',c);if(c)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   $('side').classList.remove('open');$('dockMore').classList.toggle('cur',!document.querySelector('#dock [data-p="'+p+'"]'));
   if(cfg().token&&location.hash.slice(1)!==p)history[location.hash?'pushState':'replaceState'](null,'','#'+p)}
-function nav(p){window.scrollTo(0,0);if(p==='home')home();else if(p==='papers'){show('sPapers')}else if(p==='bank')openBank();else if(p==='rep')openReports();else if(p==='set')show('sSetup');else if(CPAGE[p])openCareer(p);else home()}
+function nav(p){window.scrollTo(0,0);if(p==='home')home();else if(p==='papers'){show('sPapers')}else if(p==='bank')openBank();else if(p==='rep')openReports();else if(p==='res')openResearch();else if(p==='set')show('sSetup');else if(CPAGE[p])openCareer(p);else home()}
 window.addEventListener('popstate',function(){if(!document.body.classList.contains('focus'))nav(location.hash.slice(1)||'home')});
 // sub-tabs inside a page; the open one is remembered while the app is running
 var SEG={};
 function segs(id,list){var k=Math.min(SEG[id]||0,list.length-1);
   return '<div class="seg" role="tablist" id="sg_'+id+'">'+list.map(function(x,i){return '<button role="tab" aria-selected="'+(i===k)+'" class="'+(i===k?'cur':'')+'" onclick="segGo(\''+id+'\','+i+')">'+x[0]+'</button>'}).join('')+'</div>'+
     list.map(function(x,i){return '<div class="pane" id="sp_'+id+i+'"'+(i===k?'':' style="display:none"')+'>'+x[1]+'</div>'}).join('')}
-function segGo(id,k){SEG[id]=k;var b=$('sg_'+id);if(!b)return;[].forEach.call(b.children,function(x,i){x.classList.toggle('cur',i===k);x.setAttribute('aria-selected',i===k);$('sp_'+id+i).style.display=i===k?'':'none'});b.children[k].scrollIntoView({block:'nearest',inline:'center'})}
+function segGo(id,k){SEG[id]=k;var b=$('sg_'+id);if(!b)return;[].forEach.call(b.children,function(x,i){x.classList.toggle('cur',i===k);x.setAttribute('aria-selected',i===k);$('sp_'+id+i).style.display=i===k?'':'none'});b.children[k].scrollIntoView({block:'nearest',inline:'center'});if(id==='res')carList()}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function ls(k,v){k=PFX+k;try{if(v===undefined){var x=localStorage.getItem(k);return x?JSON.parse(x):null}if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 // papers open at 04:30 IST: shift the IST clock back 4.5 h so the "paper day" rolls over at 04:30
@@ -765,7 +770,7 @@ function ghText(path){
 }
 function mdi(t){
   t=esc(t).replace(/\\\|/g,'|');
-  return t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  return t.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/https:\/\/doi\.org\/[^\s<]*[^\s<.,;:)]/g,'<a href="$&" target="_blank" rel="noopener">$&</a>');
 }
 function md(src){
   var L=src.replace(/\r/g,'').split('\n'),o='',i=0,stack=[];
@@ -1222,27 +1227,153 @@ function carAsk(){
   var i=carMatch(q);carNew(q,i>=0?CFAQ[i].a:null);$('carQ').value='';carSync();
 }
 function carSend(id){var L=carQs();L.forEach(function(x){if(x.id===id){x.a=null;x.ready=false;x.up=false;x.seen=false}});ls('car_q',L);carList();carSync()}
+function qaHtml(x){
+  return '<div class="qa"><b>'+esc(x.q)+'</b>'+(x.files&&x.files.length?'<p class="muted">Files: '+esc(x.files.map(function(f){return f.split('/').pop().replace(/^\d+-/,'')}).join(', '))+'</p>':'')+(x.a?'<div class="md">'+md(x.a)+'</div><span class="muted">'+(x.ready?'Quick answer':'Claude answer')+'</span>'+(x.ready?' <button onclick="carSend(\''+x.id+'\')">Ask Claude for more</button>':''):
+    '<p class="muted">'+(x.up?'Sent to Claude. The reply will appear here.':'Not sent yet. It goes by itself when you are online.')+'</p>')+'</div>'}
+// one queue, two pages: Ask a doubt, and the Research paper page (kind 'research'; reviews show under Paper critic)
 function carList(){
-  var L=carQs().slice().reverse(),on=$('sCar').classList.contains('on')&&CTAB==='ask';
-  $('carList').innerHTML=L.map(function(x){
-    return '<div class="qa"><b>'+esc(x.q)+'</b>'+(x.a?'<div class="md">'+md(x.a)+'</div><span class="muted">'+(x.ready?'Quick answer':'Claude answer')+'</span>'+(x.ready?' <button onclick="carSend(\''+x.id+'\')">Ask Claude for more</button>':''):
-      '<p class="muted">'+(x.up?'Sent to Claude. The reply will appear here.':'Not sent yet. It goes by itself when you are online.')+'</p>')+'</div>'}).join('');
-  if(on){var A=carQs(),c=false;A.forEach(function(x){if(x.a&&!x.seen){x.seen=true;c=true}});if(c)ls('car_q',A)}
-  var n=carQs().filter(function(x){return x.a&&!x.seen}).length;$('carBadge').textContent=n||'';
+  var L=carQs().slice().reverse(),R=function(x){return x.kind==='research'},K=function(x){return R(x)&&/^critic/.test(x.task||'')},on=$('sCar').classList.contains('on')&&CTAB==='ask',rs=$('sRes').classList.contains('on')&&$('resList')?SEG.res:-1;
+  $('carList').innerHTML=L.filter(function(x){return !R(x)}).map(qaHtml).join('');
+  if($('resList')){$('resList').innerHTML=L.filter(function(x){return R(x)&&!K(x)}).map(qaHtml).join('');$('crList').innerHTML=L.filter(K).map(qaHtml).join('')}
+  var A=carQs(),c=false;A.forEach(function(x){if(x.a&&!x.seen&&(R(x)?rs===(K(x)?5:8):on)){x.seen=true;c=true}});if(c)ls('car_q',A);
+  var un=carQs().filter(function(x){return x.a&&!x.seen});$('carBadge').textContent=un.filter(function(x){return !R(x)}).length||'';$('resBadge').textContent=un.filter(R).length||'';
+  if($('sg_res'))[[5,K],[8,function(x){return R(x)&&!K(x)}]].forEach(function(t){var n=un.filter(t[1]).length,b=$('sg_res').children[t[0]];b.textContent=(t[0]===5?'Paper critic':'Ask Claude')+(n?' ('+n+' new)':'')});
 }
 function carSync(){
   if(carBusy||!cfg().token||!navigator.onLine)return;carBusy=true;
   var todo=carQs().filter(function(x){return !x.up}),chain=Promise.resolve();
   todo.forEach(function(x){chain=chain.then(function(){
-    return gh('PUT','career/questions/'+x.id+'.json',{message:'Career question',content:b64(JSON.stringify({id:x.id,q:x.q,at:x.at,done:Object.keys(ls('car_done')||{})},null,1))})
-      .then(function(r){if(r.ok||r.status===422){var L=carQs();L.forEach(function(y){if(y.id===x.id)y.up=true});ls('car_q',L)}})})});
+    return gh('PUT','career/questions/'+x.id+'.json',{message:'Career question',content:b64(JSON.stringify(x.kind==='research'?{id:x.id,q:x.q,at:x.at,kind:x.kind,task:x.task,text:x.text,files:x.files,context:x.context}:{id:x.id,q:x.q,at:x.at,done:Object.keys(ls('car_done')||{})},null,1))})
+      .then(function(r){if(r.ok||r.status===422){var L=carQs();L.forEach(function(y){if(y.id===x.id){y.up=true;delete y.text;delete y.context}});ls('car_q',L)}})})});
   chain.then(function(){return carQs().some(function(x){return x.up&&!x.a})||!ls('car_q')?ghRaw('career/answers.json'):null}).then(function(j){
     if(!j)return;var L=carQs(),by={};L.forEach(function(x){by[x.id]=x});
-    j.answers.forEach(function(a){var x=by[a.id];if(!x)L.push({id:a.id,q:a.q,at:a.askedAt,a:a.a,up:true,seen:false});else if(!x.a){x.a=a.a;x.seen=false}});
+    j.answers.forEach(function(a){var x=by[a.id];if(!x)L.push({id:a.id,q:a.q,at:a.askedAt,a:a.a,up:true,seen:false,kind:a.kind,task:a.task});else if(!x.a){x.a=a.a;x.seen=false}});
     L.sort(function(a,b){return a.at<b.at?-1:1});ls('car_q',L);
   }).catch(function(){}).then(function(){carBusy=false;carList();if(carQs().some(function(x){return !x.up&&todo.every(function(t){return t.id!==x.id})}))carSync()});
 }
 setInterval(carSync,300000);window.addEventListener('online',carSync);
+
+// ---------- Research paper (Siva 2026-12-27): guide text is in the private gate-results/research/guide.json (unpublished idea, so never in this public repo). Her work is a map key -> {v,at}, merged per key with research/workspace.json. Questions use the same queue and reply job as Ask a doubt, with kind:'research' ----------
+var RG=null,rpBusy=false,rpSync1=null,RPH=[];
+function rpAll(){return ls('rp_ws')||{}}
+function rpGet(k){var x=rpAll()[k];return x?x.v:''}
+function rpSet(k,v){var W=rpAll();W[k]={v:v,at:new Date().toISOString()};ls('rp_ws',W);ls('rp_dirty',true);clearTimeout(rpSync1);rpSync1=setTimeout(rpSync,20000)}
+function rpMerge(A,B){var o={},k;for(k in A)o[k]=A[k];for(k in B)if(!o[k]||B[k].at>o[k].at)o[k]=B[k];return o}
+function rpSync(){
+  if(rpBusy||!cfg().token||!navigator.onLine)return Promise.resolve();rpBusy=true;var path='research/workspace.json',before=JSON.stringify(rpAll());
+  return gh('GET',path).then(function(r){if(r.status===404)return{};if(!r.ok)throw r.status;return r.json()}).then(function(j){
+    var R=j.content?JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g,''))))).items:{},M=rpMerge(R,rpAll()),dirty=ls('rp_dirty');
+    ls('rp_ws',M);if(!dirty)return JSON.stringify(M)!==before;
+    var sent=JSON.stringify(M);
+    return gh('PUT',path,{message:'Research workspace',content:b64(JSON.stringify({updated:new Date().toISOString(),items:M},null,1)),sha:j.sha}).then(function(r){if(r.ok&&JSON.stringify(rpAll())===sent)ls('rp_dirty',false);return JSON.stringify(M)!==before});
+  }).catch(function(){return false}).then(function(ch){rpBusy=false;return ch});
+}
+setInterval(function(){if(ls('rp_dirty'))rpSync()},180000);window.addEventListener('online',function(){if(ls('rp_dirty'))rpSync()});
+function openResearch(){
+  show('sRes');setNav('res');carSync();
+  ghRaw('research/guide.json').then(function(j){RG=j;if(!$('sg_res')||$('resBody').dataset.v!==j.updated)resRender();return rpSync()}).then(function(ch){var a=document.activeElement;if(ch&&!(a&&$('resBody').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))resRender()})
+    .catch(function(){if(!RG)$('resBody').innerHTML='<p class="warn">This did not load. Check your internet and try again.</p><button onclick="openResearch()">Try again</button>'});
+}
+function ul(L){return '<ul>'+L.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
+function rpTick(k,t){var on=rpGet('t_'+k)===1;return '<label'+(on?' class="dn1"':'')+'><input type="checkbox"'+(on?' checked':'')+' onchange="rpSet(\'t_'+k+'\',this.checked?1:0);this.parentNode.classList.toggle(\'dn1\',this.checked)"><span>'+esc(t)+'</span></label>'}
+function rpTicks(L){return '<div class="ph" style="border:0;padding:0">'+L.map(function(x){return rpTick(x[0],x[1])}).join('')+'</div>'}
+function rpArea(k,ph,rows,on){return '<textarea id="rp_'+k+'" rows="'+rows+'" placeholder="'+esc(ph||'')+'" oninput="rpSet(\''+k+'\',this.value)'+(on?';'+on:'')+'">'+esc(rpGet(k))+'</textarea>'}
+function words(s){return (s.trim().match(/\S+/g)||[]).length}
+function resRender(){
+  var G=RG,I=G.idea,X=G.exp,C=G.critic,h=[];
+  h[0]='<h3>Is this topic good enough?</h3>'+G.verdict.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'<h3>Do these first</h3>'+rpTicks(G.do_now)+
+    '<h3>My situation</h3><p class="muted">Claude reads this with every question you send.</p>'+G.status.map(function(s){return '<label class="f" for="rp_s_'+s[0]+'">'+esc(s[1])+'</label><select id="rp_s_'+s[0]+'" onchange="rpSet(\'s_'+s[0]+'\',this.value)">'+s[2].map(function(o){return '<option'+(rpGet('s_'+s[0])===o?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select>'}).join('')+
+    G.status_text.map(function(s){return '<label class="f" for="rp_s_'+s[0]+'">'+esc(s[1])+'</label>'+rpArea('s_'+s[0],s[2],2)}).join('')+
+    '<h3>Timeline</h3><table class="t">'+G.timeline.map(function(t){return '<tr><td style="white-space:nowrap"><b>'+esc(t[0])+'</b></td><td>'+esc(t[1])+'</td></tr>'}).join('')+'</table><p class="muted">'+esc(G.timeline_note)+'</p>';
+  h[1]='<h3>The question your paper can answer</h3><p style="font-size:19px"><b>'+esc(I.gap)+'</b></p>'+ul(I.why)+
+    '<table class="t">'+I.numbers.map(function(r,i){var g=i?'td':'th';return '<tr>'+r.map(function(c){return '<'+g+'>'+esc(c)+'</'+g+'>'}).join('')+'</tr>'}).join('')+'</table><p class="muted">'+esc(I.numbers_note)+'</p><h3>Ways to make it stronger</h3>'+
+    I.options.map(function(o){return '<div class="lk"><span class="g"><span class="muted">'+esc(o[0])+'</span><br><b>'+esc(o[1])+'</b><p>'+esc(o[2])+'</p></span></div>'}).join('')+'<h3>Possible titles</h3>'+ul(I.titles)+'<p class="banner">'+esc(I.claim)+'</p><h3>Fix these in the abstract</h3>'+
+    I.fix.map(function(f){return '<div class="lk"><span class="g"><b>'+esc(f[0])+'</b><p>'+esc(f[1])+'</p><p class="ok">'+esc(f[2])+'</p></span></div>'}).join('');
+  h[2]='<h3>Go or no-go test</h3><p class="banner">'+esc(X.gate)+'</p><p>'+esc(X.why_gate)+'</p>'+X.steps.map(function(s){return '<h3>'+esc(s[0])+'</h3>'+rpTicks(s[1])}).join('')+'<p class="muted">'+esc(X.target)+'</p><h3>What the lab needs</h3>'+rpTicks(X.have.map(function(x,i){return['h'+i,x]}))+'<p class="banner">'+esc(X.safety)+'</p>';
+  h[3]='<h3>Calibration</h3><p class="muted">One line for each concentration: concentration in µM, then the peak current of each repeat in µA. Use a comma or space between numbers.</p><div class="f3"><div><label class="f" for="rp_cAn">Compound</label><select id="rp_cAn" onchange="rpSet(\'cAn\',this.value);rpCal()"><option'+(rpGet('cAn')==='Ascorbic acid'?'':' selected')+'>Histamine</option><option'+(rpGet('cAn')==='Ascorbic acid'?' selected':'')+'>Ascorbic acid</option></select></div>'+
+    '<div><label class="f" for="rp_cG">Fish in g</label><input type="text" inputmode="decimal" id="rp_cG" value="'+esc(rpGet('cG')||'1')+'" oninput="rpSet(\'cG\',this.value);rpCal()"></div><div><label class="f" for="rp_cV">Extract in mL</label><input type="text" inputmode="decimal" id="rp_cV" value="'+esc(rpGet('cV')||'10')+'" oninput="rpSet(\'cV\',this.value);rpCal()"></div></div>'+
+    '<label class="f" for="rp_cD">Readings</label>'+rpArea('cD','10, 0.21, 0.22, 0.20\n50, 0.98, 1.02, 1.00',7,'rpCal()')+'<label class="f" for="rp_cB">Blank readings (µA), at least 10</label>'+rpArea('cB','0.010, 0.012, 0.009',2,'rpCal()')+'<div id="calOut"></div>'+
+    '<h3>Recovery from real samples</h3><p class="muted">One line for each level: amount added, then the amount found in each repeat after taking away what was there before.</p>'+rpArea('cR','50, 47, 49, 51',4,'rpRec()')+'<div id="recOut"></div>';
+  h[4]='<p>Write in any order. Methods is the easiest start. Your text saves by itself.</p>'+G.write.map(function(w){return '<details class="ph"><summary><b>'+esc(w[1])+'</b> <span class="muted" id="wc_'+w[0]+'"></span></summary>'+ul(w[3])+rpArea('w_'+w[0],'',8,'rpWc()')+'<p><button onclick="rpCheck(\''+w[0]+'\')">Ask Claude to check this part</button></p></details>'}).join('')+
+    '<p><button class="pri" onclick="rpDown()">Download my draft for Word</button></p><h3>Five figures are enough</h3><ol>'+G.figures.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol><h3>Rules that protect you</h3>'+ul(G.rules);
+  h[5]='<h3>Paper critic</h3><p>'+esc(C.note)+'</p><label class="f" for="crKind">What should the reviewer look at?</label><select id="crKind">'+C.kinds.map(function(k){return '<option value="'+k[0]+'">'+esc(k[1]+': '+k[2])+'</option>'}).join('')+'</select><label class="f" for="crTxt">Paste text here (optional)</label><textarea id="crTxt" rows="5" maxlength="60000" placeholder="Leave empty to send the draft from the Write page"></textarea><label class="f" for="crFile">Or attach the draft (PDF or Word)</label><input type="file" id="crFile" multiple accept=".pdf,.docx,.doc,.txt,.md,.csv,.xlsx,.png,.jpg,.jpeg">'+
+    '<p><label style="display:flex;gap:10px"><input type="checkbox" id="crOk"><span>Dr. Das and my co-authors agree that this draft may be shared with Claude.</span></label></p><button class="pri" id="crGo" onclick="rpCritic()">Send for review</button><button onclick="rpQuick()">Quick check now</button><p class="muted">The quick check is instant and looks only for missing or risky words. The full review is read by Claude and comes in the next reply round.</p><div id="crOut"></div><div id="crList"></div><h3>Questions a reviewer will ask you</h3>'+ul(C.asks);
+  h[6]='<div class="tw"><table class="t"><tr><th>Journal</th><th>Fit</th><th>Citations per paper</th><th>Why</th><th>Cost to publish</th></tr>'+G.journals.map(function(j){return '<tr><td><b>'+esc(j[0])+'</b><br><span class="muted">'+esc(j[1])+'</span></td><td>'+esc(j[2])+'</td><td>'+esc(j[3])+'</td><td>'+esc(j[4])+'</td><td>'+esc(j[5])+'</td></tr>'}).join('')+'</table></div><p class="muted">'+esc(G.journals_note)+'</p><h3>Avoid fake journals</h3>'+ul(G.fake)+'<h3>Before you submit</h3>'+rpTicks(G.submit);
+  h[7]='<h3>Read these</h3>'+G.papers.map(function(p){return '<div class="lk"><span class="g">'+p[0]+'. '+extA('https://doi.org/'+p[3],p[1])+'<br><span class="muted">'+esc(p[2])+'</span><p>'+esc(p[4])+'</p>'+rpTick('p'+p[0],'I read it').replace('<label','<label style="display:flex;gap:10px"')+'</span></div>'}).join('')+
+    '<h3>Rules and limits</h3>'+G.rules_src.map(function(s){return '<div class="lk"><span class="g">'+extA(s[1],s[0])+'</span></div>'}).join('')+'<h3>Find more papers</h3><label class="f" for="rpQ">Search words</label><input type="text" id="rpQ" placeholder="histamine electrochemical sensor fish" onkeydown="if(event.key===\'Enter\')rpFind()"><p><button class="pri" onclick="rpFind()">Search</button></p><p class="muted">Searches OpenAlex, a free index of published papers. Your search words go to that site.</p><div id="rpHits"></div><h3>My saved papers</h3><div id="rpLib"></div><h3>Zotero</h3><p>'+esc(G.zotero)+'</p><p><button onclick="rpRis()">Download references for Zotero</button></p>';
+  h[8]='<p class="muted">'+esc(G.ask_note)+'</p><div class="chips">'+G.ask_ready.map(function(q){return '<button onclick="$(\'rpAskQ\').value=this.textContent;$(\'rpAskQ\').focus()">'+esc(q)+'</button>'}).join('')+'</div><label class="f" for="rpAskQ">Your question</label><textarea id="rpAskQ" rows="4" maxlength="6000" placeholder="Ask about the idea, an experiment, a result or the writing"></textarea><label class="f" for="rpAskF">Attach files (optional)</label><input type="file" id="rpAskF" multiple accept=".pdf,.docx,.doc,.txt,.md,.csv,.xlsx,.png,.jpg,.jpeg"><p class="muted">Up to 5 files, 8 MB each. Ask Dr. Das before you share unpublished results.</p><button class="pri" id="rpGo" onclick="rpAsk()">Send to Claude</button><div id="resList"></div>';
+  $('resBody').innerHTML=segs('res',[['Plan',h[0]],['Idea',h[1]],['Experiments',h[2]],['Results',h[3]],['Write',h[4]],['Paper critic',h[5]],['Journals',h[6]],['Papers',h[7]],['Ask Claude',h[8]]]);
+  $('resBody').dataset.v=G.updated;rpWc();rpCal();rpRec();rpLib();carList();
+}
+function rpWc(){RG.write.forEach(function(w){$('wc_'+w[0]).textContent=words(rpGet('w_'+w[0]))+' of about '+w[2]+' words'})}
+function rpDraft(){return RG.write.filter(function(w){return rpGet('w_'+w[0]).trim()}).map(function(w){return '## '+w[1]+'\n\n'+rpGet('w_'+w[0]).trim()}).join('\n\n')}
+function rpDown(){var d=rpDraft();if(!d){toast('Write something first');return}
+  var h='<html><head><meta charset="utf-8"></head><body>'+d.split('\n').map(function(l){return /^## /.test(l)?'<h2>'+esc(l.slice(3))+'</h2>':l.trim()?'<p>'+esc(l)+'</p>':''}).join('')+'</body></html>',a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+h],{type:'application/msword'}));a.download='research-paper-draft.doc';document.body.appendChild(a);a.click();a.remove()}
+// numbers: one row per line; anything that is not a number is reported, not silently dropped
+function rpRows(k){var bad=0,R=rpGet(k).split('\n').filter(function(l){return l.trim()}).map(function(l){var v=l.trim().split(/[\s,;]+/).filter(Boolean).map(Number);if(v.some(isNaN))bad++;return v});return{rows:R.filter(function(v){return !v.some(isNaN)}),bad:bad}}
+function mean(a){return a.reduce(function(x,y){return x+y},0)/a.length}
+function sdev(a){var m=mean(a);return a.length>1?Math.sqrt(a.reduce(function(s,x){return s+(x-m)*(x-m)},0)/(a.length-1)):NaN}
+function sg(x,n){return isFinite(x)?String(+x.toPrecision(n||3)):'?'}
+function calFit(rows){var P=[];rows.forEach(function(r){r.slice(1).forEach(function(y){P.push([r[0],y])})});var n=P.length,mx=mean(P.map(function(p){return p[0]})),my=mean(P.map(function(p){return p[1]})),sxx=0,sxy=0,syy=0;
+  P.forEach(function(p){sxx+=(p[0]-mx)*(p[0]-mx);sxy+=(p[0]-mx)*(p[1]-my);syy+=(p[1]-my)*(p[1]-my)});var b=sxy/sxx,a=my-b*mx,sse=0;P.forEach(function(p){var e=p[1]-a-b*p[0];sse+=e*e});
+  return{P:P,n:n,b:b,a:a,r2:1-sse/syy,s:Math.sqrt(sse/(n-2))}}
+function rpCal(){
+  var o=$('calOut'),d=rpRows('cD'),R=d.rows.filter(function(r){return r.length>1}),lv={};R.forEach(function(r){lv[r[0]]=1});
+  if(Object.keys(lv).length<3){o.innerHTML=(d.bad?'<p class="warn">'+d.bad+' line has something that is not a number.</p>':'')+'<p class="muted">Enter at least 3 concentrations to see the line. A paper needs 6 or more.</p>';return}
+  var f=calFit(R),B=rpRows('cB'),bl=[].concat.apply([],B.rows),useB=bl.length>=10,s=useB?sdev(bl):f.s,lod=3.3*s/Math.abs(f.b),loq=10*s/Math.abs(f.b),his=rpGet('cAn')!=='Ascorbic acid',mw=his?111.15:176.12,g=parseFloat(rpGet('cG')||1),v=parseFloat(rpGet('cV')||10),kg=function(u){return u*mw/1000*v/g},w=[];
+  if(d.bad||B.bad)w.push('Some lines have text that is not a number and were left out.');
+  if(!(f.b>0))w.push('The signal does not rise with concentration. Check the readings.');
+  if(Object.keys(lv).length<6)w.push('Use at least 6 concentrations.');
+  if(R.some(function(r){return r.length<4}))w.push('Use at least 3 repeats at each concentration.');
+  if(!useB)w.push('This detection limit uses the scatter of the line, because there are fewer than 10 blank readings.');
+  if(R.some(function(r){return r[0]>0&&Math.abs((mean(r.slice(1))-f.a)/f.b/r[0]-1)>.15}))w.push('At least one level is more than 15 % away from the line. A high R² can hide this. Try a narrower range.');
+  if(his&&kg(lod)>35)w.push('The detection limit is above 35 mg/kg, so this method cannot check the FDA level in fish yet.');
+  var W=560,H=250,mX=Math.max.apply(0,f.P.map(function(p){return p[0]})),ys=f.P.map(function(p){return p[1]}).concat([f.a,f.a+f.b*mX,0]),hi=Math.max.apply(0,ys),lo=Math.min.apply(0,ys),x=function(q){return 54+q/mX*(W-74)},y=function(q){return H-36-(q-lo)/(hi-lo)*(H-56)};
+  o.innerHTML='<div class="kpis" style="margin-top:20px">'+kpi(sg(lod)+' µM','Detection limit, 3.3 s / slope')+kpi(sg(loq)+' µM','Lowest amount you can report, 10 s / slope')+kpi(sg(f.b)+'','Slope, µA per µM')+kpi(f.r2.toFixed(4),'R²')+'</div><p>In fish: detection limit <b>'+sg(kg(lod))+' mg/kg</b>, lowest reportable amount <b>'+sg(kg(loq))+' mg/kg</b>.</p>'+
+    '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:'+W+'px" role="img" aria-label="Calibration line with the readings"><line x1="54" x2="'+(W-20)+'" y1="'+(H-36)+'" y2="'+(H-36)+'" stroke="#aaa4c6"/><line x1="54" x2="54" y1="20" y2="'+(H-36)+'" stroke="#aaa4c6"/><line x1="'+x(0)+'" y1="'+y(f.a)+'" x2="'+x(mX)+'" y2="'+y(f.a+f.b*mX)+'" stroke="#3d2c8d" stroke-width="2"/>'+f.P.map(function(p){return '<circle cx="'+x(p[0])+'" cy="'+y(p[1])+'" r="4" fill="#e08a2e"/>'}).join('')+
+    '<text x="48" y="26" font-size="13" text-anchor="end" fill="#5b5675">'+sg(hi)+'</text><text x="48" y="'+(H-34)+'" font-size="13" text-anchor="end" fill="#5b5675">'+sg(lo)+'</text><text x="'+(W-20)+'" y="'+(H-18)+'" font-size="13" text-anchor="end" fill="#5b5675">'+sg(mX)+' µM</text><text x="54" y="13" font-size="13" fill="#5b5675">Current, µA</text></svg>'+
+    (w.length?'<div class="banner"><b>Check before you report this</b>'+ul(w)+'</div>':'')+'<table class="t"><tr><th>µM</th><th>Mean µA</th><th>Variation (RSD)</th><th>Read back from line</th></tr>'+R.map(function(r){var a=r.slice(1);return '<tr><td>'+r[0]+'</td><td>'+sg(mean(a))+'</td><td>'+(a.length>1?sg(100*sdev(a)/Math.abs(mean(a)))+' %':'one reading')+'</td><td>'+sg((mean(a)-f.a)/f.b)+' µM</td></tr>'}).join('')+'</table><p class="muted">Many sensor papers use 3 instead of 3.3. Say which one you used.</p>';
+}
+function rpRec(){var d=rpRows('cR'),R=d.rows.filter(function(r){return r.length>1&&r[0]>0});$('recOut').innerHTML=(d.bad?'<p class="warn">'+d.bad+' line has something that is not a number.</p>':'')+(R.length?'<table class="t"><tr><th>Added</th><th>Recovery</th><th>Variation (RSD)</th></tr>'+R.map(function(r){var a=r.slice(1),m=mean(a);return '<tr><td>'+r[0]+'</td><td><b>'+sg(100*m/r[0])+' %</b></td><td>'+(a.length>1?sg(100*sdev(a)/Math.abs(m))+' %':'one reading')+'</td></tr>'}).join('')+'</table>':'')}
+function rpFind(){
+  var q=$('rpQ').value.trim(),o=$('rpHits');if(!q){toast('Type some search words');return}o.innerHTML='<p class="muted">Searching...</p>';
+  fetch('https://api.openalex.org/works?per-page=15&select=title,authorships,biblio,publication_year,doi,cited_by_count,primary_location,open_access,is_retracted&search='+encodeURIComponent(q)).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){
+    RPH=j.results.filter(function(w){return w.doi&&/^https:\/\/doi\.org\//.test(w.doi)&&w.title}).map(function(w){return{t:w.title.replace(/<[^>]+>/g,''),y:w.publication_year,j:((w.primary_location||{}).source||{}).display_name||'',d:w.doi,c:w.cited_by_count,oa:(w.open_access||{}).is_oa,x:w.is_retracted,a:(w.authorships||[]).slice(0,30).map(function(a){return a.author.display_name.replace(/^(.*\S)\s+(\S+)$/,'$2, $1')}),b:w.biblio||{}}});
+    o.innerHTML=RPH.length?RPH.map(function(p,i){return '<div class="lk"><span class="g">'+extA(p.d,p.t)+'<br><span class="muted">'+esc(p.j)+', '+p.y+', cited '+p.c+' times'+(p.oa?', free to read':'')+'</span>'+(p.x?' <b class="warn">Retracted: do not cite</b>':'')+'</span><button onclick="rpKeep('+i+')">Save</button></div>'}).join(''):'<p>No papers found. Try fewer words.</p>';
+  }).catch(function(){o.innerHTML='<p class="warn">The search did not work. Check your internet, wait a minute and try again.</p>'})}
+function rpKeep(i){var p=RPH[i],L=(rpGet('lib')||[]).slice();if(L.some(function(x){return x.d===p.d})){toast('Already saved');return}L.push({t:p.t,y:p.y,j:p.j,d:p.d,a:p.a,v:p.b.volume||'',n:p.b.issue||'',pg:[p.b.first_page,p.b.last_page].filter(Boolean).join('-')});rpSet('lib',L);rpLib();toast('Saved')}
+function rpDrop(i){var L=rpGet('lib').slice();L.splice(i,1);rpSet('lib',L);rpLib()}
+// RIS file (Zotero, Mendeley, EndNote): the reading list plus her saved papers, one entry per DOI
+function rpRis(){
+  var S={},A=RG.refs.concat(rpGet('lib')||[]).filter(function(p){p=p.d.replace('https://doi.org/','').toLowerCase();if(S[p])return false;return S[p]=true}),c=function(x){return String(x).replace(/\s+/g,' ').trim()};
+  var t=A.map(function(p){var g=String(p.pg||'').split('-');return ['TY  - JOUR'].concat((p.a||[]).map(function(a){return 'AU  - '+c(a)}),['TI  - '+c(p.t),'JO  - '+c(p.j),'PY  - '+p.y],p.v?['VL  - '+c(p.v)]:[],p.n?['IS  - '+c(p.n)]:[],g[0]?['SP  - '+c(g[0])]:[],g[1]?['EP  - '+c(g[1])]:[],['DO  - '+c(p.d.replace('https://doi.org/','')),'UR  - https://doi.org/'+c(p.d.replace('https://doi.org/','')),'ER  - ','']).join('\r\n')}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/x-research-info-systems'}));a.download='histamine-paper-references.ris';document.body.appendChild(a);a.click();a.remove()}
+function rpLib(){var L=rpGet('lib')||[];$('rpLib').innerHTML=L.length?L.map(function(p,i){return '<div class="lk"><span class="g">'+extA(p.d,p.t)+'<br><span class="muted">'+esc(p.j)+', '+p.y+'</span></span><button onclick="rpDrop('+i+')">Remove</button></div>'}).join(''):'<p class="muted">Nothing saved yet.</p>'}
+// ---- questions, section checks and reviews
+function rpCtx(){var s={},t=[],W=rpAll();RG.status.forEach(function(x){s[x[0]]=rpGet('s_'+x[0])||x[2][0]});RG.status_text.forEach(function(x){if(rpGet('s_'+x[0]))s[x[0]]=rpGet('s_'+x[0])});for(var k in W)if(k.indexOf('t_')===0&&W[k].v===1)t.push(k.slice(2));return{status:s,done:t}}
+function rpFiles(id,inp){
+  var F=[].slice.call(inp.files||[]),big=F.filter(function(f){return f.size>8*1048576});
+  if(F.length>5||big.length)return Promise.reject(big.length?big[0].name+' is larger than 8 MB':'Attach 5 files or fewer');
+  if(F.length&&!navigator.onLine)return Promise.reject('Files need internet. Try again when you are online');
+  var out=[];return F.reduce(function(c,f,i){return c.then(function(){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result.split(',')[1]||'')};r.onerror=function(){no(f.name+' could not be read')};r.readAsDataURL(f)})}).then(function(b){
+    var p='research/uploads/'+id+'/'+(i+1)+'-'+f.name.replace(/[^A-Za-z0-9._-]+/g,'_').slice(-80);return gh('PUT',p,{message:'Research file',content:b}).then(function(r){if(!r.ok)throw f.name+' did not upload. Try again';out.push(p)},function(){throw f.name+' did not upload. Check your internet'})})},Promise.resolve()).then(function(){return out})}
+function rpSend(q,task,text,inp,btn){
+  var at=new Date().toISOString(),id=at.replace(/[:.]/g,'-')+'-'+Math.random().toString(36).slice(2,6);if(btn){btn.disabled=true}
+  return rpFiles(id,inp||{}).then(function(f){var L=carQs();L.push({id:id,q:q,at:at,a:null,ready:false,up:false,seen:false,kind:'research',task:task,text:text||'',files:f,context:rpCtx()});ls('car_q',L.slice(-100));
+    if(!carQs().some(function(x){return x.id===id}))throw 'This device is out of space. Send a shorter text';if(inp)inp.value='';carList();carSync();toast(navigator.onLine?'Sent to Claude':'Saved. It goes when you are online');return true}).catch(function(e){toast(typeof e==='string'?e:'It was not sent. Try again');return false}).then(function(ok){if(btn)btn.disabled=false;return ok})}
+function rpAsk(){var q=$('rpAskQ').value.trim();if(!q){toast('Write your question first');return}rpSend(q,'ask','',$('rpAskF'),$('rpGo')).then(function(ok){if(ok)$('rpAskQ').value=''})}
+function rpCheck(k){var t=rpGet('w_'+k).trim(),w=RG.write.filter(function(x){return x[0]===k})[0];if(words(t)<5){toast('Write this part first');return}rpSend('Please check my '+w[1]+'.','section',t).then(function(ok){if(ok)segGo('res',8)})}
+function rpCrText(){return $('crTxt').value.trim()||rpDraft()}
+function rpCritic(){
+  var t=rpCrText(),n=$('crFile').files.length,k=RG.critic.kinds.filter(function(x){return x[0]===$('crKind').value})[0];
+  if(!n&&words(t)<50){toast('Paste your text, attach a file or write a draft first');return}
+  if(!$('crOk').checked){toast('Tick the box about Dr. Das and your co-authors first');return}
+  rpSend('Paper critic: '+k[1],'critic-'+k[0],n&&!$('crTxt').value.trim()?'':t,$('crFile'),$('crGo')).then(function(ok){if(ok){$('crTxt').value='';$('crList').scrollIntoView({block:'center'})}})}
+function rpQuick(){
+  var t=rpCrText();if(words(t)<50){$('crOut').innerHTML='<p class="warn">Paste at least 50 words, or write a draft on the Write page. The quick check cannot open files.</p>';return}
+  var need=[],av=[],ok=0;RG.critic.checks.forEach(function(c){var m=new RegExp(c[1],'i').test(t);if(c[0]==='need'){if(m)ok++;else need.push(c[2])}else if(m)av.push(c[2])});
+  $('crOut').innerHTML='<div class="banner"><b>Quick check of '+words(t)+' words</b>'+(need.length?'<p>Not found in the text:</p>'+ul(need):'<p>Nothing on the list is missing.</p>')+(av.length?'<p>Look at these again:</p>'+ul(av):'')+'<p class="muted">This only looks for words. It cannot tell if the science is right.</p></div>'}
 
 $('setName').value=cfg().name||'Geethu';
 carList();carSync();if(cfg().token)updLoad();
