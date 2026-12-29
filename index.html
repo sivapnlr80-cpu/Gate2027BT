@@ -991,11 +991,11 @@ function prRender(){
   $('prTitle').textContent=BTOP.name+(BMODE==='wrong'?', wrong ones':'');
   $('prChips').innerHTML=BQ.map(function(x,k){var y=L[x.id];return '<span class="chip'+(y?(y.ok?' ok':y.g===null?' sk':' bad'):'')+(k===BI?' cur':'')+'" onclick="prGo('+k+')">'+(k+1)+'</span>'}).join('');
   $('prNo').textContent='Q '+(BI+1)+' / '+BQ.length;
-  $('prMeta').textContent=(q.type==='mcq'?'MCQ · one correct':'NAT · type the number')+' · '+q.marks+' mark'+(q.marks>1?'s':'')+' · '+q.diff+(q.pattern?' · '+q.pattern:'');
+  $('prMeta').textContent=prType(q)+' · '+q.marks+' mark'+(q.marks>1?'s':'')+' · '+q.diff+(q.pattern?' · '+q.pattern:'');
   $('prText').textContent=q.text;
   var h='',fresh=BMODE==='wrong'||!r;
   $('prTop').textContent=MU?'Back to the lesson':'All topics';$('prCheck').textContent='Check answer';$('prShow').style.display='';
-  if(q.type==='mcq')q.options.forEach(function(o,k){h+='<label class="opt" id="po'+k+'"><input type="radio" name="po" value="'+k+'"><span><b>('+LETTERS[k]+')</b> '+esc(o)+'</span></label>'});
+  if(q.type!=='nat')q.options.forEach(function(o,k){h+='<label class="opt" id="po'+k+'"><input type="'+(q.type==='msq'?'checkbox':'radio')+'" name="po" value="'+k+'"><span><b>('+LETTERS[k]+')</b> '+esc(o)+'</span></label>'});
   else h='<div><input type="text" id="prNum" inputmode="decimal" autocomplete="off" placeholder="your answer"><p class="muted">Round to the decimal places the question asks for. Use − if it is negative.</p></div>';
   $('prBody').innerHTML=h;$('prFb').innerHTML='';
   $('prBack').disabled=BI===0;$('prNext').disabled=BI===BQ.length-1;
@@ -1005,11 +1005,16 @@ function prRender(){
   if(!fresh)prShowFb(q,r,true);
 }
 function prGo(k){if(k<0||k>=BQ.length)return;if(MT)mtClock();BI=k;prRender();window.scrollTo(0,0)}
-function prCorrect(q,g){if(g===null||g===undefined||g==='')return false;if(q.type==='mcq')return +g===q.answer;var v=parseFloat(g);return !isNaN(v)&&v>=q.range[0]-1e-9&&v<=q.range[1]+1e-9}
+function prType(q){return q.type==='mcq'?'MCQ · one correct':q.type==='msq'?'MSQ · one or more correct':'NAT · type the number'}
+function prRead(q){ // her answer now: position, list of positions (MSQ), number text, or null
+  if(q.type==='nat'){var g=$('prNum').value.trim().replace('−','-');return g===''||isNaN(parseFloat(g))?null:g}
+  var c=[].map.call(document.querySelectorAll('input[name=po]:checked'),function(x){return +x.value});return !c.length?null:q.type==='mcq'?c[0]:c}
+function prLet(a){return '('+[].concat(a).map(function(k){return LETTERS[k]}).join(', ')+')'}
+function prCorrect(q,g){if(g===null||g===undefined||g==='')return false;if(q.type==='msq')return String(g)===String(q.answer);if(q.type==='mcq')return +g===q.answer;var v=parseFloat(g);return !isNaN(v)&&v>=q.range[0]-1e-9&&v<=q.range[1]+1e-9}
 function prCheck(skip){
   if(MT){mtSave();return}
   var q=BQ[BI],g=null;
-  if(!skip){if(q.type==='mcq'){var c=document.querySelector('input[name=po]:checked');g=c?+c.value:null}else{g=$('prNum').value.trim().replace('−','-');if(g===''||isNaN(parseFloat(g)))g=null}
+  if(!skip){g=prRead(q);
     if(g===null){toast('Enter an answer first (or press "Show answer")');return}}
   var L=blog(),old=L[q.id],sec=Math.round((Date.now()-bT0)/1000);
   var r={g:g,ok:prCorrect(q,g),t:sec,at:new Date().toISOString(),n:(old?old.n:0)+1,first:old?old.first:prCorrect(q,g)};
@@ -1018,17 +1023,19 @@ function prCheck(skip){
   $('prChips').innerHTML=BQ.map(function(x,k){var y=L[x.id];return '<span class="chip'+(y?(y.ok?' ok':y.g===null?' sk':' bad'):'')+(k===BI?' cur':'')+'" onclick="prGo('+k+')">'+(k+1)+'</span>'}).join('');
 }
 function prShowFb(q,r,old){
-  var ans=q.type==='mcq'?'('+LETTERS[q.answer]+') '+q.options[q.answer]:q.answerText+(q.range[0]!==q.range[1]?'  (accepted '+q.range[0]+' to '+q.range[1]+')':'');
+  var ans=q.type==='mcq'?prLet(q.answer)+' '+q.options[q.answer]:q.type==='msq'?prLet(q.answer):q.answerText+(q.range[0]!==q.range[1]?'  (accepted '+q.range[0]+' to '+q.range[1]+')':'');
   var cls=r.g===null?'sk':r.ok?'ok':'bad';
-  var head=r.g===null?'Skipped. The answer is below.':r.ok?'✔ Correct!':'✘ Wrong — your answer: '+(q.type==='mcq'?'('+LETTERS[r.g]+')':r.g);
-  if(q.type==='mcq'){var a=$('po'+q.answer);if(a)a.classList.add('right');if(r.g!==null&&!r.ok&&$('po'+r.g))$('po'+r.g).classList.add('wrongp');
-    document.querySelectorAll('input[name=po]').forEach(function(x){x.disabled=true;if(r.g!==null&&+x.value===r.g)x.checked=true})}
+  var head=r.g===null?'Skipped. The answer is below.':r.ok?'✔ Correct!':'✘ Wrong — your answer: '+(q.type==='nat'?r.g:prLet(r.g))+(q.type==='msq'?msqGap(q,r.g):'');
+  if(q.type!=='nat'){var A=[].concat(q.answer),G=r.g===null?[]:[].concat(r.g);
+    document.querySelectorAll('input[name=po]').forEach(function(x){var k=+x.value;x.disabled=true;x.checked=G.indexOf(k)>=0;if(A.indexOf(k)>=0)x.parentNode.classList.add('right');else if(x.checked)x.parentNode.classList.add('wrongp')})}
   else{$('prNum').value=r.g===null?'':r.g;$('prNum').disabled=true}
-  $('prFb').innerHTML='<div class="fb '+cls+'"><b>'+head+'</b>'+(old?' <span class="muted">(done earlier, '+r.t+' s)</span>':' <span class="muted">('+r.t+' s)</span>')+'\n<b>Answer:</b> '+esc(ans)+'\n\n<b>Steps:</b> '+esc(q.sol)+'\n\n<b>Remember:</b> '+esc(q.spot)+'</div>'+(old?'<button onclick="prRetry()">Try this again</button>':'')+whyHtml(q,r);
+  $('prFb').innerHTML='<div class="fb '+cls+'"><b>'+head+'</b>'+(old?' <span class="muted">(done earlier, '+r.t+' s)</span>':' <span class="muted">('+r.t+' s)</span>')+'\n<b>Answer:</b> '+esc(ans)+(q.type==='msq'?'\n\n<b>Each option:</b>'+q.notes.map(function(n,k){return '\n'+prLet(k)+' '+(q.answer.indexOf(k)>=0?'True. ':'False. ')+esc(n)}).join(''):'\n\n<b>Steps:</b> '+esc(q.sol))+'\n\n<b>Remember:</b> '+esc(q.spot)+'</div>'+(old?'<button onclick="prRetry()">Try this again</button>':'')+whyHtml(q,r);
   $('prCheck').disabled=true;$('prShow').disabled=true;
 }
+function msqGap(q,g){var x=g.filter(function(k){return q.answer.indexOf(k)<0}).length,m=q.answer.filter(function(k){return g.indexOf(k)<0}).length;
+  return '. '+[x?x+' extra tick'+(x>1?'s':''):'',m?m+' correct option'+(m>1?'s':'')+' missed':''].filter(Boolean).join(', ')}
 function prRetry(){var q=BQ[BI];$('prFb').innerHTML='';$('prCheck').disabled=false;$('prShow').disabled=false;
-  if(q.type==='mcq')document.querySelectorAll('input[name=po]').forEach(function(x){x.disabled=false;x.checked=false;x.parentNode.classList.remove('right','wrongp')});
+  if(q.type!=='nat')document.querySelectorAll('input[name=po]').forEach(function(x){x.disabled=false;x.checked=false;x.parentNode.classList.remove('right','wrongp')});
   else{$('prNum').disabled=false;$('prNum').value=''}bT0=Date.now();}
 function bankSync(){
   if(!bDirty||!cfg().token||!navigator.onLine)return;
@@ -1054,11 +1061,11 @@ function loadTrain(){
     if(!d[0]&&!d[1])throw 0;
     TR=[];if(d[0])TR.push({id:'maths',name:'Engineering Maths',short:'Maths',log:'MT-',units:d[0].units,sub:'Engineering Maths is about 13 marks in GATE BT. One lesson a day: read the method, then solve 5 questions.',
       exam:[['Do maths right after General Aptitude.','Your mind is fresh. Keep 25 minutes for it.'],['Write the first line before you skip.','Write the formula and the given numbers. Most questions open up after that line.'],['Stop at 3 minutes.','If you are stuck, mark it and move on. Come back at the end.'],['Never leave a number-type question blank.','There are no negative marks for it.']]});
-    if(d[1]){TPLAN=d[1].plan;d[1].subjects.forEach(function(x){TR.push({id:x.id,name:x.name,short:TSHORT[x.id]||x.name,log:'TR-',units:x.units,sub:'About '+x.marks+' marks in GATE BT. '+x.sub,exam:x.exam.map(function(t){return ['',t]})})})}
+    if(d[1]){TPLAN=d[1].plan;d[1].subjects.forEach(function(x){TR.push({id:x.id,name:x.name,short:TSHORT[x.id]||x.name,log:'TR-',units:x.units,sub:(x.marks?'About '+x.marks+' marks in GATE BT. ':'')+x.sub,exam:x.exam.map(function(t){return ['',t]})})})}
     CO=co(CO?CO.id:ls('train_co'))||TR[0];if(MU)MU=CO.units.filter(function(u){return u.id===MU.id})[0]||null;
   });
 }
-var TSHORT={FB:'Bioprocess',GB:'General biology',RD:'rDNA and tools',GC:'Genetics and cell',PA:'Plant and animal'};
+var TSHORT={FB:'Bioprocess',GB:'General biology',RD:'rDNA and tools',GC:'Genetics and cell',PA:'Plant and animal',MS:'MSQ practice'};
 function co(id){return TR.filter(function(c){return c.id===id})[0]}
 function muNext(c){for(var i=0;i<c.units.length;i++){var x=bStat(c.units[i]);if(x.a<x.n)return i}return -1}
 function trNext(){ // next unfinished subject lesson in the day-by-day order: [subject, index]
@@ -1106,7 +1113,7 @@ function openUnit(i){
   if(u.kind==='test'){
     var t=blog()[CO.log+u.id];
     if(t)h+='<div class="kpis">'+kpi(r2(t.score)+' of '+t.max,'Last score')+kpi(t.blank,'Blank')+kpi(t.min+' min','Time used')+'</div>';
-    h+='<ul><li>Work like the real exam. Answers show only at the end.</li><li>Wrong MCQ: one third of its marks is cut. Number-type questions have no negative marks.</li><li>The clock keeps running if you leave the page.</li></ul>';
+    h+='<ul><li>Work like the real exam. Answers show only at the end.</li>'+(u.qs[0].type==='msq'?'<li>Marks only for the exact set of correct options. No negative marks.</li>':'<li>Wrong MCQ: one third of its marks is cut. Number-type questions have no negative marks.</li>')+'<li>The clock keeps running if you leave the page.</li></ul>';
     h+='<p><button class="pri" onclick="mtStart('+i+')">'+(mtSaved(u)?'Continue the test':t?'Take it again':'Start the test')+'</button>'+(t&&!mtSaved(u)?'<button onclick="unitGo('+i+',\'all\')">See answers and steps</button>':'')+'</p>';
   }else{
     h+='<h3>First line to write</h3><table class="t"><tr><th>When you see</th><th>Write</th></tr>'+u.first.map(function(f){return '<tr><td>'+esc(f[0])+'</td><td><b>'+esc(f[1])+'</b></td></tr>'}).join('')+'</table>';
@@ -1141,9 +1148,9 @@ function mtClock(){var id=BQ[BI].id;MT.sec[id]=(MT.sec[id]||0)+Math.round((Math.
 function mtRender(q){
   var g=MT.ans[q.id];
   $('prChips').innerHTML=BQ.map(function(x,k){return '<span class="chip'+(MT.ans[x.id]!==undefined?' sk':'')+(k===BI?' cur':'')+'" onclick="prGo('+k+')">'+(k+1)+'</span>'}).join('');
-  $('prMeta').textContent=(q.type==='mcq'?'MCQ · one correct':'NAT · type the number')+' · '+q.marks+' mark'+(q.marks>1?'s':'');
+  $('prMeta').textContent=prType(q)+' · '+q.marks+' mark'+(q.marks>1?'s':'');
   $('prTop').textContent='Leave the test page';$('prCheck').textContent='Save answer';$('prShow').style.display='none';
-  if(g!==undefined){if(q.type==='mcq')document.querySelectorAll('input[name=po]')[g].checked=true;else $('prNum').value=g}
+  if(g!==undefined){if(q.type==='nat')$('prNum').value=g;else [].concat(g).forEach(function(k){document.querySelectorAll('input[name=po]')[k].checked=true})}
   $('prFb').innerHTML='<p><button class="org" onclick="mtAsk()">Finish the test</button></p>';
   clearInterval(bTick);bT0=Date.now();
   var f=function(){var s=Math.max(0,Math.round((MT.end-Date.now())/1000));$('prTime').textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)+' left';if(!s){clearInterval(bTick);if($('sPr').classList.contains('on')&&MT){mtClock();mtFinish()}}};
@@ -1151,7 +1158,7 @@ function mtRender(q){
 }
 function mtSave(){
   var q=BQ[BI],g;
-  if(q.type==='mcq'){var c=document.querySelector('input[name=po]:checked');g=c?+c.value:null}else{g=$('prNum').value.trim().replace('−','-');if(g===''||isNaN(parseFloat(g)))g=null}
+  g=prRead(q);
   if(g===null){toast('Enter an answer first');return}
   MT.ans[q.id]=g;if(BI<BQ.length-1)prGo(BI+1);else{mtClock();prRender();toast('Saved. Check the blank ones, then finish.')}
 }
