@@ -192,7 +192,7 @@ ol.how{padding:0;list-style:none;counter-reset:h}ol.how li{counter-increment:h;p
 </head>
 <body>
 <header><b>GATE BT 2027</b><span id="hInfo"></span><span class="sp"></span><button id="calcBtn" onclick="calcToggle()">Calculator</button><span id="timer"></span></header>
-<nav id="side" aria-label="Pages"><div class="brand">GATE BT 2027<small>Geethu</small></div><div class="grp">GATE</div><button class="nv" data-p="home" onclick="nav('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>Home</button><button class="nv" data-p="papers" onclick="nav('papers')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg>Papers<b id="papBadge"></b></button><button class="nv" data-p="bank" onclick="nav('bank')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7zM7 9h1M16 9h1"/></svg>Practice</button><button class="nv" data-p="maths" onclick="nav('maths')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6M7 4v6M14 7h6M5 15l4 4M9 15l-4 4M14 15h6M14 19h6"/></svg>Maths training</button><button class="nv" data-p="rep" onclick="nav('rep')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg>Reports</button><button class="nv" data-p="gate" onclick="nav('gate')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8zM12 12h.01"/></svg>GATE plan</button><div class="grp">Career</div><button class="nv" data-p="upd" onclick="nav('upd')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M7 9h7M7 13h7"/></svg>Job updates<b id="updBadge"></b></button><button class="nv" data-p="tgt" onclick="nav('tgt')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V6l8-3v18M12 9l8 3v9M2 21h20M8 9v.01M8 13v.01M16 15v.01"/></svg>Targets, interview</button><button class="nv" data-p="abroad" onclick="nav('abroad')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Study abroad</button><button class="nv" data-p="body" onclick="nav('body')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20a2 2 0 100-4 2 2 0 000 4zM18 8a2 2 0 100-4 2 2 0 000 4zM8 18h6a4 4 0 000-8h-4a4 4 0 010-4h6"/></svg>Career map</button><button class="nv" data-p="job" onclick="nav('job')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16"/></svg>Resume and jobs</button><div class="grp">Research</div><button class="nv" data-p="res" onclick="nav('res')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M8 14h8"/></svg>Research paper<b id="resBadge"></b></button><div class="grp">Help</div><button class="nv" data-p="ask" onclick="nav('ask')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg>Ask a doubt<b id="carBadge"></b></button><button class="nv" data-p="set" onclick="nav('set')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 100-4 2 2 0 000 4zM8 19a2 2 0 100-4 2 2 0 000 4z"/></svg>Settings</button><div class="foot muted"><span id="cdown"></span><br><span id="net"></span></div></nav>
+<nav id="side" aria-label="Pages"><div class="brand">GATE BT 2027<small>Geethu</small></div><div class="grp">GATE</div><button class="nv" data-p="home" onclick="nav('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>Home</button><button class="nv" data-p="papers" onclick="nav('papers')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg>Papers<b id="papBadge"></b></button><button class="nv" data-p="bank" onclick="nav('bank')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7zM7 9h1M16 9h1"/></svg>Practice</button><button class="nv" data-p="maths" onclick="nav('maths')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6M7 4v6M14 7h6M5 15l4 4M9 15l-4 4M14 15h6M14 19h6"/></svg>Training</button><button class="nv" data-p="rep" onclick="nav('rep')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg>Reports</button><button class="nv" data-p="gate" onclick="nav('gate')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8zM12 12h.01"/></svg>GATE plan</button><div class="grp">Career</div><button class="nv" data-p="upd" onclick="nav('upd')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M7 9h7M7 13h7"/></svg>Job updates<b id="updBadge"></b></button><button class="nv" data-p="tgt" onclick="nav('tgt')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V6l8-3v18M12 9l8 3v9M2 21h20M8 9v.01M8 13v.01M16 15v.01"/></svg>Targets, interview</button><button class="nv" data-p="abroad" onclick="nav('abroad')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Study abroad</button><button class="nv" data-p="body" onclick="nav('body')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20a2 2 0 100-4 2 2 0 000 4zM18 8a2 2 0 100-4 2 2 0 000 4zM8 18h6a4 4 0 000-8h-4a4 4 0 010-4h6"/></svg>Career map</button><button class="nv" data-p="job" onclick="nav('job')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16"/></svg>Resume and jobs</button><div class="grp">Research</div><button class="nv" data-p="res" onclick="nav('res')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M8 14h8"/></svg>Research paper<b id="resBadge"></b></button><div class="grp">Help</div><button class="nv" data-p="ask" onclick="nav('ask')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-4 4v-4H4z"/></svg>Ask a doubt<b id="carBadge"></b></button><button class="nv" data-p="set" onclick="nav('set')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 9a2 2 0 100-4 2 2 0 000 4zM8 19a2 2 0 100-4 2 2 0 000 4z"/></svg>Settings</button><div class="foot muted"><span id="cdown"></span><br><span id="net"></span></div></nav>
 <nav id="dock" aria-label="Main pages"><button data-p="home" onclick="nav('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>Home</button><button data-p="bank" onclick="nav('bank')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v15H4zM13 5h7v15h-7zM7 9h1M16 9h1"/></svg>Practice</button><button data-p="rep" onclick="nav('rep')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg>Reports</button><button data-p="gate" onclick="nav('gate')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8zM12 12h.01"/></svg>Plan</button><button id="dockMore" onclick="$('side').classList.toggle('open')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>More</button></nav>
 
 <div class="screen" id="sSetup"><div class="box">
@@ -261,7 +261,8 @@ ol.how{padding:0;list-style:none;counter-reset:h}ol.how li{counter-increment:h;p
   <div id="resBody"><p>Loading...</p></div>
 </div></div>
 <div class="screen" id="sMat"><div class="box">
-  <h1>Maths training</h1><p class="sub">Engineering Maths is about 13 marks in GATE BT. One lesson a day: read the method, then solve 5 questions.</p>
+  <div class="seg" role="tablist" id="trSeg" aria-label="Subjects"></div>
+  <h1 id="matTitle">Training</h1><p class="sub" id="matSub">Read the method, then solve 5 questions.</p>
   <div id="matBody"><p>Loading...</p></div>
 </div></div>
 <div class="screen" id="sLes"><div class="box">
@@ -368,7 +369,7 @@ ol.how{padding:0;list-style:none;counter-reset:h}ol.how li{counter-increment:h;p
 var CFG={owner:'sivapnlr80-cpu',repo:'gate-results',start:'2026-12-09',first:1,openFrom:'2026-12-09',exam:'2027-02-21',maxSwitches:0}; // maxSwitches: auto-submit on this many tab/window switches (0 = never, only warn + log)
 var PFX='gate_';
 var LETTERS=['A','B','C','D'];
-var MATHS_=null,MU=null,MT=null; // Maths training: data, open lesson, running test
+var TR=null,TPLAN=[],CO=null,MU=null,MT=null; // Training: all subjects, day-by-day order of lessons, open subject, open lesson, running test
 var P=null,Q=[],st=[],cur=0,tick=null,submitted=false,result=null,endAt=0,qStart=0;
 function $(i){return document.getElementById(i)}
 function show(id){document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});var ex=id==='sExam';$('timer').style.display=ex?'inline-block':'none';$('calcBtn').style.display=ex?'inline-block':'none';if(!ex&&id!=='sPr')calcToggle(false);$('toast').style.display='none';
@@ -1038,39 +1039,61 @@ function bankSync(){
 }
 setInterval(bankSync,180000);
 
-// ---------- Maths training (Siva 2026-12-27): lessons and timed tests from maths/maths.js; answers go into the same practice log with ids MT-... ----------
-function loadMaths(){
-  return new Promise(function(res,rej){
-    function old(){var c=ls('maths_cache');c?res(MATHS_=c):rej()}
-    window.MATHS=null;var s=document.createElement('script');s.src='maths/maths.js?v='+Date.now();
-    s.onload=function(){s.remove();if(window.MATHS){MATHS_=window.MATHS;ls('maths_cache',MATHS_);res(MATHS_)}else old()};
+// ---------- Training (maths: Siva 2026-12-27, other subjects: 2026-12-29): lessons and timed tests from maths/maths.js and training/training.js; answers go into the same practice log with ids MT-... and TR-... ----------
+function loadJs(src,name,cache){ // fresh copy if online, else the last one kept on the device, else null
+  return new Promise(function(res){
+    function old(){res(ls(cache))}
+    window[name]=null;var s=document.createElement('script');s.src=src+'?v='+Date.now();
+    s.onload=function(){s.remove();if(window[name]){ls(cache,window[name]);res(window[name])}else old()};
     s.onerror=function(){s.remove();old()};
     document.head.appendChild(s);
   });
 }
-function muNext(){for(var i=0;i<MATHS_.units.length;i++){var x=bStat(MATHS_.units[i]);if(x.a<x.n)return i}return -1}
+function loadTrain(){
+  return Promise.all([loadJs('maths/maths.js','MATHS','maths_cache'),loadJs('training/training.js','TRAIN','train_cache')]).then(function(d){
+    if(!d[0]&&!d[1])throw 0;
+    TR=[];if(d[0])TR.push({id:'maths',name:'Engineering Maths',short:'Maths',log:'MT-',units:d[0].units,sub:'Engineering Maths is about 13 marks in GATE BT. One lesson a day: read the method, then solve 5 questions.',
+      exam:[['Do maths right after General Aptitude.','Your mind is fresh. Keep 25 minutes for it.'],['Write the first line before you skip.','Write the formula and the given numbers. Most questions open up after that line.'],['Stop at 3 minutes.','If you are stuck, mark it and move on. Come back at the end.'],['Never leave a number-type question blank.','There are no negative marks for it.']]});
+    if(d[1]){TPLAN=d[1].plan;d[1].subjects.forEach(function(x){TR.push({id:x.id,name:x.name,short:TSHORT[x.id]||x.name,log:'TR-',units:x.units,sub:'About '+x.marks+' marks in GATE BT. '+x.sub,exam:x.exam.map(function(t){return ['',t]})})})}
+    CO=co(CO?CO.id:ls('train_co'))||TR[0];if(MU)MU=CO.units.filter(function(u){return u.id===MU.id})[0]||null;
+  });
+}
+var TSHORT={FB:'Bioprocess',GB:'General biology',RD:'rDNA and tools',GC:'Genetics and cell',PA:'Plant and animal'};
+function co(id){return TR.filter(function(c){return c.id===id})[0]}
+function muNext(c){for(var i=0;i<c.units.length;i++){var x=bStat(c.units[i]);if(x.a<x.n)return i}return -1}
+function trNext(){ // next unfinished subject lesson in the day-by-day order: [subject, index]
+  for(var k=0;k<TPLAN.length;k++)for(var j=0;j<TR.length;j++)if(TR[j].log==='TR-')for(var i=0;i<TR[j].units.length;i++){var u=TR[j].units[i];if(u.id===TPLAN[k]){var x=bStat(u);if(x.a<x.n)return [TR[j],i]}}
+  return null}
+function trRow(c,i){var u=c.units[i],x=bStat(u);
+  return '<div class="row"><span class="g"><b>'+esc(u.title)+'</b><span class="muted">'+esc(c.short)+(u.kind==='test'?', '+u.qs.length+' questions, '+u.min+' minutes':', read the method, then '+u.qs.length+' questions')+'</span></span><button class="pri" onclick="trOpen(\''+c.id+'\','+i+')">'+(x.a||mtSaved(u)?'Continue':'Start')+'</button></div>'}
+function trOpen(id,i){CO=co(id);ls('train_co',id);setNav('maths');openUnit(i)}
 function mathsHome(){
-  loadMaths().then(function(){
-    var i=muNext();if(i<0){$('matHome').innerHTML='';return}
-    var u=MATHS_.units[i],x=bStat(u);
-    $('matHome').innerHTML='<h3>Maths training <span class="muted">day '+(i+1)+' of '+MATHS_.units.length+'</span></h3><div class="row"><span class="g"><b>'+esc(u.title)+'</b><span class="muted">'+(u.kind==='test'?u.qs.length+' questions, '+u.min+' minutes':'Read the method, then '+u.qs.length+' questions')+'</span></span><button class="pri" onclick="nav(\'maths\');openUnit('+i+')">'+(x.a||mtSaved(u)?'Continue':'Start')+'</button></div>';
+  loadTrain().then(function(){
+    var h='',m=co('maths'),i=m?muNext(m):-1,t=trNext();
+    if(i>=0)h+=trRow(m,i);if(t)h+=trRow(t[0],t[1]);
+    $('matHome').innerHTML=h?'<h3>Training for today</h3>'+h:'';
   }).catch(function(){});
 }
+function trPick(id){CO=co(id);ls('train_co',id);trDraw()}
 function openMaths(){
   clearInterval(bTick);MU=null;MT=null;show('sMat');
-  loadMaths().then(function(){
-    var L=blog(),U=MATHS_.units,les=U.filter(function(u){return u.kind==='lesson'}),fin=0,a=0,ok=0,nx=muNext(),h='';
-    U.forEach(function(u){var x=bStat(u);a+=x.a;ok+=x.ok;if(u.kind==='lesson'&&x.a===x.n)fin++});
-    h+='<div class="kpis">'+kpi(fin+' of '+les.length,'Lessons finished')+kpi(a,'Questions done')+kpi(a?Math.round(100*ok/a)+'%':'–','Correct')+'</div>';
-    h+='<p><button onclick="showMathsReport()">Where my maths marks go</button></p>';
-    h+='<h3>In the exam</h3><ol class="how"><li><b>Do maths right after General Aptitude.</b>Your mind is fresh. Keep 25 minutes for it.</li><li><b>Write the first line before you skip.</b>Write the formula and the given numbers. Most questions open up after that line.</li><li><b>Stop at 3 minutes.</b>If you are stuck, mark it and move on. Come back at the end.</li><li><b>Never leave a number-type question blank.</b>There are no negative marks for it.</li></ol>';
-    h+='<h3>Your days</h3>';
-    U.forEach(function(u,i){var x=bStat(u),t=L['MT-'+u.id];
-      h+='<div class="bk-row"><span class="nm"><b>Day '+(i+1)+'. '+esc(u.title)+'</b><br><span class="muted">'+(u.kind==='test'?(t?'Score '+r2(t.score)+' of '+t.max+', '+t.blank+' blank':u.qs.length+' questions, '+u.min+' minutes'):x.a?x.a+' of '+x.n+' done, '+x.ok+' correct':x.n+' questions')+'</span></span>'+
-        '<button class="'+(i===nx?'pri':'')+'" onclick="openUnit('+i+')">'+(mtSaved(u)?'Continue':x.a===x.n?'Open again':x.a?'Continue':'Start')+'</button>'+
-        (x.bad?'<button class="org" onclick="unitGo('+i+',\'wrong\')">Redo wrong ('+x.bad+')</button>':'')+'</div>'});
-    $('matBody').innerHTML=h;bankSync();
-  }).catch(function(){$('matBody').innerHTML='<p class="warn">The lessons did not load. Check your internet and try again.</p><button onclick="openMaths()">Try again</button>'});
+  loadTrain().then(trDraw).catch(function(){$('matBody').innerHTML='<p class="warn">The lessons did not load. Check your internet and try again.</p><button onclick="openMaths()">Try again</button>'});
+}
+function trDraw(){
+  var L=blog(),U=CO.units,les=U.filter(function(u){return u.kind==='lesson'}),fin=0,a=0,ok=0,nx=muNext(CO),h='',mth=CO.id==='maths';
+  $('trSeg').innerHTML=TR.map(function(c){var on=c===CO;return '<button role="tab" aria-selected="'+on+'" class="'+(on?'cur':'')+'" onclick="trPick(\''+c.id+'\')">'+esc(c.short)+'</button>'}).join('');
+  var b=$('trSeg').querySelector('.cur');if(b)b.scrollIntoView({block:'nearest',inline:'center'});
+  $('matTitle').textContent=CO.name;$('matSub').textContent=CO.sub;
+  U.forEach(function(u){var x=bStat(u);a+=x.a;ok+=x.ok;if(u.kind==='lesson'&&x.a===x.n)fin++});
+  h+='<div class="kpis">'+kpi(fin+' of '+les.length,'Lessons finished')+kpi(a,'Questions done')+kpi(a?Math.round(100*ok/a)+'%':'–','Correct')+'</div>';
+  if(mth)h+='<p><button onclick="showMathsReport()">Where my maths marks go</button></p>';
+  h+='<h3>In the exam</h3><ol class="how">'+CO.exam.map(function(t){return '<li>'+(t[0]?'<b>'+esc(t[0])+'</b>':'')+esc(t[1])+'</li>'}).join('')+'</ol>';
+  h+='<h3>'+(mth?'Your days':'Lessons')+'</h3>';
+  U.forEach(function(u,i){var x=bStat(u),t=L[CO.log+u.id];
+    h+='<div class="bk-row"><span class="nm"><b>'+(mth?'Day '+(i+1)+'. ':u.kind==='test'?'':(i+1)+'. ')+esc(u.title)+'</b><br><span class="muted">'+(u.kind==='test'?(t?'Score '+r2(t.score)+' of '+t.max+', '+t.blank+' blank':u.qs.length+' questions, '+u.min+' minutes'):x.a?x.a+' of '+x.n+' done, '+x.ok+' correct':x.n+' questions')+'</span></span>'+
+      '<button class="'+(i===nx?'pri':'')+'" onclick="openUnit('+i+')">'+(mtSaved(u)?'Continue':x.a===x.n?'Open again':x.a?'Continue':'Start')+'</button>'+
+      (x.bad?'<button class="org" onclick="unitGo('+i+',\'wrong\')">Redo wrong ('+x.bad+')</button>':'')+'</div>'});
+  $('matBody').innerHTML=h;bankSync();
 }
 function showMathsReport(){
   show('sDay');$('dayBody').innerHTML='<p>Loading...</p>';
@@ -1078,10 +1101,10 @@ function showMathsReport(){
     .catch(function(){$('dayBody').innerHTML='<p class="warn">This did not load. Check the internet and try again.</p>'});
 }
 function openUnit(i){
-  if(!MATHS_){loadMaths().then(function(){openUnit(i)}).catch(function(){toast('The lessons did not load')});return}
-  clearInterval(bTick);MT=null;MU=MATHS_.units[i];var u=MU,x=bStat(u),h='<h1>'+esc(u.title)+'</h1><p class="sub">'+esc(u.why)+'</p>';
+  if(!TR){loadTrain().then(function(){openUnit(i)}).catch(function(){toast('The lessons did not load')});return}
+  clearInterval(bTick);MT=null;MU=CO.units[i];var u=MU,x=bStat(u),h='<h1>'+esc(u.title)+'</h1><p class="sub">'+esc(u.why)+'</p>';
   if(u.kind==='test'){
-    var t=blog()['MT-'+u.id];
+    var t=blog()[CO.log+u.id];
     if(t)h+='<div class="kpis">'+kpi(r2(t.score)+' of '+t.max,'Last score')+kpi(t.blank,'Blank')+kpi(t.min+' min','Time used')+'</div>';
     h+='<ul><li>Work like the real exam. Answers show only at the end.</li><li>Wrong MCQ: one third of its marks is cut. Number-type questions have no negative marks.</li><li>The clock keeps running if you leave the page.</li></ul>';
     h+='<p><button class="pri" onclick="mtStart('+i+')">'+(mtSaved(u)?'Continue the test':t?'Take it again':'Start the test')+'</button>'+(t&&!mtSaved(u)?'<button onclick="unitGo('+i+',\'all\')">See answers and steps</button>':'')+'</p>';
@@ -1089,32 +1112,32 @@ function openUnit(i){
     h+='<h3>First line to write</h3><table class="t"><tr><th>When you see</th><th>Write</th></tr>'+u.first.map(function(f){return '<tr><td>'+esc(f[0])+'</td><td><b>'+esc(f[1])+'</b></td></tr>'}).join('')+'</table>';
     h+='<h3>Method</h3><ol>'+u.method.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ol>';
     h+='<h3>Solved example</h3><p><b>'+esc(u.example)+'</b></p><ol>'+u.steps.map(function(m){return '<li>'+esc(m)+'</li>'}).join('')+'</ol>';
-    h+='<p class="banner"><b>Common mistake:</b> '+esc(u.trap)+'</p>';
+    h+='<p class="banner"><b>Common mistake:</b> '+esc(u.trap)+'</p>'+(u.trick?'<p class="banner"><b>Easy to remember:</b> '+esc(u.trick)+'</p>':'');
     h+='<p>Now solve '+u.qs.length+' questions on paper. Do the first three slowly. For the last two, aim for 2 minutes each.</p>';
     h+='<p><button class="pri" onclick="unitGo('+i+',\'all\')">'+(x.a===x.n?'Open the questions':x.a?'Continue the questions':'Start the questions')+'</button>'+(x.bad?'<button class="org" onclick="unitGo('+i+',\'wrong\')">Redo wrong ('+x.bad+')</button>':'')+'</p>';
   }
   $('lesBody').innerHTML=h;show('sLes');window.scrollTo(0,0);
 }
 function unitGo(i,mode){
-  var L=blog();MT=null;MU=MATHS_.units[i];BTOP={name:MU.title,qs:MU.qs};BMODE=mode;
+  var L=blog();MT=null;MU=CO.units[i];BTOP={name:MU.title,qs:MU.qs};BMODE=mode;
   BQ=MU.qs.filter(function(q){return mode==='all'||(L[q.id]&&!L[q.id].ok)});if(!BQ.length){openUnit(i);return}
   BI=0;if(mode==='all')for(var k=0;k<BQ.length;k++)if(!L[BQ[k].id]){BI=k;break}
   show('sPr');prRender();window.scrollTo(0,0);
 }
-function prExit(){clearInterval(bTick);if(!MU){openBank();return}if(MT)mtClock();openUnit(MATHS_.units.indexOf(MU))}
-// after a wrong or skipped maths question: the reason tells whether she needs the method or only speed
+function prExit(){clearInterval(bTick);if(!MU){openBank();return}if(MT)mtClock();openUnit(CO.units.indexOf(MU))}
+// after a wrong or skipped training question: the reason tells whether she needs the method or only speed
 var WHY=['I did not know the method','I knew it but got stuck','Calculation mistake','It took too long'];
-function whyHtml(q,r){if(!MU||r.ok)return '';return '<div id="whyBox"><p><b>What stopped you?</b></p><div class="chips">'+WHY.map(function(w,k){return '<button class="'+(r.why===k?'cur':'')+'" onclick="whySet('+k+')">'+w+'</button>'}).join('')+'</div></div>'}
+function whyHtml(q,r){if(!MU||r.ok)return '';return '<div id="whyBox"><p><b>What stopped you?</b></p><div class="chips">'+WHY.map(function(w,k){return '<button class="'+(r.why===k?'cur':'')+'" onclick="whySet('+k+')">'+(k||CO.id==='maths'?w:'I did not know the method or the fact')+'</button>'}).join('')+'</div></div>'}
 function whySet(k){var L=blog(),q=BQ[BI],r=L[q.id];if(!r)return;r.why=k;ls('bank_log',L);bDirty=true;ls('bank_dirty',true);clearTimeout(bSyncT);bSyncT=setTimeout(bankSync,15000);$('whyBox').outerHTML=whyHtml(q,r)}
 // timed test: answers are kept on the device until she finishes or the time ends
-function mtSaved(u){var t=ls('maths_test');return t&&t.id===u.id?t:null}
+function mtSaved(u){return ls('test_'+u.id)}
 function mtStart(i){
-  MU=MATHS_.units[i];MT=mtSaved(MU)||{id:MU.id,start:Date.now(),end:Date.now()+MU.min*60000,ans:{},sec:{}};ls('maths_test',MT);
+  MU=CO.units[i];MT=mtSaved(MU)||{id:MU.id,start:Date.now(),end:Date.now()+MU.min*60000,ans:{},sec:{}};ls('test_'+MT.id,MT);
   BTOP={name:MU.title,qs:MU.qs};BQ=MU.qs;BMODE='all';BI=0;
   if(Date.now()>=MT.end){mtFinish();return}
   show('sPr');bT0=Date.now();prRender();window.scrollTo(0,0);
 }
-function mtClock(){var id=BQ[BI].id;MT.sec[id]=(MT.sec[id]||0)+Math.round((Math.min(Date.now(),MT.end)-bT0)/1000);bT0=Date.now();ls('maths_test',MT)}
+function mtClock(){var id=BQ[BI].id;MT.sec[id]=(MT.sec[id]||0)+Math.round((Math.min(Date.now(),MT.end)-bT0)/1000);bT0=Date.now();ls('test_'+MT.id,MT)}
 function mtRender(q){
   var g=MT.ans[q.id];
   $('prChips').innerHTML=BQ.map(function(x,k){return '<span class="chip'+(MT.ans[x.id]!==undefined?' sk':'')+(k===BI?' cur':'')+'" onclick="prGo('+k+')">'+(k+1)+'</span>'}).join('');
@@ -1137,12 +1160,12 @@ function mtAsk(){
   $('prFb').innerHTML='<div class="fb sk"><b>'+(b?b+' question'+(b>1?'s are':' is')+' still blank.':'All questions are answered.')+'</b> Finish now?</div><button class="pri" onclick="mtClock();mtFinish()">Yes, finish</button><button onclick="mtClock();prRender()">Go back</button>';
 }
 function mtFinish(){
-  clearInterval(bTick);var L=blog(),now=new Date().toISOString(),sc=0,mx=0,bl=0,id='MT-'+MU.id,p=L[id];
+  clearInterval(bTick);var L=blog(),now=new Date().toISOString(),sc=0,mx=0,bl=0,id=CO.log+MU.id,p=L[id];
   MU.qs.forEach(function(q){var g=MT.ans[q.id];if(g===undefined)g=null;var ok=prCorrect(q,g),o=L[q.id];mx+=q.marks;
     if(ok)sc+=q.marks;else if(g===null)bl++;else if(q.type==='mcq')sc-=q.marks/3;
     L[q.id]={g:g,ok:ok,t:MT.sec[q.id]||0,at:now,n:(o?o.n:0)+1,first:o?o.first:ok}});
   L[id]={test:true,score:Math.round(sc*100)/100,max:mx,blank:bl,min:Math.round((Math.min(Date.now(),MT.end)-MT.start)/60000),at:now,n:(p?p.n:0)+1,firstScore:p?p.firstScore:Math.round(sc*100)/100};
-  ls('bank_log',L);ls('maths_test',null);MT=null;bDirty=true;ls('bank_dirty',true);bankSync();openUnit(MATHS_.units.indexOf(MU));
+  ls('bank_log',L);ls('test_'+MU.id,null);MT=null;bDirty=true;ls('bank_dirty',true);bankSync();openUnit(CO.units.indexOf(MU));
 }
 
 // ---------- Career Roadmap (Siva 2026-12-22): plan and answers live in the private gate-results/career; ready answers show at once, other questions wait for the scheduled Claude job (ops/career.md) ----------
